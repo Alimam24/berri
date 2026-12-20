@@ -1,0 +1,57 @@
+{
+  "_note": "Placeholder stories used by the MOCK story generator only. A real generator (RAG + LLM) will replace these. Rules from the design: 70-100 words, 3-4 scenes, at most 30 words per scene, one question at the end. mood is one of: neutral, worried, idea, happy.",
+  "stories": [
+    {
+      "id": "best_season",
+      "skill_id": "respecting_opinions",
+      "title": "The Best Season",
+      "characters": [{"name": "Yara"}, {"name": "Karim"}],
+      "scenes": [
+        {"mood": "neutral", "text": "Yara loves winter. She likes cold mornings, warm soup and rain on the window. Her friend Karim thinks summer is the best season of the whole year."},
+        {"mood": "worried", "text": "“Winter is boring,” Karim said. Yara felt a little hurt. She wanted Karim to agree with her, and he wanted her to agree with him."},
+        {"mood": "idea", "text": "Yara thought for a moment. “You like the sun, and I like the rain,” she said. “Maybe we both have good reasons.” Karim nodded slowly."},
+        {"mood": "happy", "text": "Karim told Yara about summer swims. Yara told Karim about rainy-day soup. They still liked different seasons, and they were still the best of friends."}
+      ],
+      "question": "If a friend likes something different from you, how could you show that you respect their opinion?"
+    },
+    {
+      "id": "one_swing",
+      "skill_id": "conflict_resolution",
+      "title": "One Swing, Two Friends",
+      "characters": [{"name": "Lina"}, {"name": "Adam"}],
+      "scenes": [
+        {"mood": "neutral", "text": "At break, Lina and Adam both ran to the last free swing. They grabbed the chains at the same time. “I was first!” they both shouted."},
+        {"mood": "worried", "text": "Lina felt her face get hot. She wanted to pull the swing away. Instead, she stepped back and took three slow, deep breaths."},
+        {"mood": "idea", "text": "“What if we take turns?” Lina asked. Adam thought. “Or one swings while the other pushes, and we change after ten swings.”"},
+        {"mood": "happy", "text": "They counted ten swings each, laughing every time they changed places. When the bell rang, they both agreed it had been the best break all week."}
+      ],
+      "question": "If you and a friend both want the same thing, what could you do so it is fair to both of you?"
+    },
+    {
+      "id": "garden_team",
+      "skill_id": "cooperation",
+      "title": "The Garden Team",
+      "characters": [{"name": "Hana"}, {"name": "Omar"}],
+      "scenes": [
+        {"mood": "neutral", "text": "Hana, Omar and their class planted a garden. Each child had one job. Hana carried the water. Omar pulled out the weeds every morning."},
+        {"mood": "worried", "text": "One morning, Omar wanted to play football instead. The weeds grew tall, and the little bean plants started to droop. Hana looked at them and felt worried."},
+        {"mood": "idea", "text": "Omar saw the drooping plants. “The garden needs my part too,” he said. Hana smiled. “I’ll help you finish, then we can both play.”"},
+        {"mood": "happy", "text": "Soon the beans grew tall and green. At the class picnic, everyone ate beans from the garden they had grown together as a team."}
+      ],
+      "question": "When you are part of a team, why does it matter that you do your own job?"
+    },
+    {
+      "id": "blue_paint",
+      "skill_id": "assertiveness",
+      "title": "The Blue Paint",
+      "characters": [{"name": "Nour"}, {"name": "Rami"}],
+      "scenes": [
+        {"mood": "neutral", "text": "In art class, Nour and Rami shared one box of paints. Rami used the blue every day, and Nour never got a turn with it."},
+        {"mood": "worried", "text": "Nour needed blue for her ocean picture. She felt upset, but she said nothing. Her picture stayed half finished, and she felt worse each day."},
+        {"mood": "idea", "text": "On Thursday, Nour took a breath. “Rami, I need the blue for my ocean. Could I have it after you finish this part?” she asked calmly."},
+        {"mood": "happy", "text": "“Oh, sorry, I didn’t know!” Rami said, and passed it over. Nour painted bright waves, and she felt proud that she had spoken up kindly."}
+      ],
+      "question": "If you need something from a friend, how could you ask for it clearly and kindly?"
+    }
+  ]
+}

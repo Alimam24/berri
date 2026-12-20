@@ -1,0 +1,11 @@
+{
+  "_note": "Path 2 challenges, in the order the system assigns them. 'scene' is the name of the picture drawn in the app (mobile/src/problem/scenes.js). Pictures are placeholders, not final illustrations.",
+  "challenges": [
+    {"id": "river",  "scene": "river",  "title": "River crossing",  "instruction": "Help the girl cross the river!"},
+    {"id": "kite",   "scene": "kite",   "title": "Stuck kite",      "instruction": "Help the boy get his kite out of the tree!"},
+    {"id": "garden", "scene": "garden", "title": "Thirsty flowers", "instruction": "Help the flowers get water from the well!"},
+    {"id": "rain",   "scene": "rain",   "title": "Rainy day",       "instruction": "Help the puppy stay dry in the rain!"},
+    {"id": "ball",   "scene": "ball",   "title": "Ball over the wall", "instruction": "Help the children get their ball back!"},
+    {"id": "box",    "scene": "box",    "title": "Heavy box",       "instruction": "Help the friends move the heavy box up the hill!"}
+  ]
+}

@@ -1,0 +1,69 @@
+{
+  "id": "cooperation",
+  "order": 3,
+  "name": "Cooperation",
+  "parent_description": "Working with others toward a shared goal: doing one's own part, and helping and encouraging teammates.",
+  "content_complete": true,
+  "content_note": "Scenario wording is a short version from the handoff notes. Check it against the Skill 3 Word document before a demo.",
+  "components": [
+    {"id": "C1", "name": "Working Toward a Shared Goal"},
+    {"id": "C2", "name": "Doing One's Part"},
+    {"id": "C3", "name": "Helping and Encouraging Teammates"}
+  ],
+  "questions": [
+    {
+      "id": "C1-Q1",
+      "component": "C1",
+      "title": "The Magic Cake",
+      "scenario": "Four friends each have one chocolate. If all four put their chocolates into a magic box, a big cake appears for everyone to share. Mia would like to keep her chocolate.",
+      "question": "What do you think Mia should do? Why?",
+      "source": "Yang et al. (2018)",
+      "adaptation": "Donation version of the piggy-bank story; piggy bank renamed; ratings replaced by an open question."
+    },
+    {
+      "id": "C1-Q2",
+      "component": "C1",
+      "title": "The Thirsty Plant",
+      "scenario": "Three classmates each have a bottle of water. The class plant will only survive if together they pour in enough water. Any water they keep, they can use for their own game.",
+      "question": "What should each child think about before deciding how much to give? Why?",
+      "source": "Kanngiesser et al. (2024)",
+      "adaptation": "Behavioural game turned into a story; the toy seal was changed to a plant."
+    },
+    {
+      "id": "C2-Q1",
+      "component": "C2",
+      "title": "The Garden",
+      "scenario": "Four children are growing tomatoes together, and each one has a job. Today, Omar does not feel like doing his job.",
+      "question": "What should Omar do about his job? Why does it matter to the group?",
+      "source": "Yang et al. (2018)",
+      "adaptation": "Effort version of the garden story; ratings replaced by an open question."
+    },
+    {
+      "id": "C2-Q2",
+      "component": "C2",
+      "title": "The Class Poster",
+      "scenario": "Lina's group is making a poster. Her part is the pictures. The others have finished their parts, but Lina has not started yet.",
+      "question": "What should Lina do now?",
+      "source": "Project-written; basis Gillies (2016), p. 41",
+      "adaptation": "No free published scenario was found for this slot."
+    },
+    {
+      "id": "C3-Q1",
+      "component": "C3",
+      "title": "The Hurt Teammate",
+      "scenario": "In the garden group, Sara wants to do her job, but she has hurt her hand.",
+      "question": "What could the other children do so the group can still finish?",
+      "source": "Yang et al. (2018)",
+      "adaptation": "Unintentional non-contribution version; question changed to how teammates can help."
+    },
+    {
+      "id": "C3-Q2",
+      "component": "C3",
+      "title": "The Hard Part",
+      "scenario": "Your group is building a model. Your teammate Adam does not understand his part, and he looks worried.",
+      "question": "What could you do to help Adam?",
+      "source": "Project-written; basis Mouw et al. (2020)",
+      "adaptation": "Project-written scenario."
+    }
+  ]
+}

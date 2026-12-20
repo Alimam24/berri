@@ -1,0 +1,168 @@
+// The drawing canvas: the challenge picture (bottom layer, never changes) plus the
+// child's black lines (top layer). Finger or stylus; one fixed line width; black only.
+import { memo, useMemo, useRef, useState } from 'react';
+import { PanResponder, StyleSheet, View } from 'react-native';
+import Svg, { Circle, G, Path, Rect } from 'react-native-svg';
+import Scene from './scenes';
+import { ERASER_RADIUS, PEN_WIDTH, PICTURE_H, PICTURE_W, eraseAt, pathFromPoints, round1 } from './strokes';
+import { colors } from '../theme';
+
+const InkLayer = memo(function InkLayer({ strokes }) {
+  return (
+    <G>
+      {strokes.map((s, i) =>
+        s.length === 1 ? (
+          <Circle key={i} cx={s[0][0]} cy={s[0][1]} r={PEN_WIDTH / 2} fill={colors.drawingInk} />
+        ) : (
+          <Path
+            key={i}
+            d={pathFromPoints(s)}
+            stroke={colors.drawingInk}
+            strokeWidth={PEN_WIDTH}
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            fill="none"
+          />
+        )
+      )}
+    </G>
+  );
+});
+
+// Picture + lines, not touchable (feedback, completion and progress screens).
+export function DrawingPreview({ scene, strokes = [], width }) {
+  return (
+    <View style={{ width: width || '100%', aspectRatio: PICTURE_W / PICTURE_H, borderRadius: 18, overflow: 'hidden', backgroundColor: '#FFFFFF' }}>
+      <Svg width="100%" height="100%" viewBox={`0 0 ${PICTURE_W} ${PICTURE_H}`}>
+        <G opacity={0.9}>
+          <Scene name={scene} />
+        </G>
+        <InkLayer strokes={strokes} />
+      </Svg>
+    </View>
+  );
+}
+
+export default function DrawingCanvas({ scene, strokes, tool, onCommit, width }) {
+  const height = (width * PICTURE_H) / PICTURE_W;
+  const [live, setLive] = useState(null); // pen line being drawn now
+  const [preview, setPreview] = useState(null); // lines while the eraser is moving
+  const [eraser, setEraser] = useState(null); // eraser position, for the dashed circle
+
+  // Latest values for the touch handlers (created once).
+  const ref = useRef({});
+  ref.current.strokes = strokes;
+  ref.current.tool = tool;
+  ref.current.onCommit = onCommit;
+  ref.current.scale = width / PICTURE_W;
+  const work = useRef({ live: null, preview: null, lastEraser: null, active: false });
+
+  const toPicture = (evt) => {
+    const s = ref.current.scale || 1;
+    return [round1(evt.nativeEvent.locationX / s), round1(evt.nativeEvent.locationY / s)];
+  };
+
+  const eraseLine = (lines, from, to) => {
+    // erase along the movement so fast swipes don't skip lines
+    const dist = from ? Math.hypot(to[0] - from[0], to[1] - from[1]) : 0;
+    const steps = Math.max(1, Math.ceil(dist / (ERASER_RADIUS / 2)));
+    let out = lines;
+    for (let i = 1; i <= steps; i += 1) {
+      const t = from ? i / steps : 1;
+      const x = from ? from[0] + (to[0] - from[0]) * t : to[0];
+      const y = from ? from[1] + (to[1] - from[1]) * t : to[1];
+      out = eraseAt(out, x, y);
+    }
+    return out;
+  };
+
+  const responder = useMemo(
+    () =>
+      PanResponder.create({
+        // Only a single touch draws. A resting palm or a second finger is ignored (no zoom either).
+        onStartShouldSetPanResponder: (e) => !e.nativeEvent.touches || e.nativeEvent.touches.length <= 1,
+        onMoveShouldSetPanResponder: () => true,
+        onPanResponderTerminationRequest: () => false,
+        onPanResponderGrant: (e) => {
+          const p = toPicture(e);
+          work.current.active = true;
+          if (ref.current.tool === 'eraser') {
+            work.current.preview = eraseLine(ref.current.strokes, null, p);
+            work.current.lastEraser = p;
+            setPreview(work.current.preview);
+            setEraser(p);
+          } else {
+            work.current.live = [p];
+            setLive([p]);
+          }
+        },
+        onPanResponderMove: (e, g) => {
+          if (!work.current.active || g.numberActiveTouches > 1) return;
+          const p = toPicture(e);
+          if (ref.current.tool === 'eraser') {
+            work.current.preview = eraseLine(work.current.preview || ref.current.strokes, work.current.lastEraser, p);
+            work.current.lastEraser = p;
+            setPreview(work.current.preview);
+            setEraser(p);
+          } else if (work.current.live) {
+            const last = work.current.live[work.current.live.length - 1];
+            if (Math.hypot(p[0] - last[0], p[1] - last[1]) >= 1.5) {
+              work.current.live = [...work.current.live, p];
+              setLive(work.current.live);
+            }
+          }
+        },
+        onPanResponderRelease: () => finish(),
+        onPanResponderTerminate: () => finish(),
+      }),
+    []
+  );
+
+  function finish() {
+    if (!work.current.active) return;
+    work.current.active = false;
+    if (ref.current.tool === 'eraser') {
+      const next = work.current.preview;
+      if (next && next !== ref.current.strokes) ref.current.onCommit(next);
+    } else if (work.current.live && work.current.live.length) {
+      ref.current.onCommit([...ref.current.strokes, work.current.live]);
+    }
+    work.current.live = null;
+    work.current.preview = null;
+    work.current.lastEraser = null;
+    setLive(null);
+    setPreview(null);
+    setEraser(null);
+  }
+
+  return (
+    <View style={styles.frame} accessible accessibilityLabel="Drawing area. Draw your idea on the picture.">
+      <View style={{ width, height }}>
+      <Svg width={width} height={height} viewBox={`0 0 ${PICTURE_W} ${PICTURE_H}`}>
+        <Rect x="0" y="0" width={PICTURE_W} height={PICTURE_H} fill="#FFFFFF" />
+        <G opacity={0.9}>
+          <Scene name={scene} />
+        </G>
+        <InkLayer strokes={preview || strokes} />
+        {live ? <InkLayer strokes={[live]} /> : null}
+        {eraser ? (
+          <Circle
+            cx={eraser[0]}
+            cy={eraser[1]}
+            r={ERASER_RADIUS}
+            stroke={colors.primaryDark}
+            strokeWidth={2}
+            strokeDasharray="5 4"
+            fill="rgba(255,255,255,0.4)"
+          />
+        ) : null}
+      </Svg>
+      <View style={StyleSheet.absoluteFill} {...responder.panHandlers} />
+      </View>
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  frame: { borderRadius: 22, overflow: 'hidden', borderWidth: 2, borderColor: colors.line, backgroundColor: '#FFFFFF' },
+});

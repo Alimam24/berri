@@ -1,0 +1,24 @@
+{
+  "id": "respecting_opinions",
+  "order": 1,
+  "name": "Respecting Others' Opinions",
+  "parent_description": "Recognizing that people can hold different opinions, ideas and preferences, and staying open and respectful when they disagree.",
+  "content_complete": false,
+  "content_note": "Only the Brian and Fred question is filled in. Copy the other five approved questions from Junior Project.docx, then set content_complete to true.",
+  "components": [
+    {"id": "C1", "name": "Recognizing Different Perspectives"},
+    {"id": "C2", "name": "Acceptance of Different Opinions"},
+    {"id": "C3", "name": "Respectful Listening and Disagreement"}
+  ],
+  "questions": [
+    {
+      "id": "C2-Q1",
+      "component": "C2",
+      "title": "Brian and Fred",
+      "scenario": "Brian and Fred are friends. Brian has a new video game and tells Fred that video games are the most fun thing in the world. Fred says he thinks watching movies is more fun.",
+      "question": "Does Fred need to change his mind and like video games more, or is it okay for each of them to keep his own preference? Why or why not?",
+      "source": "Komolova & Wainryb (2011)",
+      "adaptation": "The joint-activity element of the original scenario was removed so it is only a difference in preference."
+    }
+  ]
+}

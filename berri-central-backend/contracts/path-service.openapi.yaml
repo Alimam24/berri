@@ -1,0 +1,239 @@
+openapi: 3.1.0
+info:
+  title: Berri Path Service Contract (Central Backend proposal)
+  version: 0.2.0-draft
+  description: |
+    What the Central Backend expects every Path service to expose.
+    STATUS: draft proposal from the Central Backend. Not yet approved: the shared
+    berri-integration-contracts repository is still planned (Addendum 01, section 1).
+    Each Path team publishes its own path-N.openapi.yaml; Path-specific fields live inside
+    `input`, `metadata` and `result`. Changes are agreed with all teams (Addendum 01, section 8).
+
+    Authentication: every call carries `Authorization: Bearer <service token>` (one token per Path).
+    Tracing: every call carries `X-Request-ID` and `X-Correlation-ID`; Paths should log and echo them.
+    Idempotency: the Path MUST treat a repeated `request_id` as the same logical request and
+    return the same execution instead of running it again.
+security:
+  - serviceToken: []
+paths:
+  /health:
+    get:
+      summary: Liveness check (no authentication required)
+      security: []
+      responses:
+        "200":
+          description: Service is up
+  /v1/executions:
+    post:
+      summary: Start (or, for a repeated request_id, return) an execution
+      parameters:
+        - $ref: "#/components/parameters/RequestId"
+        - $ref: "#/components/parameters/CorrelationId"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/ExecutionRequest" }
+      responses:
+        "200":
+          description: Finished synchronously (status completed or failed), or a repeated request_id
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/ExecutionResponse" }
+        "202":
+          description: Accepted for asynchronous processing (status accepted or processing)
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/ExecutionResponse" }
+        "4XX":
+          description: The request was invalid for this Path (not retried by the Central Backend)
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/ErrorResponse" }
+        "503":
+          description: Temporarily unavailable (the Central Backend retries a limited number of times)
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/ErrorResponse" }
+  /v1/executions/{execution_id}:
+    get:
+      summary: Current status of an execution (polled for asynchronous work)
+      parameters:
+        - name: execution_id
+          in: path
+          required: true
+          schema: { type: string }
+        - $ref: "#/components/parameters/RequestId"
+        - $ref: "#/components/parameters/CorrelationId"
+      responses:
+        "200":
+          description: Current status
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/ExecutionResponse" }
+        "404":
+          description: Unknown execution
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/ErrorResponse" }
+  /v1/queries:
+    post:
+      summary: Read-only question about one child's state in this Path (added in 0.2)
+      description: |
+        Used for parent screens (reports, progress) and for reading activity state. Must not change
+        state. Query names and their params/result are Path-specific and listed in the Path's own spec.
+        4xx answers use the shared error format; their message may be shown to the user.
+      parameters:
+        - $ref: "#/components/parameters/RequestId"
+        - $ref: "#/components/parameters/CorrelationId"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/QueryRequest" }
+      responses:
+        "200":
+          description: The answer
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/QueryResponse" }
+        "404":
+          description: The thing asked about does not exist for this child
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/ErrorResponse" }
+  /v1/session-events:
+    post:
+      summary: Session lifecycle notification (Addendum 01, section 3)
+      description: Exact shape to be agreed; this is the Central proposal. Paths should accept unknown events gracefully.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/SessionLifecycleEvent" }
+      responses:
+        "200": { description: Received }
+        "202": { description: Received }
+components:
+  securitySchemes:
+    serviceToken:
+      type: http
+      scheme: bearer
+  parameters:
+    RequestId:
+      name: X-Request-ID
+      in: header
+      schema: { type: string, format: uuid }
+    CorrelationId:
+      name: X-Correlation-ID
+      in: header
+      schema: { type: string, format: uuid }
+  schemas:
+    ExecutionRequest:
+      type: object
+      required: [request_id, child_id, session_id, input, metadata]
+      properties:
+        request_id: { type: string, format: uuid }
+        child_id: { type: string, format: uuid }
+        session_id: { type: string, format: uuid }
+        challenge_id: { type: [string, "null"] }
+        child_profile:
+          $ref: "#/components/schemas/ChildProfile"
+        input: { type: object, description: Path-specific }
+        metadata: { type: object, description: Path-specific }
+    ChildProfile:
+      type: object
+      description: Minimal child data the Paths need (added in 0.2). Paths must not store more than they need.
+      properties:
+        display_name: { type: string, description: First name or nickname }
+        profile: { type: object }
+    QueryRequest:
+      type: object
+      required: [request_id, child_id, query, params]
+      properties:
+        request_id: { type: string, format: uuid }
+        child_id: { type: string, format: uuid }
+        child_profile:
+          $ref: "#/components/schemas/ChildProfile"
+        query: { type: string, pattern: "^[a-z][a-z0-9_]{0,63}$" }
+        params: { type: object }
+    QueryResponse:
+      type: object
+      required: [request_id]
+      properties:
+        request_id: { type: string, format: uuid }
+        result: { description: Path-specific answer }
+    ExecutionResponse:
+      type: object
+      required: [request_id, execution_id, status]
+      properties:
+        request_id: { type: string, format: uuid }
+        execution_id: { type: string, maxLength: 128 }
+        status: { type: string, enum: [accepted, processing, completed, failed] }
+        result:
+          oneOf:
+            - { type: "null" }
+            - { $ref: "#/components/schemas/ResultPayload" }
+        error:
+          oneOf:
+            - { type: "null" }
+            - { $ref: "#/components/schemas/PathError" }
+    ResultPayload:
+      type: object
+      description: Level 1 reporting only (Addendum 01, section 5). Interaction detail stays in the Path.
+      properties:
+        kind:
+          type: string
+          description: activity_summary | assessment_summary | skill_progress | progress_update
+          default: activity_summary
+        summary:
+          type: [object, "null"]
+          description: |
+            Path-specific summary stored by the Central Backend. Leave it out (or null) for steps
+            that are not a reportable milestone (e.g. saving one answer): nothing is stored then.
+        output:
+          description: What the app shows next (Path-specific). Returned to the app, never stored centrally (added in 0.2).
+        progress:
+          type: array
+          items: { $ref: "#/components/schemas/ProgressUpdate" }
+    ProgressUpdate:
+      type: object
+      required: [objective]
+      additionalProperties: false
+      properties:
+        objective: { type: string, maxLength: 100 }
+        level: { type: [string, "null"], maxLength: 50 }
+        score: { type: [number, "null"] }
+        details: { type: object }
+    PathError:
+      type: object
+      required: [code, message]
+      properties:
+        code: { type: string }
+        message: { type: string }
+        details: {}
+    SessionLifecycleEvent:
+      type: object
+      required: [event_id, event, session_id, child_id, occurred_at]
+      properties:
+        event_id: { type: string, format: uuid }
+        event:
+          type: string
+          enum: [session.created, session.resumed, session.completed, session.cancelled, session.expired]
+        session_id: { type: string, format: uuid }
+        child_id: { type: string, format: uuid }
+        challenge_id: { type: [string, "null"] }
+        occurred_at: { type: string, format: date-time }
+        metadata: { type: object }
+    ErrorResponse:
+      type: object
+      required: [error]
+      properties:
+        error:
+          type: object
+          required: [code, message]
+          properties:
+            code: { type: string }
+            message: { type: string }
+            details: {}
+            request_id: { type: [string, "null"] }

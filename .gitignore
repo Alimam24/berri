@@ -1,0 +1,16 @@
+# Python
+path-standins/.venv/
+__pycache__/
+*.pyc
+path-standins/*.db
+
+# Expo / Node
+mobile/node_modules/
+mobile/.expo/
+mobile/.env
+mobile/dist/
+mobile/web-build/
+
+# OS
+.DS_Store
+Thumbs.db
