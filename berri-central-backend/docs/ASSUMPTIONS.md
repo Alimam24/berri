@@ -1,74 +1,28 @@
-# Assumptions and open questions
+# Central v1 integration handoff
 
-Handoff section 15: "If an important product requirement is missing, document the assumption and
-request clarification." Every choice below is a **default that can be changed by configuration or a
-small, local code change**. None of them changes a Path's internal design. Each needs confirmation
-from the Integration Lead or the Path teams.
+The common contract is version 1.0.0. Joint approval and live acceptance remain outstanding. Use synthetic data until all gates below pass.
 
-## Waiting on the open items in Addendum 01 (section 11)
+## Release inputs
 
-| # | Open item | What the Central Backend does now | Where to change it |
-|---|---|---|---|
-| 1 | Path 3 name and function | Wired like the other Paths as `path_3`, display name "Path 3". Not configured = sessions answer `PATH_SERVICE_UNAVAILABLE`. | `app/integrations/path_3_client.py`, `PATH_3_BASE_URL` |
-| 2 | Service token format, expiry, rotation, provisioning | One static Bearer token per Path from environment variables. Rotation = change the env var on both sides and restart. | `PATH_N_SERVICE_TOKEN`; `base_client.py` if signed tokens are chosen |
-| 3 | File storage (provider, formats, sizes, retention) | Not implemented. No files pass through the Central Backend; request bodies are capped at 1 MiB. Signed-URL upload endpoints will be added once the provider is chosen. | new `storage` module |
-| 4 | Shared parent-dashboard progress schema | Proposal: `GET /children/{id}/progress` (per Path: counts + latest level per objective). Paths report progress as `result.progress[]` items `{objective, level, score, details}`. | `app/schemas/result.py`, `app/schemas/execution.py` |
-| 5 | Polling interval, timeouts, retries | Connect 3 s, read 15 s, 2 retries with backoff (0.3 s, 0.6 s). The app decides how often to poll `GET /executions/{id}`; the Central Backend calls the Path only while unfinished. | `.env` (`PATH_*`) |
-| 6 | Progress pushed by the Path or pulled by the Central Backend | **Pull**: results are read from the execution response (sync) or on poll (async). No inbound endpoint for Paths yet. A push endpoint (`POST /internal/v1/executions/{id}/result`, authenticated with the Path's token) can be added without changing the app API. | `app/modules/executions` |
-| 7 | Integration Lead | Unknown: contract changes are proposed in `contracts/path-service.openapi.yaml` and need sign-off. | – |
+- Path 3 must supply `contracts/skill-registry.json` with a version and seven entries in `skills`. Each entry has a canonical lowercase `id`, original string `catalogue_id`, `display_name` and an array of `source_objectives`. Duplicate IDs and ambiguous mappings fail startup. Production requires seven entries. Without a local export, development exposes an empty profile and returns `insufficient_assessment_data`. The catalogue owner must verify semantic mappings and relevance against the actual dataset.
+- Replace the empty `seed/challenges.json` list with the approved Path 1 ChallengeCreate objects, each with a matching `path_metadata.skill_id`. Place Path 2's version 1.0.0 export at `contracts/path-2-challenges.json`. Its challenges require unique id and central_id, scene, title, instruction, sort_order and asset_key. The importer assigns the local id to path_metadata.challenge_id. Seeding deactivates obsolete entries for supplied Paths and legacy prototype rows. Review the export against a database copy before deployment.
+- Collect path-1.openapi.yaml, path-2.openapi.yaml and path-3.openapi.yaml beside the common contract. These files, released images, credentials, actual catalogue exports, model checkpoints, approved rubric fixtures and scene assets were unavailable in this checkout.
+- Configure a separate database or durable /data volume for each image, the documented model mounts, workers, internal port and GPU resources required by its team. Health checks verify liveness only. Check readiness and run authenticated live tests before sending traffic.
 
-## Contract v0.2: additions that need Path team sign-off
+## Operations
 
-The mobile app needs more from a Path than the handoff's request/response body, so
-`contracts/path-service.openapi.yaml` is now **v0.2.0-draft**. Each addition is optional for a Path
-that does not need it, and none changes how a Path works inside.
+Start one `python -m app.worker` process alongside the API. It retries pending erasures every 30 seconds, reconciles unfinished jobs with known Path IDs with backoff capped at 300 seconds, retries session notifications with their original IDs and purges completed tombstones after DELETION_RETENTION_DAYS (default seven). Monitor pending tasks and restore previously used services if removed from configuration. Confirm each Path prevents late jobs or requests from recreating erased data.
 
-| Addition | Why | What a Path does |
-|---|---|---|
-| `POST /v1/queries {request_id, child_id, child_profile, query, params}` → `{request_id, result}` | Read-only screens (quiz questions, a story, the current drawing challenge, a parent report) need Path data that is not an activity step and must not be stored centrally. The app calls `POST /api/v1/children/{id}/paths/{path}/queries`; Central checks the parent's access and passes the call on. | Answers named queries. 404 = unknown query or item; 409 = conflict; other 4xx are refused requests. |
-| `result.output` (any JSON) | What the app shows after a step (next question, feedback on a drawing). | Optional. Passed to the app and **never stored** by Central; re-fetched from the Path on a later `GET`. |
-| `result.summary` may be `null` | Small steps (saving one answer, turning a page) are not milestones. Addendum 01 says Central stores summaries only. | Send a summary only for a milestone; Central stores a Result only then. |
-| `child_profile {display_name, profile}` in executions and queries | Path 1 stories use the child's name. | Use it; do not keep a copy you cannot refresh (it is sent on every call). |
-| A failed step's `error.code` | Central reports `PROCESSING_FAILED` and keeps the Path's own code in `error.details.path_error_code`, so apps can react to it (e.g. `blank_drawing`). | Use stable, lowercase codes and a message written for the child or parent. |
+Use a secret manager, distinct randomly generated service tokens and JWT secret, TLS for network deployments, private service networking and ingress rate limits on registration, login and token refresh. Disable SQL echo, redact proxy logs and limit backup access. Agree retention for results, Path data, backups and logs with the data owner before collecting child data. A Path must return safe messages and summary fields only. Path 1 receives a display name. Other Paths receive an empty profile.
 
-**Stand-in Paths.** Until the Path teams deliver their services, `path-standins/app/path_service.py` (in the
-prototype folder) runs the prototype's Path 1 (quiz, stories) and Path 2 (drawing) code behind this
-contract, one process per Path with its own database. Its actions and queries are listed at the top of
-that file; the real Paths will define their own.
+## Mobile owner
 
-## Other assumptions made while building
+From the repository root review `git apply --check berri-central-backend/docs/mobile-v1.patch` and apply it in the mobile integration branch. This proposed patch covers the client API, parent dashboard, removal notice, retry IDs, partial outages and drawing guards. It has not been run on a device.
 
-1. **Path service endpoints.** The handoff fixes the request/response body but not the URLs. Proposed:
-   `POST /v1/executions`, `GET /v1/executions/{id}`, `POST /v1/queries`, `POST /v1/session-events`, `GET /health`
-   (`contracts/path-service.openapi.yaml`). The Path teams' own OpenAPI files take precedence.
-2. **Session lifecycle events** are `session.created | resumed | completed | cancelled | expired`, sent
-   best-effort after the response, with the client's limited retries. No durable outbox yet: an event
-   that fails is recorded (`lifecycle_delivered=false`) but not redelivered later.
-3. **Resume window**: an active session idle for up to 30 minutes is resumed; after that it is
-   expired and a new session starts. Starting a different challenge in the same Path cancels the old
-   session.
-4. **Execution `result` shape**: `{kind, summary|null, progress[], output}`; any extra fields are kept inside the
-   stored summary under `extra`. A `completed` execution whose `result` does not fit is marked `failed`
-   with `PATH_INVALID_RESPONSE`.
-5. **Initial challenge catalog** is copied from the prototype: one Path 1 challenge per skill
-   (`p1.<skill>`), the six Path 2 drawing challenges (`p2.<scene>`). Ids and `path_metadata` must be
-   confirmed with each Path.
-6. **Child profile data** is limited to a display name plus a free `profile` object (≤ 2 KB) for fields
-   the Paths need once their specifications say which. No birth date, surname or photo.
-7. **Roles**: `parent` and `admin` only. Children do not log in (the parent hands the device over).
-   Admins manage the catalog and have no access to child data.
-8. **Guardians**: the data model supports a second parent (`guardian`), but there is no endpoint to invite
-   one yet; that needs a product decision (invitation flow, consent).
-9. **Deleting a child** removes the Central records. Telling the Paths to delete their data needs the
-   central privacy policy (Addendum 01, section 4) and a contract operation for it.
-10. **Admins** are created from the command line only (`python -m app.cli create-admin`).
-11. **Access tokens** live 15 minutes; refresh tokens 30 days with rotation. There is no "forgot
-    password" flow yet (it needs an email provider).
+Before release register the approved illustrations by exact scene ID and test every challenge on the 400 × 300 canvas. Wire lifecycle PATCH on heartbeat, completion and cancellation. Restore pending execution IDs on navigation and poll GET directly. The patch currently resumes via identical input and the original request UUID. Handle expired sessions and changed drafts explicitly, prevent duplicate taps and show a continuing state until terminal. Add deletion-status refresh after 202. Verify token renewal, initial quiz, story, drawing, parent progress, recommendations, service outage and pending deletion on a device. Keep scores in the parent view.
 
-## Not built yet (deliberately)
+## Live acceptance
 
-- Object storage and signed URLs (waiting on item 3).
-- A push endpoint for Path progress (waiting on item 6).
-- A durable outbox for lifecycle events.
-- Rate limiting on login (add at the reverse proxy, or in-app once deployment is chosen).
-- Real Path services: the app runs against the stand-in Paths described above.
+Use disposable services only. Set CONTRACT_PATH_1_URL and CONTRACT_PATH_1_TOKEN through CONTRACT_PATH_3_URL and CONTRACT_PATH_3_TOKEN. Run `python -m pytest tests/contract -q`. Set BERRI_LIVE_URL to the Central origin and BERRI_LIVE_FIXTURE to an approved synthetic JSON file. Run `python -m pytest tests/integration/test_live_central.py -q`. The test creates temporary accounts and deletes the synthetic child. Dispose of the stack afterwards.
+
+The fixture keys are skill_id, answers (question ID to synthetic text), story_answer, central_id, strokes, expected_scores (all canonical IDs including nulls) and expected_ranking (ordered pairs of activity ID and score). Derive expectations from the approved rubric and pure recommender. Separately verify restart recovery, provider/model identity, real inference, ranking, offline erasure and UI behavior. Mock test success does not establish these properties.

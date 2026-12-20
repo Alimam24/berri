@@ -20,8 +20,8 @@ PATH_ERRORS = {
 
 
 def _schedule(background: BackgroundTasks, request: Request, events) -> None:
-    for session_id, event in events:
-        background.add_task(lifecycle.deliver, request.app.state, session_id, event)
+    for event in events:
+        background.add_task(lifecycle.deliver, request.app.state, event.id)
 
 
 @router.post("", response_model=SessionOut, status_code=status.HTTP_201_CREATED,
@@ -45,7 +45,7 @@ async def get_session(session_id: uuid.UUID, db: DB, user: CurrentUser):
               summary="Complete or cancel a session, or send a heartbeat (no status)")
 async def update_session(session_id: uuid.UUID, body: SessionUpdate, request: Request, background: BackgroundTasks,
                          db: DB, user: CurrentUser):
-    out, events = await service.update(db, user, session_id, body)
+    out, events = await service.update(db, user, session_id, body,request.app.state.settings)
     _schedule(background, request, events)
     return out
 

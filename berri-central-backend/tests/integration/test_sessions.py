@@ -64,9 +64,9 @@ async def test_complete_cancel_and_heartbeat(api, mock_paths):
 async def test_session_rules(api):
     parent = await api.register()
     child = await parent.add_child()
-    # Path 3 is not deployed
+    # Path 3 is query-only
     assert_error(await parent.post("/api/v1/sessions", json={"child_id": child["id"], "path": "path_3"}),
-                 503, "PATH_SERVICE_UNAVAILABLE")
+                 422, "INVALID_REQUEST")
     # challenge from another Path
     assert_error(await parent.post("/api/v1/sessions", json={"child_id": child["id"], "path": "path_1",
                                                               "challenge_id": "p2.river"}), 422, "INVALID_REQUEST")

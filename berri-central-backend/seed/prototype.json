@@ -1,0 +1,16 @@
+{
+  "_note": "Initial catalog, copied from the existing prototype (path-standins/data). Path 1: one challenge per social-emotional skill. Path 2: the drawing challenges in assigned order. path_metadata is Path-specific and must be confirmed against each Path's OpenAPI file. Path 3 has no content yet.",
+  "challenges": [
+    {"id": "p1.respecting_opinions", "path": "path_1", "title": "Respecting others' opinions", "sort_order": 1, "path_metadata": {"skill_id": "respecting_opinions"}},
+    {"id": "p1.conflict_resolution", "path": "path_1", "title": "Conflict resolution", "sort_order": 2, "path_metadata": {"skill_id": "conflict_resolution"}},
+    {"id": "p1.cooperation", "path": "path_1", "title": "Cooperation", "sort_order": 3, "path_metadata": {"skill_id": "cooperation"}},
+    {"id": "p1.assertiveness", "path": "path_1", "title": "Assertiveness", "sort_order": 4, "path_metadata": {"skill_id": "assertiveness"}},
+
+    {"id": "p2.river", "path": "path_2", "title": "River crossing", "sort_order": 1, "path_metadata": {"scene": "river", "instruction": "Help the girl cross the river!"}},
+    {"id": "p2.kite", "path": "path_2", "title": "Stuck kite", "sort_order": 2, "path_metadata": {"scene": "kite", "instruction": "Help the boy get his kite out of the tree!"}},
+    {"id": "p2.garden", "path": "path_2", "title": "Thirsty flowers", "sort_order": 3, "path_metadata": {"scene": "garden", "instruction": "Help the flowers get water from the well!"}},
+    {"id": "p2.rain", "path": "path_2", "title": "Rainy day", "sort_order": 4, "path_metadata": {"scene": "rain", "instruction": "Help the puppy stay dry in the rain!"}},
+    {"id": "p2.ball", "path": "path_2", "title": "Ball over the wall", "sort_order": 5, "path_metadata": {"scene": "ball", "instruction": "Help the children get their ball back!"}},
+    {"id": "p2.box", "path": "path_2", "title": "Heavy box", "sort_order": 6, "path_metadata": {"scene": "box", "instruction": "Help the friends move the heavy box up the hill!"}}
+  ]
+}

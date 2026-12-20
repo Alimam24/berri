@@ -73,6 +73,6 @@ async def test_change_password_logs_out_other_devices(api):
 async def test_role_based_access(api):
     parent = await api.register()
     admin = await api.admin()
-    body = {"id": "p3.sample", "path": "path_3", "title": "Sample"}
+    body = {"id": "p1.sample", "path": "path_1", "title": "Sample"}
     assert_error(await parent.post("/api/v1/challenges", json=body), 403, "FORBIDDEN")
     assert (await admin.post("/api/v1/challenges", json=body)).status_code == 201

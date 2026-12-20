@@ -118,9 +118,10 @@ async def make_api(tmp_path, mock_paths):
         async with app.state.engine.begin() as conn:
             await conn.run_sync(Base.metadata.create_all)
         from pathlib import Path
+
         from app.modules.challenges.service import seed_from_file
         async with app.state.sessionmaker() as db:
-            await seed_from_file(db, Path(__file__).resolve().parent.parent / "seed" / "challenges.json")
+            await seed_from_file(db, Path(__file__).resolve().parent.parent / "seed" / "prototype.json")
         client = httpx.AsyncClient(transport=httpx.ASGITransport(app=app, raise_app_exceptions=False),
                                    base_url="http://central.test")
         stack.append(client)

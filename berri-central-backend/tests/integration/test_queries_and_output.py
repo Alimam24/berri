@@ -22,7 +22,7 @@ async def test_query_rules(api):
     assert_error(await other.post(f"{url}/path_1/queries", json={"query": "report"}), 404, "NOT_FOUND")
     err = assert_error(await parent.post(f"{url}/path_1/queries", json={"query": "missing"}), 404, "NOT_FOUND")
     assert err["message"] == "That was not found."  # the Path's own message is passed on
-    assert_error(await parent.post(f"{url}/path_3/queries", json={"query": "x"}), 503, "PATH_SERVICE_UNAVAILABLE")
+    assert_error(await parent.post(f"{url}/path_3/queries", json={"query": "x"}), 422, "INVALID_REQUEST")
     assert_error(await parent.post(f"{url}/path_1/queries", json={"query": "Bad Name"}), 422, "INVALID_REQUEST")
 
 
@@ -41,7 +41,7 @@ async def test_output_is_returned_but_not_stored(api):
     session = await parent.start_session(child["id"], "path_2", "p2.river")
     body = {"request_id": str(uuid.uuid4()), "input": {}}
     r = await parent.post(f"/api/v1/sessions/{session['id']}/executions", json=body)
-    assert r.json()["output"] == {"message": "Well done!", "child_name": "Omar"}
+    assert r.json()["output"] == {"message": "Well done!", "child_name": None}
     # a retry after a network error gets the output again (fetched from the Path)
     again = await parent.post(f"/api/v1/sessions/{session['id']}/executions", json=body)
     assert again.status_code == 200 and again.json()["output"]["message"] == "Well done!"

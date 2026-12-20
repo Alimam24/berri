@@ -1,40 +1,46 @@
-"""Session lifecycle notifications to the Path services (Addendum 01, section 3).
+"""Transactional outbox. Success removes the row and records delivery on the session."""
 
-Delivered after the response is sent (background task) so a slow or unavailable Path never
-delays the app. The outcome is recorded on the session (last_lifecycle_event, lifecycle_delivered).
-Retries follow the Path client's limited-retry policy. A durable outbox with redelivery can be
-added once the shared specification fixes delivery guarantees.
-"""
-import logging
-import uuid
+from datetime import timedelta
+
+from sqlalchemy import select
 
 from ...core.exceptions import AppError
 from ...core.security import utcnow
-from ...database.models import ActivitySession
+from ...database.models import ActivitySession, Deletion, Event
 from ...schemas.execution import SessionLifecycleEvent
 
-log = logging.getLogger("berri.lifecycle")
+
+def enqueue(db, events):
+    now = utcnow()
+    rows = [Event(session_id=sid, event=name, occurred_at=now, next_attempt=now) for sid, name in events]
+    db.add_all(rows)
+    return rows
 
 
-async def deliver(app_state, session_id: uuid.UUID, event: str) -> None:
-    async with app_state.sessionmaker() as db:
-        session = await db.get(ActivitySession, session_id)
-        if session is None:
+async def deliver(state, event_id):
+    async with state.sessionmaker() as db:
+        row = await db.scalar(select(Event).where(Event.id == event_id).with_for_update())
+        if not row:
             return
-        client = app_state.paths.get(session.path)
-        delivered = False
-        if client.configured:
-            payload = SessionLifecycleEvent(
-                event_id=uuid.uuid4(), event=event, session_id=session.id, child_id=session.child_id,
-                challenge_id=session.challenge_id, occurred_at=utcnow(), metadata=session.session_metadata or {},
-            )
-            try:
-                await client.send_session_event(payload)
-                delivered = True
-            except AppError as exc:
-                log.warning("session event not delivered",
-                            extra={"fields": {"path": session.path, "session_id": str(session.id),
-                                              "event": event, "error_code": exc.code}})
-        session.last_lifecycle_event = event
-        session.lifecycle_delivered = delivered
+        session = await db.get(ActivitySession, row.session_id)
+        if not session or await db.get(Deletion, session.child_id):
+            return
+        payload = SessionLifecycleEvent(
+            event_id=row.id,
+            event=row.event,
+            session_id=session.id,
+            child_id=session.child_id,
+            challenge_id=session.challenge_id,
+            occurred_at=row.occurred_at,
+        )
+        session.last_lifecycle_event = row.event
+        try:
+            await state.paths.get(session.path).send_session_event(payload)
+        except AppError:
+            session.lifecycle_delivered = False
+            row.attempts += 1
+            row.next_attempt = utcnow() + timedelta(seconds=2 ** min(10, row.attempts))
+        else:
+            session.lifecycle_delivered = True
+            await db.delete(row)
         await db.commit()

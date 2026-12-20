@@ -23,7 +23,7 @@ def create_app(settings: Settings | None = None,
                path_transports: dict[str, httpx.AsyncBaseTransport] | None = None) -> FastAPI:
     """path_transports lets tests route Path calls to in-process mock services."""
     settings = settings or get_settings()
-    if settings.environment == "production" and settings.jwt_secret.get_secret_value() == DEFAULT_SECRET:
+    if settings.environment == "production" and (len(settings.jwt_secret.get_secret_value())<32 or settings.jwt_secret.get_secret_value().startswith("change-me")):
         raise RuntimeError("Set JWT_SECRET before running in production.")
     configure_logging(settings.log_level)
 
@@ -45,6 +45,7 @@ def create_app(settings: Settings | None = None,
         description="Platform API for the Berri mobile app. Owns accounts, children, the challenge catalog, "
                     "sessions, Path orchestration, results and progress. Every error uses the shared error format.",
         lifespan=lifespan,
+        openapi_url=None if settings.environment=="production" else "/openapi.json",
     )
     install_exception_handlers(app)
     if settings.cors_allow_origins:

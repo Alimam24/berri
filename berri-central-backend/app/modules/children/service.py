@@ -4,27 +4,44 @@ Access rule: a user sees a child only through a child_guardians row. Anything el
 reported as "not found", so the API never reveals which child ids exist.
 owner: read, update, delete, run activities. guardian: read, run activities.
 """
-import uuid
 
+import asyncio
+import uuid
+from datetime import timedelta
+
+from sqlalchemy import delete as sql_delete
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from ...core.exceptions import Forbidden, NotFound
-from ...database.models import Child, ChildGuardian, User
+from ...core.exceptions import AppError, Forbidden, NotFound
+from ...core.security import utcnow
+from ...database.models import ActivitySession, Child, ChildGuardian, Deletion, User
 from .schemas import ChildCreate, ChildOut, ChildUpdate
 
 
 def to_out(child: Child, relationship: str) -> ChildOut:
-    return ChildOut(id=child.id, display_name=child.display_name, profile=child.profile or {},
-                    relationship=relationship, created_at=child.created_at, updated_at=child.updated_at)
+    return ChildOut(
+        id=child.id,
+        display_name=child.display_name,
+        profile=child.profile or {},
+        relationship=relationship,
+        created_at=child.created_at,
+        updated_at=child.updated_at,
+    )
 
 
-async def get_accessible(db: AsyncSession, user: User, child_id: uuid.UUID, *, owner_only: bool = False) -> tuple[Child, str]:
-    row = (await db.execute(
-        select(Child, ChildGuardian.relationship)
-        .join(ChildGuardian, ChildGuardian.child_id == Child.id)
-        .where(Child.id == child_id, ChildGuardian.user_id == user.id)
-    )).first()
+async def get_accessible(
+    db: AsyncSession, user: User, child_id: uuid.UUID, *, owner_only: bool = False
+) -> tuple[Child, str]:
+    row = (
+        await db.execute(
+            select(Child, ChildGuardian.relationship)
+            .join(ChildGuardian, ChildGuardian.child_id == Child.id)
+            .where(
+                ~Child.id.in_(select(Deletion.child_id)), Child.id == child_id, ChildGuardian.user_id == user.id
+            )
+        )
+    ).first()
     if row is None:
         raise NotFound("Child not found.")
     child, relationship = row
@@ -44,12 +61,14 @@ async def create(db: AsyncSession, user: User, body: ChildCreate) -> ChildOut:
 
 
 async def list_for_user(db: AsyncSession, user: User) -> list[ChildOut]:
-    rows = (await db.execute(
-        select(Child, ChildGuardian.relationship)
-        .join(ChildGuardian, ChildGuardian.child_id == Child.id)
-        .where(ChildGuardian.user_id == user.id)
-        .order_by(Child.created_at, Child.id)
-    )).all()
+    rows = (
+        await db.execute(
+            select(Child, ChildGuardian.relationship)
+            .join(ChildGuardian, ChildGuardian.child_id == Child.id)
+            .where(~Child.id.in_(select(Deletion.child_id)), ChildGuardian.user_id == user.id)
+            .order_by(Child.created_at, Child.id)
+        )
+    ).all()
     return [to_out(c, r) for c, r in rows]
 
 
@@ -69,10 +88,48 @@ async def update(db: AsyncSession, user: User, child_id: uuid.UUID, body: ChildU
     return to_out(child, relationship)
 
 
-async def delete(db: AsyncSession, user: User, child_id: uuid.UUID) -> None:
-    """Deletes the profile and, by cascade, its sessions, executions, results and progress.
-    Path services keep their own data; deletion across services follows the central privacy
-    policy, which is still to be defined (Addendum 01, section 4)."""
-    child, _ = await get_accessible(db, user, child_id, owner_only=True)
-    await db.delete(child)
+async def deletion_status(db, user, child_id):
+    row = await db.get(Deletion, child_id)
+    if not row or row.owner_id != user.id:
+        raise NotFound("Deletion not found.")
+    return row
+
+
+async def delete(db, user, child_id, paths):
+    row = await db.get(Deletion, child_id)
+    if row:
+        await deletion_status(db, user, child_id)
+    else:
+        await get_accessible(db, user, child_id, owner_only=True)
+        await db.scalar(select(Child).where(Child.id == child_id).with_for_update())
+        if not await db.get(Deletion, child_id):
+            used = set(await db.scalars(select(ActivitySession.path).where(ActivitySession.child_id == child_id)))
+            used.update(k for k, v in paths.clients.items() if v.configured)
+            db.add(Deletion(child_id=child_id, owner_id=user.id, pending=sorted(used), next_attempt=utcnow()))
+            await db.commit()
+    return await erase(db, paths, child_id)
+
+
+async def erase(db, paths, child_id):
+    row = await db.scalar(
+        select(Deletion)
+        .where(Deletion.child_id == child_id)
+        .with_for_update()
+        .execution_options(populate_existing=True)
+    )
+    if not row or row.completed_at:
+        return True
+
+    async def confirm(path):
+        try:
+            await paths.get(path).delete_child(child_id)
+        except AppError:
+            return path
+
+    row.pending = list(filter(None, await asyncio.gather(*(confirm(p) for p in row.pending))))
+    row.next_attempt = utcnow() + timedelta(seconds=30)
+    if not row.pending:
+        await db.execute(sql_delete(Child).where(Child.id == child_id))
+        row.completed_at = utcnow()
     await db.commit()
+    return not row.pending

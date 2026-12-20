@@ -5,6 +5,7 @@ from typing import Any
 
 from pydantic import BaseModel, ConfigDict
 
+from ..modules.recommendations.service import Profile
 from .common import Page, PathName
 
 
@@ -43,6 +44,8 @@ class PathProgress(BaseModel):
     objectives: list[ObjectiveProgress]
 
 
+
 class ChildProgress(BaseModel):
     child_id: uuid.UUID
     paths: list[PathProgress]
+    skill_profile: Profile
