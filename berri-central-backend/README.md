@@ -12,7 +12,7 @@ Built to the *Central Backend Development Handoff* and *Integration Decisions Ad
 | [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | System design, auth, sessions, orchestration, errors |
 | [docs/ERD.md](docs/ERD.md) | Database diagram and constraints |
 | [docs/ASSUMPTIONS.md](docs/ASSUMPTIONS.md) | Open items, the defaults chosen, and what still needs sign-off |
-| [contracts/path-service.openapi.yaml](contracts/path-service.openapi.yaml) | The contract every Path service implements (draft) |
+| [contracts/path-service.openapi.yaml](contracts/path-service.openapi.yaml) | The contract every Path service implements (v1.0.0) |
 | [docs/openapi.json](docs/openapi.json) | The Central API (also live at `/docs` and `/openapi.json`) |
 
 **Stack:** Python 3.12 (3.11+), FastAPI, Pydantic v2, PostgreSQL, SQLAlchemy 2 (async), Alembic,
@@ -22,20 +22,17 @@ HTTPX, PyJWT, pwdlib (Argon2), Pytest, Docker Compose.
 
 ## Run it with Docker (recommended)
 
-You need Docker Desktop.
+Read the [release inputs and mobile handoff](docs/ASSUMPTIONS.md) first. Copy .env.example to .env. Set POSTGRES_PASSWORD, JWT_SECRET, three PATH_N_SERVICE_TOKEN values and PATH_N_IMAGE release references. Create .env.path-1 through .env.path-3 with the respective service settings. Supply the approved catalogue files before seeding. On Linux and Windows with Docker Compose run
 
 ```sh
-cp .env.example .env              # then edit: set POSTGRES_PASSWORD, JWT_SECRET and the three PATH_N_SERVICE_TOKEN
 docker compose up --build
 ```
 
-- Central API docs: http://localhost:8100/docs
-- Health: http://localhost:8100/api/v1/health
-- `path-1`, `path-2`, `path-3` are **mock** Path services (Path 2 behaves asynchronously, like a slow AI
-  step). When a Path team publishes its image, replace that service in `docker-compose.yml`; the Central
-  Backend needs no change.
+Central listens on http://localhost:8100. Check /api/v1/health and development /docs. The worker starts after Central becomes healthy. For isolated mock tests use a separate project and synthetic credentials.
 
-On start, the container runs the migrations and loads the challenge catalog from `seed/challenges.json`.
+```sh
+docker compose -p berri-mock -f docker-compose.mock.yml --profile mock up --build
+```
 
 Create an administrator (to manage challenges):
 
@@ -45,13 +42,7 @@ docker compose exec central python -m app.cli create-admin admin@example.com
 
 ## Run it on this computer with the mobile app (no Docker, no PostgreSQL)
 
-From the project folder above this one, run `1-setup.bat` once, then `2-start.bat` each time. That:
-
-- writes `.env` with new secrets and a SQLite database (`python -m app.cli local-env`), migrates it and loads the challenges;
-- starts the stand-in Path 1 and Path 2 services from the prototype (`path-standins/app/path_service.py`) on ports 8001 and 8002, reachable from this computer only;
-- starts this backend on port 8000 and the Expo app, which talks only to this backend.
-
-## Run it without Docker
+The root Windows batch files launch legacy prototype services. Their drawing IDs and output shapes are incompatible with v1. Use Compose for real integration on Windows. The commands below run Central independently against configured services. Run `python -m app.worker` in a second terminal after migration.
 
 You need Python 3.11+ and a PostgreSQL 14+ server.
 
@@ -94,7 +85,7 @@ pytest tests/contract       # the written contract, the Central models and the m
 | Authentication and authorization | `test_auth.py`, `test_children.py` |
 | Timeout and service failure | `tests/unit/test_path_client.py`, `test_executions.py` |
 
-Two groups are skipped unless you point them at real services:
+Live tests are skipped unless you point them at real services:
 
 ```sh
 # PostgreSQL (an EMPTY, throwaway database; the test migrates it up and back down)
@@ -116,6 +107,7 @@ With Docker running, create the test database once:
 |---|---|
 | Authentication | `POST /auth/register` · `POST /auth/login` · `POST /auth/refresh` · `POST /auth/logout` |
 | Users | `GET /users/me` · `PATCH /users/me` |
+| Parent dashboard | `GET /children/{id}/progress` · `GET /children/{id}/recommendations?top_k=5` · `GET /children/{id}/deletion-status` |
 | Children | `POST /children` · `GET /children` · `GET/PATCH/DELETE /children/{id}` · `GET /children/{id}/sessions` |
 | Challenges | `GET /challenges` · `GET /challenges/{id}` · `POST /challenges` (admin) · `PATCH /challenges/{id}` (admin) |
 | Sessions | `POST /sessions` (start or resume) · `GET /sessions/{id}` · `PATCH /sessions/{id}` (complete, cancel, heartbeat) |

@@ -19,7 +19,7 @@ flowchart LR
 
     clients -- "Bearer service token<br/>X-Request-ID · X-Correlation-ID" --> p1["Path 1 service<br/>stories & skills"]
     clients --> p2["Path 2 service<br/>problem solving"]
-    clients --> p3["Path 3 service<br/>(not defined yet)"]
+    clients --> p3["Path 3 service<br/>Personalized recommendations"]
 
     p1 --> p1db[("Path 1 data")]
     p2 --> p2db[("Path 2 data")]
@@ -66,7 +66,15 @@ Authorization:
 - **Roles**: only `admin` can create or change challenges. Admins are created with
   `python -m app.cli create-admin`; there is no public admin sign-up. Admins get no access to child data.
 
-## Sessions (Addendum 01, section 3)
+## Version 1 service boundaries
+
+Only Paths 1 and 2 have sessions. Path 3 accepts recommendation queries from Central. Guardian authorization precedes the profile read. The latest valid scored observation per registered skill wins by recorded time then immutable progress ID. Nulls, metrics, unmapped skills and Path 3 cannot change proficiency. The profile includes unassessed skills. Central sends only measured scores and top_k and validates the ranked response.
+
+Deletion commits an owner-scoped pending record before contacting configured and previously used services. Pending children disappear from guardian access. Each confirmed service leaves the retry set. Central cascades after all confirmations and retains minimal status for a limited time. DELETE returns 202 while pending and 204 on completion or authorized replay.
+
+Session events enter the outbox inside the state transaction. The worker retries delivery and polls unfinished executions independently of mobile. Finalizers lock the execution row and store status, summary and progress together. Unique execution and objective pairs protect progress without a summary. Replays of recorded work remain available after session closure.
+
+## Sessions
 
 ```mermaid
 stateDiagram-v2
@@ -111,7 +119,7 @@ sequenceDiagram
         Central-->>App: 201 execution
     end
     App->>Central: GET /executions/{id} (poll)
-    Central->>Path: GET /v1/executions/{path_execution_id} (only while unfinished)
+    Central->>Path: GET /v1/executions/{path_execution_id} (refresh or retrieve output)
     Path-->>Central: processing / completed / failed
     Central-->>App: execution (+ result when completed)
 ```
@@ -173,7 +181,7 @@ names, answers, drawings or tokens.
 
 ## Deployment
 
-- One Docker image; `docker-compose.yml` runs PostgreSQL, the Central Backend and three mock Paths.
+- One Docker image; `docker-compose.yml` runs PostgreSQL, the Central Backend and a reconciliation worker and three configured Path images.
 - Container start: `alembic upgrade head` → seed the challenge catalog → `uvicorn`.
 - Use HTTPS in front of the Central Backend in every deployed environment (a reverse proxy or the
   platform's load balancer). Set `JWT_SECRET`, `POSTGRES_PASSWORD` and the Path tokens from a secrets

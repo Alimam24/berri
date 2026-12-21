@@ -955,6 +955,104 @@
                 }
               }
             }
+          },
+          "202": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DeletionStatus"
+                }
+              }
+            },
+            "description": "Accepted"
+          }
+        }
+      }
+    },
+    "/api/v1/children/{child_id}/deletion-status": {
+      "get": {
+        "tags": [
+          "Children"
+        ],
+        "summary": "Deletion Status",
+        "operationId": "deletion_status_api_v1_children__child_id__deletion_status_get",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "child_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Child Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DeletionStatus"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Not logged in or token expired",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Logged in but not allowed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found (or not yours)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation failed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
           }
         }
       }
@@ -1279,6 +1377,106 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ChildProgress"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Not logged in or token expired",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Logged in but not allowed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found (or not yours)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation failed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/children/{child_id}/recommendations": {
+      "get": {
+        "tags": [
+          "Children"
+        ],
+        "summary": "Recommendations",
+        "operationId": "recommendations_api_v1_children__child_id__recommendations_get",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "child_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Child Id"
+            }
+          },
+          {
+            "name": "top_k",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 20,
+              "minimum": 1,
+              "default": 5,
+              "title": "Top K"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Recommendations"
                 }
               }
             }
@@ -2536,11 +2734,66 @@
   },
   "components": {
     "schemas": {
+      "Activity": {
+        "properties": {
+          "activity_id": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Activity Id"
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Title"
+          },
+          "description": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Description"
+          },
+          "score": {
+            "type": "number",
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Score"
+          },
+          "targeted_skills": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "minItems": 1,
+            "title": "Targeted Skills"
+          },
+          "reason": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Reason"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "activity_id",
+          "title",
+          "description",
+          "score",
+          "targeted_skills",
+          "reason"
+        ],
+        "title": "Activity"
+      },
       "ChallengeCreate": {
         "properties": {
           "id": {
             "type": "string",
-            "pattern": "^[a-z0-9][a-z0-9._-]{0,63}$",
+            "pattern": "^[a-z0-9][a-zA-Z0-9._-]{0,63}$",
             "title": "Id",
             "description": "Stable identifier shared with the Path service"
           },
@@ -2778,12 +3031,16 @@
             },
             "type": "array",
             "title": "Paths"
+          },
+          "skill_profile": {
+            "$ref": "#/components/schemas/Profile"
           }
         },
         "type": "object",
         "required": [
           "child_id",
-          "paths"
+          "paths",
+          "skill_profile"
         ],
         "title": "ChildProgress"
       },
@@ -2816,6 +3073,29 @@
         },
         "type": "object",
         "title": "ChildUpdate"
+      },
+      "DeletionStatus": {
+        "properties": {
+          "child_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Child Id"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "pending",
+              "completed"
+            ],
+            "title": "Status"
+          }
+        },
+        "type": "object",
+        "required": [
+          "child_id",
+          "status"
+        ],
+        "title": "DeletionStatus"
       },
       "ErrorDetail": {
         "properties": {
@@ -3071,6 +3351,92 @@
         ],
         "title": "LoginIn"
       },
+      "Measurement": {
+        "properties": {
+          "skill_id": {
+            "type": "string",
+            "title": "Skill Id"
+          },
+          "score": {
+            "anyOf": [
+              {
+                "type": "number",
+                "maximum": 100.0,
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Score"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "assessed",
+              "unassessed"
+            ],
+            "title": "Status",
+            "default": "unassessed"
+          },
+          "source_path": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "path_1",
+                  "path_2"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Source Path"
+          },
+          "objective": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Objective"
+          },
+          "updated_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Updated At"
+          },
+          "scoring_version": {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Scoring Version"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "skill_id"
+        ],
+        "title": "Measurement"
+      },
       "ObjectiveProgress": {
         "properties": {
           "objective": {
@@ -3202,6 +3568,28 @@
         ],
         "title": "PathStatus"
       },
+      "Profile": {
+        "properties": {
+          "registry_version": {
+            "type": "string",
+            "title": "Registry Version"
+          },
+          "skills": {
+            "items": {
+              "$ref": "#/components/schemas/Measurement"
+            },
+            "type": "array",
+            "title": "Skills"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "registry_version",
+          "skills"
+        ],
+        "title": "Profile"
+      },
       "QueryIn": {
         "properties": {
           "query": {
@@ -3248,6 +3636,60 @@
           "result"
         ],
         "title": "QueryOut"
+      },
+      "Recommendations": {
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "ok",
+              "no_positive_gaps",
+              "no_matching_activities",
+              "insufficient_assessment_data"
+            ],
+            "title": "Status"
+          },
+          "target_score": {
+            "type": "number",
+            "maximum": 100.0,
+            "minimum": 0.0,
+            "exclusiveMinimum": 0.0,
+            "title": "Target Score"
+          },
+          "assessed_skill_ids": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Assessed Skill Ids"
+          },
+          "skill_gaps": {
+            "additionalProperties": {
+              "type": "number",
+              "maximum": 1.0,
+              "minimum": 0.0
+            },
+            "type": "object",
+            "title": "Skill Gaps"
+          },
+          "recommendations": {
+            "items": {
+              "$ref": "#/components/schemas/Activity"
+            },
+            "type": "array",
+            "title": "Recommendations"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "status",
+          "target_score",
+          "assessed_skill_ids",
+          "skill_gaps",
+          "recommendations"
+        ],
+        "title": "Recommendations"
       },
       "RefreshIn": {
         "properties": {

@@ -5,7 +5,7 @@ from pydantic import BaseModel, ConfigDict, Field
 
 from ...schemas.common import PathName
 
-CHALLENGE_ID = r"^[a-z0-9][a-z0-9._-]{0,63}$"
+CHALLENGE_ID = r"^[a-z0-9][a-zA-Z0-9._-]{0,63}$"
 
 
 class ChallengeOut(BaseModel):

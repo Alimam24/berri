@@ -1,11 +1,12 @@
 openapi: 3.1.0
 info:
   title: Berri Path Service Contract (Central Backend proposal)
-  version: 0.2.0-draft
+  version: 1.0.0
   description: |
     What the Central Backend expects every Path service to expose.
-    STATUS: draft proposal from the Central Backend. Not yet approved: the shared
-    berri-integration-contracts repository is still planned (Addendum 01, section 1).
+    Path 1 and 2 support activities. Path 3 supports recommend_activities only,
+    returns 422 UNSUPPORTED_OPERATION for POST executions, 404 for polling and 202 for events.
+    Companion contracts [Path 1](path-1.openapi.yaml), [Path 2](path-2.openapi.yaml), [Path 3](path-3.openapi.yaml).
     Each Path team publishes its own path-N.openapi.yaml; Path-specific fields live inside
     `input`, `metadata` and `result`. Changes are agreed with all teams (Addendum 01, section 8).
 
@@ -16,6 +17,17 @@ info:
 security:
   - serviceToken: []
 paths:
+  /v1/children/{child_id}:
+    delete:
+      summary: Erase child data and cancel pending jobs idempotently
+      parameters:
+        - {name: child_id, in: path, required: true, schema: {type: string, format: uuid}}
+        - $ref: "#/components/parameters/RequestId"
+        - $ref: "#/components/parameters/CorrelationId"
+      responses:
+        "204": {description: Erased or absent}
+        "401": {description: Unauthorized}
+        "503": {description: Retry later}
   /health:
     get:
       summary: Liveness check (no authentication required)
@@ -24,6 +36,7 @@ paths:
         "200":
           description: Service is up
   /v1/executions:
+    x-path-capabilities: {path_1: execute, path_2: execute, path_3: unsupported}
     post:
       summary: Start (or, for a repeated request_id, return) an execution
       parameters:
@@ -77,6 +90,8 @@ paths:
             application/json:
               schema: { $ref: "#/components/schemas/ErrorResponse" }
   /v1/queries:
+    x-path-3-query: recommend_activities
+    x-path-3-result: { $ref: "#/components/schemas/Recommendations" }
     post:
       summary: Read-only question about one child's state in this Path (added in 0.2)
       description: |
@@ -136,7 +151,7 @@ components:
         request_id: { type: string, format: uuid }
         child_id: { type: string, format: uuid }
         session_id: { type: string, format: uuid }
-        challenge_id: { type: [string, "null"] }
+        challenge_id: { type: [string, "null"], maxLength: 64 }
         child_profile:
           $ref: "#/components/schemas/ChildProfile"
         input: { type: object, description: Path-specific }
@@ -148,6 +163,18 @@ components:
         display_name: { type: string, description: First name or nickname }
         profile: { type: object }
     QueryRequest:
+      if:
+        properties: {query: {const: recommend_activities}}
+      then:
+        required: [params]
+        properties:
+          params:
+            type: object
+            additionalProperties: false
+            required: [skill_scores, top_k]
+            properties:
+              skill_scores: {type: object, additionalProperties: {type: number, minimum: 0, maximum: 100}}
+              top_k: {type: integer, minimum: 1, maximum: 20}
       type: object
       required: [request_id, child_id, query, params]
       properties:
@@ -159,16 +186,22 @@ components:
         params: { type: object }
     QueryResponse:
       type: object
-      required: [request_id]
+      required: [request_id, result]
       properties:
         request_id: { type: string, format: uuid }
         result: { description: Path-specific answer }
     ExecutionResponse:
+      oneOf:
+        - required: [result]
+          properties: {status: {const: completed}, result: {type: object}, error: {type: "null"}}
+        - required: [error]
+          properties: {status: {const: failed}, result: {type: "null"}, error: {type: object}}
+        - properties: {status: {enum: [accepted, processing]}, result: {type: "null"}, error: {type: "null"}}
       type: object
       required: [request_id, execution_id, status]
       properties:
         request_id: { type: string, format: uuid }
-        execution_id: { type: string, maxLength: 128 }
+        execution_id: { type: string, minLength: 1, maxLength: 128 }
         status: { type: string, enum: [accepted, processing, completed, failed] }
         result:
           oneOf:
@@ -184,7 +217,7 @@ components:
       properties:
         kind:
           type: string
-          description: activity_summary | assessment_summary | skill_progress | progress_update
+          enum: [activity_summary, assessment_summary, skill_progress, progress_update]
           default: activity_summary
         summary:
           type: [object, "null"]
@@ -197,11 +230,19 @@ components:
           type: array
           items: { $ref: "#/components/schemas/ProgressUpdate" }
     ProgressUpdate:
+      if:
+        properties: {objective: {pattern: "^skill[.]"}, score: {type: number}}
+        required: [score]
+      then:
+        required: [details]
+        properties:
+          score: {minimum: 0, maximum: 100}
+          details: {required: [source, scoring_version]}
       type: object
       required: [objective]
       additionalProperties: false
       properties:
-        objective: { type: string, maxLength: 100 }
+        objective: { type: string, minLength: 1, maxLength: 100 }
         level: { type: [string, "null"], maxLength: 50 }
         score: { type: [number, "null"] }
         details: { type: object }
@@ -222,7 +263,7 @@ components:
           enum: [session.created, session.resumed, session.completed, session.cancelled, session.expired]
         session_id: { type: string, format: uuid }
         child_id: { type: string, format: uuid }
-        challenge_id: { type: [string, "null"] }
+        challenge_id: { type: [string, "null"], maxLength: 64 }
         occurred_at: { type: string, format: date-time }
         metadata: { type: object }
     ErrorResponse:
@@ -237,3 +278,85 @@ components:
             message: { type: string }
             details: {}
             request_id: { type: [string, "null"] }
+    Activity:
+      additionalProperties: false
+      properties:
+        activity_id:
+          minLength: 1
+          title: Activity Id
+          type: string
+        title:
+          minLength: 1
+          title: Title
+          type: string
+        description:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Description
+        score:
+          maximum: 1
+          minimum: 0
+          title: Score
+          type: number
+        targeted_skills:
+          items:
+            type: string
+          minItems: 1
+          title: Targeted Skills
+          type: array
+        reason:
+          minLength: 1
+          title: Reason
+          type: string
+      required:
+      - activity_id
+      - title
+      - description
+      - score
+      - targeted_skills
+      - reason
+      title: Activity
+      type: object
+    Recommendations:
+      additionalProperties: false
+      properties:
+        status:
+          enum:
+          - ok
+          - no_positive_gaps
+          - no_matching_activities
+          - insufficient_assessment_data
+          title: Status
+          type: string
+        target_score:
+          exclusiveMinimum: 0
+          maximum: 100
+          minimum: 0
+          title: Target Score
+          type: number
+        assessed_skill_ids:
+          items:
+            type: string
+          title: Assessed Skill Ids
+          type: array
+        skill_gaps:
+          additionalProperties:
+            maximum: 1
+            minimum: 0
+            type: number
+          title: Skill Gaps
+          type: object
+        recommendations:
+          items:
+            $ref: '#/components/schemas/Activity'
+          title: Recommendations
+          type: array
+      required:
+      - status
+      - target_score
+      - assessed_skill_ids
+      - skill_gaps
+      - recommendations
+      title: Recommendations
+      type: object

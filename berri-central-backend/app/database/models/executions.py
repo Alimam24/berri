@@ -4,7 +4,7 @@ from datetime import datetime
 from sqlalchemy import CheckConstraint, ForeignKey, Integer, String, Uuid
 from sqlalchemy.orm import Mapped, mapped_column
 
-from ..base import Base, JSONType, created_at_col, updated_at_col, uuid_pk, UTCDateTime
+from ..base import Base, JSONType, UTCDateTime, created_at_col, updated_at_col, uuid_pk
 from .challenges import PATH_CHECK
 
 EXECUTION_STATUSES = ("accepted", "processing", "completed", "failed")
@@ -40,3 +40,6 @@ class Execution(Base):
     created_at: Mapped[datetime] = created_at_col()
     updated_at: Mapped[datetime] = updated_at_col()
     completed_at: Mapped[datetime | None] = mapped_column(UTCDateTime)
+    next_poll: Mapped[datetime | None] = mapped_column(UTCDateTime)
+    polls: Mapped[int] = mapped_column(Integer, default=0, server_default="0")
+    action: Mapped[str | None] = mapped_column(String(32))

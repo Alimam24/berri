@@ -1,0 +1,233 @@
+--- a/mobile/src/api.js
++++ b/mobile/src/api.js
+@@ -1,3 +1,5 @@
++import AsyncStorage from '@react-native-async-storage/async-storage';
++import { drafts } from './storage';
+ // Talks to the Berri Central Backend (/api/v1). The address comes from mobile/.env (written by 2-start.bat).
+ // The app never calls a Path service directly: activity steps go through Central sessions and executions,
+ // and read-only screens use Central's Path queries.
+@@ -124,44 +126,50 @@
+   return res.result;
+ }
+
+-// One activity session per child and Path, reused while it stays active.
+ const sessions = new Map();
+-async function sessionFor(childId, path) {
+-  const key = `${childId}:${path}`;
+-  if (!sessions.has(key)) {
+-    const s = await post('/sessions', { child_id: childId, path });
+-    sessions.set(key, s.id);
+-  }
+-  return sessions.get(key);
+-}
+-
+-// Runs one activity step in a Path and returns what the Path wants the app to show.
+-// A step the Path refuses (blank drawing, quiz already sent...) becomes an ApiError with the Path's
+-// own code and child-friendly message.
+-async function step(childId, path, input, retried = false) {
+-  const sessionId = await sessionFor(childId, path);
++const inFlight = new Map();
++function step(childId, path, input) {
++  const key = 'berri.step.' + childId + '.' + path;
++  const previous = inFlight.get(key);
++  if (previous) return previous.then(() => step(childId, path, input));
++  const pending = runStep(key, childId, path, input).finally(() => inFlight.delete(key));
++  inFlight.set(key, pending);
++  return pending;
++}
++async function runStep(key, childId, path, input) {
++  let job = JSON.parse(await AsyncStorage.getItem(key) || 'null');
++  const action = input.action;
++  if (job && job.action !== action) throw new ApiError('Resume your previous step first.', { code: 'pending' });
++  if (!job) {
++    const catalogue = path === 'path_2' ? await get('/challenges?path=path_2') : [];
++    const challenge = catalogue.find(c => c.path_metadata.challenge_id === input.challenge_id);
++    const session = await post('/sessions', { child_id: childId, path, challenge_id: challenge?.id });
++    sessions.set(key, session.id);
++    job = { session: session.id, request_id: newId(), action };
++    await AsyncStorage.setItem(key, JSON.stringify(job));
++  }
+   let ex;
+   try {
+-    ex = await post(`/sessions/${sessionId}/executions`, { request_id: newId(), input });
+-  } catch (e) {
+-    // The session ended (timed out or replaced): start a new one and try once more.
+-    if (!retried && (e.code === 'CONFLICT' || e.code === 'NOT_FOUND')) {
+-      sessions.delete(`${childId}:${path}`);
+-      return step(childId, path, input, true);
+-    }
++    ex = await post(`/sessions/${job.session}/executions`, { request_id: job.request_id, input });
++    job.id = ex.id;
++    await AsyncStorage.setItem(key, JSON.stringify(job));
++  } catch (e) {
++    if (e.status === 422 || e.status === 404) await AsyncStorage.removeItem(key);
+     throw e;
+   }
+-  for (let i = 0; i < 40 && (ex.status === 'accepted' || ex.status === 'processing'); i += 1) {
+-    await wait(750);
+-    ex = await get(`/executions/${ex.id}`);
+-  }
++  for (let i = 0; i < 15 && ['accepted','processing'].includes(ex.status); i++) {
++    await wait(Math.min(4000, 500 * 2 ** i));
++    ex = await get(`/executions/${job.id}`);
++  }
++  if (ex.status === 'completed' && ex.output == null) throw new ApiError('Resume to retrieve your result.', { code: 'pending' });
++  if (['failed','completed'].includes(ex.status)) await AsyncStorage.removeItem(key);
+   if (ex.status === 'failed') {
+     // Central's code is always PROCESSING_FAILED; the Path's own code (e.g. blank_drawing) is in details.
+     const err = ex.error || {};
+     const code = (err.details && err.details.path_error_code) || err.code || 'failed';
+     throw new ApiError(err.message || 'Something went wrong.', { status: 422, code });
+   }
+-  if (ex.status !== 'completed') throw new ApiError('This is taking too long. Please try again.', { code: 'timeout' });
++  if (ex.status !== 'completed') throw new ApiError('Still processing. Resume to check the result.', { code: 'timeout' });
+   return ex.output;
+ }
+
+@@ -180,14 +188,22 @@
+
+   listChildren: async () => (await get('/children')).map(asChild),
+   createChild: async (name) => asChild(await post('/children', { display_name: name })),
+-  deleteChild: (childId) => del(`/children/${childId}`),
++  progress: id => get(`/children/${id}/progress`),
++  recommendations: id => get(`/children/${id}/recommendations?top_k=5`),
++  deletionStatus: id => get(`/children/${id}/deletion-status`),
++  deleteChild: async id => {
++    const result = await del(`/children/${id}`);
++    await drafts.clear(id);
++    await AsyncStorage.multiRemove(['path_1','path_2'].map(path => 'berri.step.' + id + '.' + path));
++    return result;
++  },
+   childOverview: async (childId) => {
+     const [child, p1, p2] = await Promise.all([
+       get(`/children/${childId}`),
+-      query(childId, 'path_1', 'overview'),
+-      query(childId, 'path_2', 'progress'),
++      query(childId, 'path_1', 'overview').catch(() => null),
++      query(childId, 'path_2', 'progress').catch(() => null),
+     ]);
+-    return { child: asChild(child), skills: p1.skills, problem_solving: { done: p2.done, total: p2.total } };
++    return { child: asChild(child), skills: p1?.skills || [], socialOffline: !p1, problem_solving: p2 };
+   },
+
+   // Path 1 · assessment
+@@ -212,5 +228,5 @@
+     step(childId, 'path_2', { action: 'submit_drawing', challenge_id: challengeId, strokes }),
+   completeChallenge: (childId, challengeId) =>
+     step(childId, 'path_2', { action: 'complete_challenge', challenge_id: challengeId }),
+-  challengeProgress: (childId) => query(childId, 'path_2', 'progress'),
++  challengeProgress: (childId) => query(childId, 'path_2', 'progress').catch(() => null),
+ };
+--- a/mobile/src/problem/scenes.js
++++ b/mobile/src/problem/scenes.js
+@@ -164,7 +164,9 @@
+
+ const SCENES = { river: River, kite: Kite, garden: Garden, rain: Rain, ball: Ball, box: Box };
+
++export const hasScene = name => Object.prototype.hasOwnProperty.call(SCENES, name);
+ export default function Scene({ name }) {
+-  const Comp = SCENES[name] || River;
++  if (!hasScene(name)) return null;
++  const Comp = SCENES[name];
+   return <Comp />;
+ }
+--- a/mobile/app/problem/[childId]/index.js
++++ b/mobile/app/problem/[childId]/index.js
+@@ -19,10 +19,10 @@
+ import { PICTURE_H, PICTURE_W, isNearlyBlank } from '../../../src/problem/strokes';
+
+ // Four outcomes → four encouraging screens. The outcome name itself is never shown.
++import { hasScene } from '../../../src/problem/scenes';
+ const FEEDBACK = {
+   correct: { title: 'Amazing!', message: 'You found a way to solve the problem!', icon: 'star-outline' },
+   partially_correct: { title: 'Great idea!', message: 'You’re almost there. Can you improve it?', icon: 'lightbulb-on-outline' },
+-  ineffective: { title: 'Interesting attempt!', message: 'What else could you try?', icon: 'magnify' },
+   incorrect: { title: 'That’s okay!', message: 'Every problem has different possibilities. Give it another try!', icon: 'refresh' },
+ };
+
+@@ -69,6 +69,7 @@
+     setLoadError(null);
+     try {
+       const [now, draft] = await Promise.all([api.currentChallenge(childId), drafts.load(childId)]);
++      if (!now.finished && !hasScene(now.challenge.scene)) throw new Error('This scene is unavailable.');
+       setCurrent(now);
+       if (now.finished) {
+         setPhase('finished');
+@@ -161,6 +162,7 @@
+     const slowTimer = setTimeout(() => setSlow(true), SLOW_MS);
+     try {
+       const [res] = await Promise.all([api.submitDrawing(childId, current.challenge.id, strokes), wait(MIN_PROCESSING_MS)]);
++      if (!Object.prototype.hasOwnProperty.call(FEEDBACK, res.outcome)) throw new Error('Unknown outcome');
+       setResult(res);
+       setCurrent((c) => ({ ...c, tries: res.tries }));
+       setPhase('feedback');
+@@ -462,7 +464,7 @@
+
+   // ---------- Screens 6 + 7 · Feedback, Edit / Try Again ----------
+   if (phase === 'feedback' && result) {
+-    const fb = FEEDBACK[result.outcome] || FEEDBACK.incorrect;
++    const fb = FEEDBACK[result.outcome];
+     const solved = result.outcome === 'correct';
+     const promote = result.promote_continue;
+     const drawW = isLandscape ? Math.min(layout.width * 0.45, (layout.height - 120) * (PICTURE_W / PICTURE_H)) : Math.min(layout.width - pagePadding * 2, 520);
+--- a/mobile/app/child/[childId]/index.js
++++ b/mobile/app/child/[childId]/index.js
+@@ -1,6 +1,6 @@
+ // Parent · Child profile: activities to hand over, skills and reports.
+ import { useState } from 'react';
+-import { Pressable, StyleSheet, View } from 'react-native';
++import { Alert, Pressable, StyleSheet, View } from 'react-native';
+ import { router, useLocalSearchParams } from 'expo-router';
+ import { Feather } from '@expo/vector-icons';
+ import { api } from '../../../src/api';
+@@ -35,6 +35,8 @@
+   const { childId } = useLocalSearchParams();
+   const { isTablet } = useLayout();
+   const { data, error, loading, reload } = useLoad(() => api.childOverview(childId), [childId], { reloadOnFocus: true });
++  const progress = useLoad(() => api.progress(childId), [childId], { reloadOnFocus: true });
++  const ranked = useLoad(() => api.recommendations(childId), [childId], { reloadOnFocus: true });
+   const [confirmRemove, setConfirmRemove] = useState(false);
+
+   if (loading && !data) return <Screen><LoadingView /></Screen>;
+@@ -46,7 +48,8 @@
+   const remove = async () => {
+     setConfirmRemove(false);
+     try {
+-      await api.deleteChild(childId);
++      const result = await api.deleteChild(childId);
++      if (result?.status === 'pending') Alert.alert('Removal pending', 'Access has ended. Berri is still deleting activity data.');
+       router.back();
+     } catch (e) {
+       reload();
+@@ -79,17 +82,27 @@
+         <ActivityCard
+           icon="book-open"
+           title="Story time"
+-          line={quizDone ? 'Stories for the skills you chose' : 'Do a skill quiz first'}
+-          onPress={() => router.push(`/child/${childId}/stories`)}
++          line={data.socialOffline ? 'Unavailable. Tap to retry' : quizDone ? 'Stories for the skills you chose' : 'Do a skill quiz first'}
++          onPress={data.socialOffline ? reload : () => router.push(`/child/${childId}/stories`)}
+         />
+         <ActivityCard
+           icon="edit-3"
+           title="Problem solving"
+-          line={`${ps.done} of ${ps.total} drawing challenges done`}
+-          onPress={() => router.push(`/problem/${childId}`)}
++          line={ps ? `${ps.done} of ${ps.total} drawing challenges done` : 'Unavailable. Tap to retry'}
++          onPress={ps ? () => router.push(`/problem/${childId}`) : reload}
+         />
+       </View>
+
++      <AppText variant="label" color={colors.inkMuted} style={styles.section}>
++        PARENT PROGRESS
++      </AppText>
++      {progress.error && <Button title="Retry progress" onPress={progress.reload} />}
++      {progress.data?.skill_profile.skills.map(s => <AppText key={s.skill_id}>{s.skill_id} · {s.score ?? 'Unassessed'}</AppText>)}
++      <AppText variant="heading">Recommended activities</AppText>
++      {ranked.loading && <AppText>Loading activities…</AppText>}
++      {ranked.error && <Button title="Activities unavailable. Retry" onPress={ranked.reload} />}
++      {ranked.data?.recommendations.map(a => <Card key={a.activity_id}><AppText>{a.title}</AppText><AppText>{a.description || a.reason}</AppText></Card>)}
++      {ranked.data && ranked.data.status !== 'ok' && <AppText>{ranked.data.status === 'insufficient_assessment_data' ? 'More assessment data is needed.' : 'No matching activities right now.'}</AppText>}
+       <AppText variant="label" color={colors.inkMuted} style={styles.section}>
+         SKILLS
+       </AppText>

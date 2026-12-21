@@ -4,7 +4,7 @@ from datetime import datetime
 from sqlalchemy import CheckConstraint, Float, ForeignKey, Index, String, Uuid
 from sqlalchemy.orm import Mapped, mapped_column
 
-from ..base import Base, JSONType, uuid_pk, UTCDateTime
+from ..base import Base, JSONType, UTCDateTime, uuid_pk
 from .challenges import PATH_CHECK
 
 
@@ -36,6 +36,7 @@ class ProgressRecord(Base):
     __tablename__ = "progress_records"
     __table_args__ = (
         CheckConstraint(PATH_CHECK, name="path"),
+        Index("uq_progress_execution_objective","execution_id","objective",unique=True),
         Index("ix_progress_child_path_objective", "child_id", "path", "objective"),
     )
 
@@ -48,3 +49,4 @@ class ProgressRecord(Base):
     details: Mapped[dict] = mapped_column(JSONType, nullable=False, default=dict)
     result_id: Mapped[uuid.UUID | None] = mapped_column(Uuid, ForeignKey("results.id", ondelete="SET NULL"))
     recorded_at: Mapped[datetime] = mapped_column(UTCDateTime, nullable=False)
+    execution_id: Mapped[uuid.UUID | None] = mapped_column(Uuid, ForeignKey("executions.id", ondelete="CASCADE"))

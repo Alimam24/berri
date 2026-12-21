@@ -4,22 +4,25 @@ These models are the Central Backend's side of the contract. The same shapes are
 in contracts/path-service.openapi.yaml for the Path teams. Path-specific fields live inside
 `input`, `metadata` and `result`, which are free-form objects.
 """
+
 import uuid
 from datetime import datetime
 from typing import Any, Literal
 
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 ExecutionStatus = Literal["accepted", "processing", "completed", "failed"]
 
-SessionEvent = Literal["session.created", "session.resumed", "session.completed", "session.cancelled", "session.expired"]
+SessionEvent = Literal[
+    "session.created", "session.resumed", "session.completed", "session.cancelled", "session.expired"
+]
 
 
 class PathError(BaseModel):
     model_config = ConfigDict(extra="allow")
 
-    code: str
-    message: str
+    code: str = Field(min_length=1, max_length=100)
+    message: str = Field(min_length=1)
     details: Any = None
 
 
@@ -29,9 +32,10 @@ class PathExecutionRequest(BaseModel):
     request_id: uuid.UUID
     child_id: uuid.UUID
     session_id: uuid.UUID
-    challenge_id: str | None = None
-    child_profile: dict[str, Any] = Field(default_factory=dict,
-                                          description="Profile fields the Path needs: display_name and profile")
+    challenge_id: str | None = Field(None, max_length=64)
+    child_profile: dict[str, Any] = Field(
+        default_factory=dict, description="Profile fields the Path needs: display_name and profile"
+    )
     input: dict[str, Any] = Field(default_factory=dict)
     metadata: dict[str, Any] = Field(default_factory=dict)
 
@@ -54,7 +58,7 @@ class PathQueryResponse(BaseModel):
     model_config = ConfigDict(extra="allow")
 
     request_id: uuid.UUID
-    result: Any = None
+    result: Any
 
 
 class PathExecutionResponse(BaseModel):
@@ -67,10 +71,20 @@ class PathExecutionResponse(BaseModel):
     model_config = ConfigDict(extra="allow")
 
     request_id: uuid.UUID
-    execution_id: str = Field(..., min_length=1, max_length=128)
+    execution_id: str = Field(..., min_length=1, max_length=128, pattern=r"^[^/?#]+$")
     status: ExecutionStatus
     result: dict[str, Any] | None = None
     error: PathError | None = None
+
+    @model_validator(mode="after")
+    def conditional(self):
+        if self.execution_id in (".", ".."):
+            raise ValueError("Invalid execution ID")
+        if (self.status == "completed") != (self.result is not None) or (self.status == "failed") != (
+            self.error is not None
+        ):
+            raise ValueError("Status does not match result/error")
+        return self
 
 
 class ProgressUpdate(BaseModel):
@@ -80,7 +94,18 @@ class ProgressUpdate(BaseModel):
 
     objective: str = Field(..., min_length=1, max_length=100)
     level: str | None = Field(None, max_length=50)
-    score: float | None = None
+    score: float | None = Field(None, strict=True, allow_inf_nan=False)
+
+    @model_validator(mode="after")
+    def valid_score(self):
+        if self.objective.startswith("skill.") and self.score is not None:
+            if not 0 <= self.score <= 100 or not all(
+                isinstance(self.details.get(k), str) and self.details[k].strip()
+                for k in ("source", "scoring_version")
+            ):
+                raise ValueError("Invalid skill score or provenance")
+        return self
+
     details: dict[str, Any] = Field(default_factory=dict)
 
 
@@ -94,12 +119,44 @@ class PathResultPayload(BaseModel):
     output   -> what the app needs to show next (Path-specific). Passed back to the app,
                 never stored by the Central Backend.
     kind     -> activity_summary | assessment_summary | skill_progress | progress_update
-    Anything else in `result` is kept inside the stored summary under "extra".
+
     """
 
     model_config = ConfigDict(extra="allow")
 
-    kind: str = Field("activity_summary", max_length=32)
+    @model_validator(mode="after")
+    def unique(self):
+        for fields in [self.summary or {}, *(p.details for p in self.progress)]:
+            if any(
+                k.lower()
+                in {
+                    "answer",
+                    "answers",
+                    "strokes",
+                    "drawing",
+                    "prompt",
+                    "trace",
+                    "token",
+                    "password",
+                    "child_name",
+                    "input",
+                    "output",
+                    "text",
+                    "report",
+                    "scenes",
+                    "questions",
+                }
+                or isinstance(v, (list, dict))
+                for k, v in fields.items()
+            ):
+                raise ValueError("Interaction data is forbidden in milestones")
+        if len({p.objective for p in self.progress}) != len(self.progress):
+            raise ValueError("Duplicate objective")
+        return self
+
+    kind: Literal["activity_summary", "assessment_summary", "progress_update", "skill_progress"] = (
+        "activity_summary"
+    )
     summary: dict[str, Any] | None = None
     progress: list[ProgressUpdate] = Field(default_factory=list)
     output: Any = None
@@ -113,6 +170,58 @@ class SessionLifecycleEvent(BaseModel):
     event: SessionEvent
     session_id: uuid.UUID
     child_id: uuid.UUID
-    challenge_id: str | None = None
+    challenge_id: str | None = Field(None, max_length=64)
     occurred_at: datetime
     metadata: dict[str, Any] = Field(default_factory=dict)
+
+
+class DrawingSubmission(BaseModel):
+    model_config = ConfigDict(strict=True)
+    submission_id: int = Field(gt=0)
+    outcome: Literal["correct", "partially_correct", "incorrect"]
+    tries: int = Field(gt=0)
+    promote_continue: bool
+
+
+class ChallengeCompletion(BaseModel):
+    kind: Literal["solved", "effort"]
+    strokes: list[list[tuple[float, float]]]
+    next: dict
+
+
+class Saved(BaseModel):
+    ok: Literal[True]
+
+
+class SkillRef(BaseModel):
+    id: str
+    name: str
+
+
+class AssessmentView(BaseModel):
+    id: int = Field(strict=True, gt=0)
+    child_id: uuid.UUID
+    child_name: str
+    skill: SkillRef
+    status: str
+    questions: list[dict] = Field(min_length=1)
+    answers: dict[str, str]
+
+
+class Scene(BaseModel):
+    mood: Literal["neutral", "worried", "idea", "happy"]
+    text: str
+
+
+class StoryView(BaseModel):
+    id: int = Field(strict=True, gt=0)
+    child_id: uuid.UUID
+    skill: SkillRef
+    title: str
+    characters: list[dict]
+    scenes: list[Scene] = Field(min_length=1)
+    question: str
+    status: Literal["new", "reading", "answered"]
+    current_scene: int = Field(ge=0)
+    answer: str | None
+    created_at: datetime

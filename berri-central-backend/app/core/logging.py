@@ -25,7 +25,7 @@ class JsonFormatter(logging.Formatter):
         if isinstance(extra, dict):
             data.update(extra)
         if record.exc_info:
-            data["exception"] = self.formatException(record.exc_info)
+            data["exception"] = record.exc_info[0].__name__
         return json.dumps(data, default=str)
 
 

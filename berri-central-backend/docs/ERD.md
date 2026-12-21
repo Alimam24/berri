@@ -1,7 +1,7 @@
 # Central database (ERD)
 
 PostgreSQL, database `berri_central`, owned only by the Central Backend. Created by the Alembic
-migration `migrations/versions/0001_initial_schema.py`. All cross-service ids are UUIDs; challenge ids
+migrations 0001 and 0002. All cross-service ids are UUIDs; challenge ids
 are stable strings shared with the Paths.
 
 ```mermaid
@@ -13,6 +13,8 @@ erDiagram
     challenges ||--o{ activity_sessions : "is played in"
     activity_sessions ||--o{ executions : "contains"
     children ||--o{ executions : "for"
+    activity_sessions ||--o{ session_events : "queues"
+    executions ||--o{ progress_records : "records"
     executions ||--o| results : "produces"
     children ||--o{ results : "has"
     activity_sessions ||--o{ results : "summarised in"
@@ -131,3 +133,5 @@ erDiagram
 
 Indexes cover every foreign key used in lookups, plus `(child_id, started_at)` on sessions,
 `(child_id, recorded_at)` on results and `(child_id, path, objective)` on progress.
+
+Migration 0002 also adds poll scheduling and the action identifier to executions. The deletions table retains owner and child UUIDs independently of the cascade, remaining services, retry time and completion time. Legacy progress rows without an unambiguous result link keep a null execution ID.

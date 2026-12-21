@@ -22,16 +22,13 @@ async def record_completed_execution(db: AsyncSession, execution: Execution, pay
     result = None
     if payload.summary is not None:
         summary = dict(payload.summary)
-        extra = payload.model_extra or {}
-        if extra:
-            summary["extra"] = extra
         result = Result(child_id=execution.child_id, session_id=execution.session_id, execution_id=execution.id,
                         challenge_id=execution.challenge_id, path=execution.path, kind=payload.kind,
                         summary=summary, recorded_at=now)
         db.add(result)
         await db.flush()
     for item in payload.progress:
-        db.add(ProgressRecord(child_id=execution.child_id, path=execution.path, objective=item.objective,
+        db.add(ProgressRecord(execution_id=execution.id,child_id=execution.child_id, path=execution.path, objective=item.objective,
                               level=item.level, score=item.score, details=item.details,
                               result_id=result.id if result else None, recorded_at=now))
     return result

@@ -1,12 +1,23 @@
 """Import every model here so Base.metadata (and Alembic) sees all tables."""
-from .users import RefreshToken, User
-from .children import Child, ChildGuardian
+
 from .challenges import Challenge
-from .sessions import ActivitySession
+from .children import Child, ChildGuardian
+from .delivery import Deletion, Event
 from .executions import Execution
 from .results import ProgressRecord, Result
+from .sessions import ActivitySession
+from .users import RefreshToken, User
 
 __all__ = [
-    "User", "RefreshToken", "Child", "ChildGuardian", "Challenge",
-    "ActivitySession", "Execution", "Result", "ProgressRecord",
+    "Event",
+    "Deletion",
+    "User",
+    "RefreshToken",
+    "Child",
+    "ChildGuardian",
+    "Challenge",
+    "ActivitySession",
+    "Execution",
+    "Result",
+    "ProgressRecord",
 ]

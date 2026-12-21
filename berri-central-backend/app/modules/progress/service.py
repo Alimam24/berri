@@ -13,9 +13,10 @@ from ...core.security import as_utc
 from ...database.models import ActivitySession, ProgressRecord, Result, User
 from ...schemas.result import ChildProgress, ObjectiveProgress, PathProgress
 from ..children.service import get_accessible
+from ..recommendations.service import profile
 
 
-async def child_progress(db: AsyncSession, user: User, child_id: uuid.UUID) -> ChildProgress:
+async def child_progress(db: AsyncSession, user: User, child_id: uuid.UUID,registry) -> ChildProgress:
     await get_accessible(db, user, child_id)
 
     completed = dict((await db.execute(
@@ -39,7 +40,7 @@ async def child_progress(db: AsyncSession, user: User, child_id: uuid.UUID) -> C
         else:
             seen.history_count += 1
 
-    return ChildProgress(child_id=child_id, paths=[
+    return ChildProgress(child_id=child_id,skill_profile=await profile(db,child_id,registry), paths=[
         PathProgress(path=p, activities_completed=completed.get(p, 0),
                      sessions_started=sessions.get(p, (0, None))[0],
                      last_activity_at=as_utc(sessions.get(p, (0, None))[1]),

@@ -3,7 +3,9 @@
 Nothing here is hardcoded per environment: database, secrets and Path service URLs
 must be supplied by the deployment.
 """
+
 from functools import lru_cache
+from typing import Literal
 
 from pydantic import Field, SecretStr
 from pydantic_settings import BaseSettings, SettingsConfigDict
@@ -15,7 +17,9 @@ class Settings(BaseSettings):
     model_config = SettingsConfigDict(env_file=".env", env_file_encoding="utf-8", extra="ignore")
 
     app_name: str = "Berri Central Backend"
-    environment: str = Field("development", description="development | test | production")
+    environment: Literal["production", "development", "test"] = Field(
+        "development", description="development | test | production"
+    )
     log_level: str = "INFO"
 
     # Database (PostgreSQL in every real environment; tests may use SQLite)
@@ -36,6 +40,14 @@ class Settings(BaseSettings):
     path_1_service_token: SecretStr = SecretStr("")
     path_2_service_token: SecretStr = SecretStr("")
     path_3_service_token: SecretStr = SecretStr("")
+
+    skill_registry_file: str = "contracts/skill-registry.json"
+    recommender_target_score: float = Field(80, gt=0, le=100, allow_inf_nan=False)
+    worker_interval: float = Field(5, gt=0)
+    worker_concurrency: int = Field(4, ge=1, le=32)
+    deletion_retention_days: int = Field(7, ge=1)
+    path_read_timeouts: dict[str, float] = {}
+    path_connect_timeouts: dict[str, float] = {}
 
     # Path client behaviour (open item: values to be standardised in the shared specification)
     path_connect_timeout_seconds: float = 3.0

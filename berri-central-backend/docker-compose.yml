@@ -1,10 +1,3 @@
-# Local development and first integration testing (Addendum 01, section 7).
-#   cp .env.example .env      (then change the secrets)
-#   docker compose up --build
-# Central API: http://localhost:8100/docs
-# The three Path services here are the MOCK services. Replace each with the real Path
-# image when its team publishes one; nothing in the Central Backend changes.
-
 services:
   db:
     image: postgres:16-alpine
@@ -14,16 +7,15 @@ services:
       POSTGRES_DB: berri_central
     volumes:
       - pgdata:/var/lib/postgresql/data
-    ports:
-      - "5432:5432"
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-berri} -d berri_central"]
       interval: 5s
       timeout: 3s
       retries: 10
 
-  central:
+  central: &central
     build: .
+    volumes: [./contracts:/app/contracts:ro, ./seed:/app/seed:ro]
     env_file: .env
     environment:
       DATABASE_URL: postgresql+asyncpg://${POSTGRES_USER:-berri}:${POSTGRES_PASSWORD}@db:5432/berri_central
@@ -31,41 +23,55 @@ services:
       PATH_2_BASE_URL: http://path-2:8002
       PATH_3_BASE_URL: http://path-3:8003
     ports:
-      - "8100:8000"
+      - "127.0.0.1:8100:8000"
     depends_on:
       db:
         condition: service_healthy
 
+  worker:
+    <<: *central
+    ports: []
+    entrypoint: ["python", "-m", "app.worker"]
+    restart: on-failure
+    healthcheck:
+      disable: true
+    depends_on:
+      central:
+        condition: service_healthy
+
   path-1:
-    build: .
-    entrypoint: ["uvicorn", "mock_services.path_service:app", "--host", "0.0.0.0", "--port", "8001"]
+    image: ${PATH_1_IMAGE:?Provide released Path 1 image}
+    env_file: .env.path-1
     environment:
-      MOCK_PATH_NAME: path_1
-      MOCK_SERVICE_TOKEN: ${PATH_1_SERVICE_TOKEN:?set PATH_1_SERVICE_TOKEN in .env}
-      MOCK_MODE: sync
+      BERRI_SERVICE_TOKEN: ${PATH_1_SERVICE_TOKEN:?Set service credential}
+      BERRI_ENVIRONMENT: ${ENVIRONMENT:-development}
+    volumes: [path1data:/data]
     healthcheck:
       test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8001/health')"]
 
   path-2:
-    build: .
-    entrypoint: ["uvicorn", "mock_services.path_service:app", "--host", "0.0.0.0", "--port", "8002"]
+    image: ${PATH_2_IMAGE:?Provide released Path 2 image}
+    env_file: .env.path-2
     environment:
-      MOCK_PATH_NAME: path_2
-      MOCK_SERVICE_TOKEN: ${PATH_2_SERVICE_TOKEN:?set PATH_2_SERVICE_TOKEN in .env}
-      MOCK_MODE: async          # behaves like a long-running AI operation
-      MOCK_POLLS: "2"
+      BERRI_SERVICE_TOKEN: ${PATH_2_SERVICE_TOKEN:?Set service credential}
+      BERRI_ENVIRONMENT: ${ENVIRONMENT:-development}
+    volumes: [path2data:/data]
     healthcheck:
       test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8002/health')"]
 
   path-3:
-    build: .
-    entrypoint: ["uvicorn", "mock_services.path_service:app", "--host", "0.0.0.0", "--port", "8003"]
+    image: ${PATH_3_IMAGE:?Provide released Path 3 image}
+    env_file: .env.path-3
     environment:
-      MOCK_PATH_NAME: path_3
-      MOCK_SERVICE_TOKEN: ${PATH_3_SERVICE_TOKEN:?set PATH_3_SERVICE_TOKEN in .env}
-      MOCK_MODE: sync
+      RECOMMENDER_TARGET_SCORE: ${RECOMMENDER_TARGET_SCORE:-80}
+      BERRI_SERVICE_TOKEN: ${PATH_3_SERVICE_TOKEN:?Set service credential}
+      BERRI_ENVIRONMENT: ${ENVIRONMENT:-development}
+    volumes: [path3data:/data]
     healthcheck:
       test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8003/health')"]
 
 volumes:
   pgdata:
+  path1data:
+  path2data:
+  path3data:
