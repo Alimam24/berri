@@ -1,23 +1,28 @@
 // Talks to the Berri Central Backend (/api/v1). The address comes from mobile/.env (written by 2-start.bat).
 // The app never calls a Path service directly: activity steps go through Central sessions and executions,
 // and read-only screens use Central's Path queries.
-export const API_URL = (process.env.EXPO_PUBLIC_API_URL || 'http://localhost:8000').replace(/\/$/, '');
+import { createDrawingExecutions } from './problem/execution.js';
+
+export const API_URL = (process.env.EXPO_PUBLIC_API_URL || 'http://127.0.0.1:8100').replace(/\/+$/, '');
 
 export class ApiError extends Error {
-  constructor(message, { status = 0, code = 'error', offline = false } = {}) {
+  constructor(message, { status = 0, code = 'error', offline = false, details = null } = {}) {
     super(message);
     this.status = status;
     this.code = code;
     this.offline = offline; // true = could not reach the server at all
+    this.details = details;
   }
 }
 
 // ---------- login tokens ----------
 // The access token lasts 15 minutes; the refresh token renews it. Both are set by src/auth.js.
 let tokens = null; // { accessToken, refreshToken }
+let loginVersion = 0;
 let onLoggedOut = null;
 let onTokensChanged = null;
 export function setTokens(value) {
+  loginVersion += 1;
   tokens = value && value.refreshToken ? { accessToken: value.accessToken || null, refreshToken: value.refreshToken } : null;
 }
 // Called when the login can no longer be renewed (logged out elsewhere, expired).
@@ -61,7 +66,7 @@ async function send(method, path, body, accessToken) {
     if (err.code === 'INVALID_REQUEST' && Array.isArray(err.details) && err.details[0] && err.details[0].message) {
       message = err.details[0].message.replace(/^Value error, /, '');
     }
-    throw new ApiError(message, { status: res.status, code: err.code || 'error' });
+    throw new ApiError(message, { status: res.status, code: err.code || 'error', details: err.details });
   }
   return data;
 }
@@ -73,12 +78,14 @@ async function renew() {
     const refreshToken = tokens.refreshToken;
     renewing = send('POST', '/auth/refresh', { refresh_token: refreshToken })
       .then((pair) => {
+        if (tokens?.refreshToken !== refreshToken) return false;
         tokens = { accessToken: pair.access_token, refreshToken: pair.refresh_token };
         if (onTokensChanged) onTokensChanged(tokens);
         return true;
       })
       .catch((e) => {
-        if (e.offline) throw e;
+        if (e.offline || e.status >= 500 || e.status === 429) throw e;
+        if (tokens?.refreshToken !== refreshToken) return false;
         tokens = null;
         if (onLoggedOut) onLoggedOut();
         return false;
@@ -92,13 +99,16 @@ async function renew() {
 
 async function request(method, path, body) {
   if (tokens && !tokens.accessToken) await renew();
+  const sent = tokens;
+  const version = loginVersion;
   try {
-    return await send(method, path, body, tokens && tokens.accessToken);
+    return await send(method, path, body, sent?.accessToken);
   } catch (e) {
-    if (e.status === 401 && tokens && (await renew())) {
+    if (e.status === 401 && sent && tokens && loginVersion === version
+        && (sent !== tokens || await renew()) && loginVersion === version && tokens) {
       return send(method, path, body, tokens.accessToken);
     }
-    if (e.status === 401 && onLoggedOut) onLoggedOut();
+    if (e.status === 401 && loginVersion === version && onLoggedOut) onLoggedOut();
     throw e;
   }
 }
@@ -133,6 +143,17 @@ async function sessionFor(childId, path) {
     sessions.set(key, s.id);
   }
   return sessions.get(key);
+}
+
+let drawingExecutions;
+export function setDrawingStorage(storage) {
+  drawingExecutions = createDrawingExecutions({
+    get, post, newId, wait, storage,
+    sessionFor: (childId, renewSession) => {
+      if (renewSession) sessions.delete(`${childId}:path_2`);
+      return sessionFor(childId, 'path_2');
+    },
+  });
 }
 
 // Runs one activity step in a Path and returns what the Path wants the app to show.
@@ -182,12 +203,18 @@ export const api = {
   createChild: async (name) => asChild(await post('/children', { display_name: name })),
   deleteChild: (childId) => del(`/children/${childId}`),
   childOverview: async (childId) => {
-    const [child, p1, p2] = await Promise.all([
+    const [child, p1, p2] = await Promise.allSettled([
       get(`/children/${childId}`),
       query(childId, 'path_1', 'overview'),
       query(childId, 'path_2', 'progress'),
     ]);
-    return { child: asChild(child), skills: p1.skills, problem_solving: { done: p2.done, total: p2.total } };
+    if (child.status !== 'fulfilled') throw child.reason;
+    return {
+      child: asChild(child.value),
+      skills: p1.status === 'fulfilled' ? p1.value.skills : [],
+      skillsAvailable: p1.status === 'fulfilled',
+      problem_solving: p2.status === 'fulfilled' ? { done: p2.value.done, total: p2.value.total } : null,
+    };
   },
 
   // Path 1 · assessment
@@ -208,9 +235,7 @@ export const api = {
 
   // Path 2 · drawing challenges
   currentChallenge: (childId) => query(childId, 'path_2', 'current'),
-  submitDrawing: (childId, challengeId, strokes) =>
-    step(childId, 'path_2', { action: 'submit_drawing', challenge_id: challengeId, strokes }),
-  completeChallenge: (childId, challengeId) =>
-    step(childId, 'path_2', { action: 'complete_challenge', challenge_id: challengeId }),
+  pendingDrawing: (childId) => drawingExecutions.pending(childId),
+  runDrawing: (childId, options) => drawingExecutions.run(childId, options),
   challengeProgress: (childId) => query(childId, 'path_2', 'progress'),
 };

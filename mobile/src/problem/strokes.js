@@ -77,3 +77,9 @@ export function eraseAt(strokes, x, y, radius = ERASER_RADIUS) {
 }
 
 export const round1 = (v) => Math.round(v * 10) / 10;
+
+export function toPicturePoint(x, y, viewportWidth) {
+  const scale = viewportWidth / PICTURE_W;
+  return [round1(Math.min(PICTURE_W, Math.max(0, x / scale))),
+    round1(Math.min(PICTURE_H, Math.max(0, y / scale)))];
+}

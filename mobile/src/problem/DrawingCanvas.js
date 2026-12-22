@@ -2,9 +2,10 @@
 // child's black lines (top layer). Finger or stylus; one fixed line width; black only.
 import { memo, useMemo, useRef, useState } from 'react';
 import { PanResponder, StyleSheet, View } from 'react-native';
-import Svg, { Circle, G, Path, Rect } from 'react-native-svg';
+import Svg, { Circle, G, Path } from 'react-native-svg';
 import Scene from './scenes';
-import { ERASER_RADIUS, PEN_WIDTH, PICTURE_H, PICTURE_W, eraseAt, pathFromPoints, round1 } from './strokes';
+import { ERASER_RADIUS, PEN_WIDTH, PICTURE_H, PICTURE_W, eraseAt, pathFromPoints, toPicturePoint } from './strokes';
+import AppText from '../components/AppText';
 import { colors } from '../theme';
 
 const InkLayer = memo(function InkLayer({ strokes }) {
@@ -31,35 +32,41 @@ const InkLayer = memo(function InkLayer({ strokes }) {
 
 // Picture + lines, not touchable (feedback, completion and progress screens).
 export function DrawingPreview({ scene, strokes = [], width }) {
+  return <Preview key={scene} scene={scene} strokes={strokes} width={width} />;
+}
+
+function Preview({ scene, strokes, width }) {
+  const [status, setStatus] = useState('loading');
   return (
     <View style={{ width: width || '100%', aspectRatio: PICTURE_W / PICTURE_H, borderRadius: 18, overflow: 'hidden', backgroundColor: '#FFFFFF' }}>
-      <Svg width="100%" height="100%" viewBox={`0 0 ${PICTURE_W} ${PICTURE_H}`}>
-        <G opacity={0.9}>
-          <Scene name={scene} />
-        </G>
-        <InkLayer strokes={strokes} />
-      </Svg>
+      <Scene name={scene} onLoad={() => setStatus('ready')} onError={() => setStatus('error')} />
+      {!scene || status === 'error' ? <AppText center>Worksheet unavailable</AppText> : null}
+      {status === 'ready' ? (
+        <Svg width="100%" height="100%" viewBox={`0 0 ${PICTURE_W} ${PICTURE_H}`}>
+          <InkLayer strokes={strokes} />
+        </Svg>
+      ) : null}
     </View>
   );
 }
 
-export default function DrawingCanvas({ scene, strokes, tool, onCommit, width }) {
+export default function DrawingCanvas({ scene, strokes, tool, onCommit, width, onWorksheetStatus }) {
   const height = (width * PICTURE_H) / PICTURE_W;
   const [live, setLive] = useState(null); // pen line being drawn now
   const [preview, setPreview] = useState(null); // lines while the eraser is moving
   const [eraser, setEraser] = useState(null); // eraser position, for the dashed circle
+  const [worksheet, setWorksheet] = useState('loading');
 
   // Latest values for the touch handlers (created once).
   const ref = useRef({});
   ref.current.strokes = strokes;
   ref.current.tool = tool;
   ref.current.onCommit = onCommit;
-  ref.current.scale = width / PICTURE_W;
+  ref.current.width = width;
   const work = useRef({ live: null, preview: null, lastEraser: null, active: false });
 
   const toPicture = (evt) => {
-    const s = ref.current.scale || 1;
-    return [round1(evt.nativeEvent.locationX / s), round1(evt.nativeEvent.locationY / s)];
+    return toPicturePoint(evt.nativeEvent.locationX, evt.nativeEvent.locationY, ref.current.width);
   };
 
   const eraseLine = (lines, from, to) => {
@@ -138,11 +145,10 @@ export default function DrawingCanvas({ scene, strokes, tool, onCommit, width })
   return (
     <View style={styles.frame} accessible accessibilityLabel="Drawing area. Draw your idea on the picture.">
       <View style={{ width, height }}>
-      <Svg width={width} height={height} viewBox={`0 0 ${PICTURE_W} ${PICTURE_H}`}>
-        <Rect x="0" y="0" width={PICTURE_W} height={PICTURE_H} fill="#FFFFFF" />
-        <G opacity={0.9}>
-          <Scene name={scene} />
-        </G>
+      <Scene name={scene} onLoad={() => { setWorksheet('ready'); onWorksheetStatus('ready'); }}
+        onError={() => { setWorksheet('error'); onWorksheetStatus('error'); }} />
+      {!scene || worksheet === 'error' ? <AppText center>Worksheet unavailable</AppText> : null}
+      {worksheet === 'ready' ? <Svg width={width} height={height} viewBox={`0 0 ${PICTURE_W} ${PICTURE_H}`}>
         <InkLayer strokes={preview || strokes} />
         {live ? <InkLayer strokes={[live]} /> : null}
         {eraser ? (
@@ -156,8 +162,8 @@ export default function DrawingCanvas({ scene, strokes, tool, onCommit, width })
             fill="rgba(255,255,255,0.4)"
           />
         ) : null}
-      </Svg>
-      <View style={StyleSheet.absoluteFill} {...responder.panHandlers} />
+      </Svg> : null}
+      {worksheet === 'ready' ? <View style={StyleSheet.absoluteFill} {...responder.panHandlers} /> : null}
       </View>
     </View>
   );

@@ -1,0 +1,50 @@
+{
+  "version": "1.0.0",
+  "challenges": [
+    {
+      "id": "PS-101",
+      "central_id": "p2.PS-101",
+      "scene": "PS-101",
+      "title": "The Well and the Water",
+      "instruction": "Draw what is needed so the boy can get water from the well. The solution needs to reach the water and include a container that can hold it.",
+      "sort_order": 1,
+      "asset_key": "PS-101.png"
+    },
+    {
+      "id": "PS-104",
+      "central_id": "p2.PS-104",
+      "scene": "PS-104",
+      "title": "The Sheep Pen",
+      "instruction": "Draw a fence that encloses all three sheep. The fence should form a closed shape and must not cut through a sheep.",
+      "sort_order": 2,
+      "asset_key": "PS-104.png"
+    },
+    {
+      "id": "PS-108",
+      "central_id": "p2.PS-108",
+      "scene": "PS-108",
+      "title": "The Car and the Rocks",
+      "instruction": "Draw a continuous road from the car to the house that avoids the rocks.",
+      "sort_order": 3,
+      "asset_key": "PS-108.png"
+    },
+    {
+      "id": "PS-111",
+      "central_id": "p2.PS-111",
+      "scene": "PS-111",
+      "title": "Across the River",
+      "instruction": "Draw a way for the boy to cross the river and reach the flag on the opposite bank.",
+      "sort_order": 4,
+      "asset_key": "PS-111.png"
+    },
+    {
+      "id": "PS-112",
+      "central_id": "p2.PS-112",
+      "scene": "PS-112",
+      "title": "The High Shelf and the Apple",
+      "instruction": "Draw something that helps the boy reach the shelf and take the apple.",
+      "sort_order": 5,
+      "asset_key": "PS-112.png"
+    }
+  ]
+}

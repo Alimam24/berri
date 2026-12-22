@@ -1,0 +1,63 @@
+# Add the real GPU-enabled Path 2 to the base stack.
+services:
+  central:
+    environment: &path-2-client
+      PATH_2_BASE_URL: http://path-2:8002
+      PATH_2_SERVICE_TOKEN: ${PATH_2_SERVICE_TOKEN:?Set PATH_2_SERVICE_TOKEN in .env}
+    volumes:
+      - type: bind
+        source: ./services/path-2/contracts/path-2-challenges.json
+        target: /app/contracts/path-2-challenges.json
+        read_only: true
+        bind:
+          create_host_path: false
+
+  worker:
+    environment: *path-2-client
+
+  path-2:
+    image: berri-path2:local
+    build: ./services/path-2
+    environment:
+      BERRI_ENVIRONMENT: ${BERRI_ENVIRONMENT:-development}
+      LOG_LEVEL: ${LOG_LEVEL:-INFO}
+      BERRI_SERVICE_TOKEN: ${PATH_2_SERVICE_TOKEN:?Set PATH_2_SERVICE_TOKEN in .env}
+      BERRI_PATH2_BASE_MODEL: /models/89644892e4d85e24eaac8bacfd4f463576704203
+      BERRI_PATH2_CHECKPOINT: /checkpoint
+      BERRI_PATH2_PLACEMENT: cpu-offload
+      BERRI_PATH2_GPU_MEMORY_MIB: "2400"
+      BERRI_PATH2_RETENTION_DAYS: ${BERRI_PATH2_RETENTION_DAYS:-0}
+      HF_HUB_OFFLINE: "1"
+    volumes:
+      - path2-data:/data
+      - type: bind
+        source: ${PATH_2_MODEL_DIR:-./.models/89644892e4d85e24eaac8bacfd4f463576704203}
+        target: /models/89644892e4d85e24eaac8bacfd4f463576704203
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: bind
+        source: ${PATH_2_CHECKPOINT_DIR:-../berri_vlm/results/berri_vlm_qwen_output/best}
+        target: /checkpoint
+        read_only: true
+        bind:
+          create_host_path: false
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
+    networks: [paths]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import os, urllib.request as u; u.urlopen(u.Request('http://127.0.0.1:8002/ready', headers={'Authorization': 'Bearer ' + os.environ['BERRI_SERVICE_TOKEN']}), timeout=3).close()"]
+      interval: 10s
+      timeout: 4s
+      start_period: 3m
+      retries: 8
+    stop_grace_period: 60s
+    restart: unless-stopped
+
+volumes:
+  path2-data:

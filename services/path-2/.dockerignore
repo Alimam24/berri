@@ -1,0 +1,12 @@
+.venv
+.models
+reports
+adapter
+.git
+__pycache__
+**/__pycache__
+data
+*.sqlite3
+*.sqlite3-*
+.env
+.env.*

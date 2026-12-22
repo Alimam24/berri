@@ -1,0 +1,68 @@
+name: berri
+
+x-central-env: &central-env
+  ENVIRONMENT: ${BERRI_ENVIRONMENT:-development}
+  LOG_LEVEL: ${LOG_LEVEL:-INFO}
+  DATABASE_URL: postgresql+asyncpg://${POSTGRES_USER:-berri}:${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}@db:5432/berri_central
+  JWT_SECRET: ${JWT_SECRET:?Set JWT_SECRET in .env}
+  PATH_1_BASE_URL: ${PATH_1_BASE_URL:-}
+  PATH_1_SERVICE_TOKEN: ${PATH_1_SERVICE_TOKEN:-}
+  PATH_3_BASE_URL: ${PATH_3_BASE_URL:-}
+  PATH_3_SERVICE_TOKEN: ${PATH_3_SERVICE_TOKEN:-}
+
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-berri}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+      POSTGRES_DB: berri_central
+    volumes:
+      - central-db:/var/lib/postgresql/data
+    networks: [database]
+    healthcheck:
+      test: ["CMD-SHELL", 'pg_isready -U "$${POSTGRES_USER}" -d "$${POSTGRES_DB}"']
+      interval: 5s
+      timeout: 3s
+      retries: 15
+    restart: unless-stopped
+
+  central:
+    image: berri-central:local
+    build:
+      context: ${CENTRAL_BACKEND_DIR:-./services/central}
+    environment: *central-env
+    ports:
+      - "${BERRI_CENTRAL_BIND_IP:-127.0.0.1}:${BERRI_CENTRAL_PORT:-8100}:8000"
+    depends_on:
+      db:
+        condition: service_healthy
+    networks: [database, paths]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/v1/health', timeout=3).close()"]
+      interval: 10s
+      timeout: 4s
+      start_period: 30s
+      retries: 10
+    restart: unless-stopped
+
+  worker:
+    image: berri-central:local
+    pull_policy: never
+    entrypoint: ["python", "-m", "app.worker"]
+    environment: *central-env
+    depends_on:
+      central:
+        condition: service_healthy
+    networks: [database, paths]
+    healthcheck:
+      disable: true
+    restart: unless-stopped
+
+networks:
+  database:
+    internal: true
+  paths:
+
+volumes:
+  central-db:

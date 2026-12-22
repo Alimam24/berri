@@ -39,6 +39,19 @@ export const drafts = {
   clear: (childId) => remove(draftKey(childId)),
 };
 
+// Keep the original submission and IDs until Central supplies a definitive result.
+export function drawingJobs(apiUrl) {
+  const key = (childId) => `berri.p2.execution.${apiUrl}.${childId}`;
+  return {
+    async load(childId) {
+      const raw = await AsyncStorage.getItem(key(childId));
+      return raw ? JSON.parse(raw) : null;
+    },
+    save: (childId, job) => AsyncStorage.setItem(key(childId), JSON.stringify(job)),
+    clear: (childId) => AsyncStorage.removeItem(key(childId)),
+  };
+}
+
 // Path 2: the toolbar hint is shown on the first drawing only.
 export const hints = {
   toolbarSeen: async () => (await getJSON('berri.p2.toolbarHint')) === true,
