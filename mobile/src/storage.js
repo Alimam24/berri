@@ -40,8 +40,8 @@ export const drafts = {
 };
 
 // Keep the original submission and IDs until Central supplies a definitive result.
-export function drawingJobs(apiUrl) {
-  const key = (childId) => `berri.p2.execution.${apiUrl}.${childId}`;
+function jobs(prefix, apiUrl) {
+  const key = (id) => prefix + '.' + apiUrl + '.' + id;
   return {
     async load(childId) {
       const raw = await AsyncStorage.getItem(key(childId));
@@ -52,14 +52,11 @@ export function drawingJobs(apiUrl) {
   };
 }
 
+export const drawingJobs = (apiUrl) => jobs('berri.p2.execution', apiUrl);
+export const path1Jobs = (apiUrl) => jobs('berri.p1.execution', apiUrl);
+
 // Path 2: the toolbar hint is shown on the first drawing only.
 export const hints = {
   toolbarSeen: async () => (await getJSON('berri.p2.toolbarHint')) === true,
   markToolbarSeen: () => setJSON('berri.p2.toolbarHint', true),
-};
-
-// Path 1: read-aloud on/off is remembered.
-export const prefs = {
-  readAloud: async () => (await getJSON('berri.readAloud')) === true,
-  setReadAloud: (on) => setJSON('berri.readAloud', !!on),
 };

@@ -2,6 +2,7 @@
 // The app never calls a Path service directly: activity steps go through Central sessions and executions,
 // and read-only screens use Central's Path queries.
 import { createDrawingExecutions } from './problem/execution.js';
+import { createPath1Executions } from './path1/executions.js';
 
 export const API_URL = (process.env.EXPO_PUBLIC_API_URL || 'http://127.0.0.1:8100').replace(/\/+$/, '');
 
@@ -19,10 +20,13 @@ export class ApiError extends Error {
 // The access token lasts 15 minutes; the refresh token renews it. Both are set by src/auth.js.
 let tokens = null; // { accessToken, refreshToken }
 let loginVersion = 0;
+let account = null;
 let onLoggedOut = null;
 let onTokensChanged = null;
 export function setTokens(value) {
   loginVersion += 1;
+  account = value?.userId || value?.email || null;
+  sessions.clear();
   tokens = value && value.refreshToken ? { accessToken: value.accessToken || null, refreshToken: value.refreshToken } : null;
 }
 // Called when the login can no longer be renewed (logged out elsewhere, expired).
@@ -34,31 +38,37 @@ export function setTokensChangedHandler(fn) {
   onTokensChanged = fn;
 }
 
-async function send(method, path, body, accessToken) {
+async function send(method, path, body, accessToken, options = {}) {
   const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), 25000);
+  const cancel = () => controller.abort();
+  if (options.signal?.aborted) cancel();
+  options.signal?.addEventListener('abort', cancel, { once: true });
+  const timer = setTimeout(cancel, options.timeout || 25000);
   const headers = {};
-  if (body !== undefined) headers['Content-Type'] = 'application/json';
+  if (body !== undefined) headers['Content-Type'] = options.mediaType || 'application/json';
   if (accessToken) headers.Authorization = `Bearer ${accessToken}`;
   let res;
+  let data = null;
   try {
-    res = await fetch(`${API_URL}/api/v1${path}`, {
+    res = await (options.fetcher || fetch)(`${API_URL}/api/v1${path}`, {
       method,
       headers,
-      body: body !== undefined ? JSON.stringify(body) : undefined,
+      body: options.mediaType || body === undefined ? body : JSON.stringify(body),
       signal: controller.signal,
+      ...(options.fetcher ? { redirect: 'error' } : {}),
     });
+    if (res.status === 204) return null;
+    if (res.ok && options.binaryResponse) return await res.arrayBuffer();
+    try {
+      data = await res.json();
+    } catch (e) {
+      if (controller.signal.aborted) throw e;
+    }
   } catch (e) {
     throw new ApiError('Could not reach Berri.', { offline: true, code: 'offline' });
   } finally {
     clearTimeout(timer);
-  }
-  if (res.status === 204) return null;
-  let data = null;
-  try {
-    data = await res.json();
-  } catch (e) {
-    data = null;
+    options.signal?.removeEventListener('abort', cancel);
   }
   if (!res.ok) {
     const err = (data && data.error) || {};
@@ -97,16 +107,21 @@ async function renew() {
   return renewing;
 }
 
-async function request(method, path, body) {
-  if (tokens && !tokens.accessToken) await renew();
-  const sent = tokens;
+async function request(method, path, body, options) {
   const version = loginVersion;
+  if (tokens && !tokens.accessToken) await renew();
+  if (loginVersion !== version) throw new ApiError('Please log in again.', { status: 401 });
+  const sent = tokens;
   try {
-    return await send(method, path, body, sent?.accessToken);
+    return await send(method, path, body, sent?.accessToken, options);
   } catch (e) {
+    if (options?.mediaType && e.status === 401 && sent && tokens && loginVersion === version) {
+      if (sent === tokens) await renew();
+      throw new ApiError('Your login needed to refresh. Please record again.', { status: 401 });
+    }
     if (e.status === 401 && sent && tokens && loginVersion === version
         && (sent !== tokens || await renew()) && loginVersion === version && tokens) {
-      return send(method, path, body, tokens.accessToken);
+      return send(method, path, body, tokens.accessToken, options);
     }
     if (e.status === 401 && loginVersion === version && onLoggedOut) onLoggedOut();
     throw e;
@@ -139,7 +154,9 @@ const sessions = new Map();
 async function sessionFor(childId, path) {
   const key = `${childId}:${path}`;
   if (!sessions.has(key)) {
+    const version = loginVersion;
     const s = await post('/sessions', { child_id: childId, path });
+    if (loginVersion !== version) throw new ApiError('Please log in again.', { status: 401 });
     sessions.set(key, s.id);
   }
   return sessions.get(key);
@@ -156,34 +173,23 @@ export function setDrawingStorage(storage) {
   });
 }
 
-// Runs one activity step in a Path and returns what the Path wants the app to show.
-// A step the Path refuses (blank drawing, quiz already sent...) becomes an ApiError with the Path's
-// own code and child-friendly message.
-async function step(childId, path, input, retried = false) {
-  const sessionId = await sessionFor(childId, path);
-  let ex;
-  try {
-    ex = await post(`/sessions/${sessionId}/executions`, { request_id: newId(), input });
-  } catch (e) {
-    // The session ended (timed out or replaced): start a new one and try once more.
-    if (!retried && (e.code === 'CONFLICT' || e.code === 'NOT_FOUND')) {
-      sessions.delete(`${childId}:${path}`);
-      return step(childId, path, input, true);
-    }
-    throw e;
-  }
-  for (let i = 0; i < 40 && (ex.status === 'accepted' || ex.status === 'processing'); i += 1) {
-    await wait(750);
-    ex = await get(`/executions/${ex.id}`);
-  }
-  if (ex.status === 'failed') {
-    // Central's code is always PROCESSING_FAILED; the Path's own code (e.g. blank_drawing) is in details.
-    const err = ex.error || {};
-    const code = (err.details && err.details.path_error_code) || err.code || 'failed';
-    throw new ApiError(err.message || 'Something went wrong.', { status: 422, code });
-  }
-  if (ex.status !== 'completed') throw new ApiError('This is taking too long. Please try again.', { code: 'timeout' });
-  return ex.output;
+let path1Executions;
+export function setPath1Storage(storage) {
+  path1Executions = createPath1Executions({
+    get, post, newId, wait, storage,
+    identity: () => ({ account, version: loginVersion }),
+    sessionFor: (childId, renewSession) => {
+      if (renewSession) sessions.delete(childId + ':path_1');
+      return sessionFor(childId, 'path_1');
+    },
+  });
+}
+
+function path1Audio(child, action, params, body, options) {
+  const queryString = Object.entries(params)
+    .map(([key, value]) => key + '=' + encodeURIComponent(value)).join('&');
+  return request('POST', '/children/' + child + '/paths/path_1/' + action + '?' + queryString,
+    body, { ...options, timeout: 78000 });
 }
 
 // ---------- the app's API ----------
@@ -217,21 +223,18 @@ export const api = {
     };
   },
 
-  // Path 1 · assessment
+  // Path 1 · activity and read-only state
   skills: (childId) => query(childId, 'path_1', 'skills'),
-  startAssessment: (childId, skillId) => step(childId, 'path_1', { action: 'start_assessment', skill_id: skillId }),
   getAssessment: (childId, id) => query(childId, 'path_1', 'assessment', { assessment_id: Number(id) }),
-  saveAnswer: (childId, id, questionId, text) =>
-    step(childId, 'path_1', { action: 'save_answer', assessment_id: Number(id), question_id: questionId, text }),
-  submitAssessment: (childId, id) => step(childId, 'path_1', { action: 'submit_assessment', assessment_id: Number(id) }),
-  report: (childId, id) => query(childId, 'path_1', 'report', { assessment_id: Number(id) }),
-
-  // Path 1 · stories
+  report: (childId) => query(childId, 'path_1', 'report'),
   listStories: (childId) => query(childId, 'path_1', 'stories'),
-  newStory: (childId, skillId) => step(childId, 'path_1', { action: 'new_story', skill_id: skillId }),
   getStory: (childId, id) => query(childId, 'path_1', 'story', { story_id: Number(id) }),
-  storyProgress: (childId, id, scene) => step(childId, 'path_1', { action: 'story_progress', story_id: Number(id), scene }),
-  storyAnswer: (childId, id, text) => step(childId, 'path_1', { action: 'story_answer', story_id: Number(id), text }),
+  path1Pending: (childId, key) => path1Executions.pending(childId, key),
+  path1Run: (childId, key, input) => path1Executions.run(childId, key, input),
+  listen: (childId, activity, part, options) =>
+    path1Audio(childId, 'listen', { ...activity, part }, undefined, { ...options, binaryResponse: true }),
+  transcribe: (childId, activity, bytes, mediaType, options) =>
+    path1Audio(childId, 'transcribe', activity, bytes, { ...options, mediaType }),
 
   // Path 2 · drawing challenges
   currentChallenge: (childId) => query(childId, 'path_2', 'current'),

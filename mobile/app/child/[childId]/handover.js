@@ -1,9 +1,10 @@
 // Parent · Hand over the device to the child
-import { useState } from 'react';
+import { useCallback } from 'react';
 import { View } from 'react-native';
-import { router, useLocalSearchParams } from 'expo-router';
+import { router, useFocusEffect, useLocalSearchParams } from 'expo-router';
 import { Feather } from '@expo/vector-icons';
 import { api } from '../../../src/api';
+import { useOperation } from '../../../src/path1/useOperation';
 import { useLoad } from '../../../src/useLoad';
 import { AppText, Button, Card, ErrorView, LoadingView, Screen, TopBar } from '../../../src/components';
 import { colors } from '../../../src/theme';
@@ -11,25 +12,24 @@ import { colors } from '../../../src/theme';
 export default function Handover() {
   const { childId, skill } = useLocalSearchParams();
   const { data, error, loading, reload } = useLoad(() => api.childOverview(childId), [childId]);
-  const [busy, setBusy] = useState(false);
-  const [startError, setStartError] = useState(null);
+  const { run, busy, error: startError } = useOperation();
+  const key = 'start:' + skill;
+  const start = () => run(async (visible) => {
+    const a = await api.path1Run(childId, key, { action: 'start_assessment', skill_id: skill });
+    if (visible()) router.replace('/quiz/' + a.id + '?child=' + childId);
+  });
+  useFocusEffect(useCallback(() => {
+    run(async (visible) => {
+      if (await api.path1Pending(childId, key) !== 'pending') return;
+      const a = await api.path1Run(childId, key);
+      if (a && visible()) router.replace('/quiz/' + a.id + '?child=' + childId);
+    });
+  }, [childId, key, run]));
 
   if (loading && !data) return <Screen><LoadingView /></Screen>;
   if (error && !data) return <Screen><ErrorView error={error} onRetry={reload} onBack={() => router.back()} /></Screen>;
 
   const name = data.child.name;
-  const start = async () => {
-    setBusy(true);
-    setStartError(null);
-    try {
-      const a = await api.startAssessment(childId, skill);
-      router.replace(`/quiz/${a.id}?child=${childId}`);
-    } catch (e) {
-      setStartError(e);
-      setBusy(false);
-    }
-  };
-
   return (
     <Screen>
       <TopBar onExit={() => router.back()} exitIcon="arrow-left" exitLabel="Back" />
@@ -55,7 +55,7 @@ export default function Handover() {
         ) : null}
       </View>
       <View style={{ paddingBottom: 20 }}>
-        <Button title={`${name} is ready`} icon="arrow-right" onPress={start} loading={busy} />
+        <Button title={startError?.pending ? 'Check progress' : name + ' is ready'} icon="arrow-right" onPress={start} loading={busy} />
       </View>
     </Screen>
   );

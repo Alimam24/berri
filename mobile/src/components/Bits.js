@@ -1,4 +1,4 @@
-// Small shared pieces: Chip, Card, TopBar, AnswerBox, SteppingStones.
+// Small shared pieces: Chip, Card, TopBar, AnswerBox.
 import { StyleSheet, TextInput, View } from 'react-native';
 import { Feather } from '@expo/vector-icons';
 import AppText from './AppText';
@@ -58,49 +58,6 @@ export function AnswerBox({ value, onChangeText, placeholder, height, editable =
   );
 }
 
-// One stone per scene plus a flag for the question.
-// current: index of the current scene (0-based); current === count means the question.
-export function SteppingStones({ count, current }) {
-  const items = [...Array(count).keys(), 'flag'];
-  return (
-    <View
-      style={styles.stones}
-      accessible
-      accessibilityLabel={current < count ? `Part ${current + 1} of ${count}` : 'Question'}
-    >
-      {items.map((item, i) => {
-        const isFlag = item === 'flag';
-        const done = i < current;
-        const isCurrent = i === current;
-        const size = isCurrent ? 34 : 26;
-        return (
-          <View key={String(item)} style={styles.stoneWrap}>
-            {i > 0 ? <View style={[styles.link, { backgroundColor: done || isCurrent ? colors.primaryDark : colors.ink400 }]} /> : null}
-            <View
-              style={[
-                styles.stone,
-                { width: size, height: size, borderRadius: size / 2 },
-                done && { backgroundColor: colors.primaryDark, borderColor: colors.primaryDark },
-                isCurrent && { backgroundColor: colors.primary, borderColor: colors.secondary, borderWidth: 4 },
-              ]}
-            >
-              {isFlag ? (
-                <Feather name="flag" size={14} color={done || isCurrent ? '#FFFFFF' : colors.ink400} />
-              ) : done ? (
-                <Feather name="check" size={14} color="#FFFFFF" />
-              ) : (
-                <AppText variant="caption" color={isCurrent ? '#FFFFFF' : colors.inkMuted} style={{ fontSize: 13 }}>
-                  {i + 1}
-                </AppText>
-              )}
-            </View>
-          </View>
-        );
-      })}
-    </View>
-  );
-}
-
 const styles = StyleSheet.create({
   chip: { flexDirection: 'row', alignItems: 'center', alignSelf: 'flex-start', paddingHorizontal: 12, paddingVertical: 6, borderRadius: radius.chip },
   card: { borderRadius: radius.card, padding: 20 },
@@ -114,8 +71,4 @@ const styles = StyleSheet.create({
     fontFamily: fonts.regular,
     color: colors.ink,
   },
-  stones: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center' },
-  stoneWrap: { flexDirection: 'row', alignItems: 'center' },
-  link: { width: 18, height: 3, borderRadius: 2, marginHorizontal: 2 },
-  stone: { alignItems: 'center', justifyContent: 'center', borderWidth: 2, borderColor: colors.ink400, backgroundColor: colors.surface },
 });

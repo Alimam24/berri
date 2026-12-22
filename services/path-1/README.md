@@ -88,6 +88,8 @@ python -m venv .venv
 
 ## Connect to Central
 
+The [bundled Compose override](../../DEPLOYMENT.md#add-path-1-social-skills) configures both Central processes, the shared service token, and the persistent SQLite volume. Use the settings below for a separate host process.
+
 Start the service on port 8001 for this example. When the service runs directly on Windows, set these values in the root `.env`. Configure your service to accept the same token.
 
 ```dotenv

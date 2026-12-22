@@ -1,8 +1,8 @@
 # متطلبات Central للتوافق مع Path 1
 
-نُفّذ جانب Path 1 فقط. لم تُعدّل أي ملفات من مستودع الفريق. [العقد الداخلي](../contracts/path-1.openapi.yaml) يصف واجهة الخدمة. استخدم Bearer وطابق PATH_1_SERVICE_TOKEN مع BERRI_SERVICE_TOKEN وأرسل X-Request-ID وX-Correlation-ID. مسار الصحة عام.
+يستخدم Central عقد Path 1 في التنفيذ والصوت. راجع [تشغيل الخدمة](../../../DEPLOYMENT.md#add-path-1-social-skills) وإعدادات التحقق. [العقد الداخلي](../contracts/path-1.openapi.yaml) يصف واجهة الخدمة. استخدم Bearer وطابق PATH_1_SERVICE_TOKEN مع BERRI_SERVICE_TOKEN وأرسل X-Request-ID وX-Correlation-ID. مسار الصحة عام.
 
-## التغييرات المطلوبة في مستودع الفريق
+## التوافق في Central
 
 1. في app/schemas/execution.py عدّل StoryView ليشمل id وchild_id وskill وstory وquestion وstatus وanswer وcreated_at وevaluation_status. احذف اعتماد title وcharacters وscenes وmood وcurrent_scene. أرسل story_progress مع story_id دون scene وعدّل اختبار رحلة القصة. حالات النشاط new وreading وanswered، وحالة التقييم null أو pending أو scored.
 2. وثّق skipped_questions وcurrent_question_index القابل للقيمة null في AssessmentView. مرّر skipped صراحة في save_answer. حافظ على responses الخاصة بـ Saved. لا تحوّل الحالة evaluating إلى نجاح نهائي. تفاصيل الطلبات في [دليل الواجهات](FRONTEND_HANDOFF.md).

@@ -13,6 +13,10 @@ Invoke-RestMethod http://127.0.0.1:8100/api/v1/health
 
 The base stack starts PostgreSQL, Central and its worker. It needs no Path 2 token, model, checkpoint, or GPU. If the drawing stack is running in the same project, stop it as described in the [deployment guide](DEPLOYMENT.md#add-gpu-enabled-path-2) before switching. For a separate local project, set `BERRI_CENTRAL_PORT` to a free port and use a distinct project name with `docker compose -p <name>`.
 
+## Enable the bundled Path 1 service
+
+Use [the Path 1 Compose configuration](DEPLOYMENT.md#add-path-1-social-skills) for the bundled service. Central handles user access and routes quiz, story, report, and audio requests to Path 1 over the private `paths` network. The mobile app uses only the Central API.
+
 ## Connect your service
 
 See the [Path 1 setup and handoff](services/path-1/README.md) and its [OpenAPI contract](services/path-1/contracts/path-1.openapi.yaml). The Path 3 implementation belongs under [services/path-3](services/path-3/README.md). Run your service independently during development. For a service listening on the Windows host, set its URL as seen from Docker Desktop, for example `PATH_1_BASE_URL=http://host.docker.internal:8001` or `PATH_3_BASE_URL=http://host.docker.internal:8003`. If your service is in a Compose override on the root stack's `paths` network, use its Compose service name and container port. Use the base URL without a `/v1` suffix.

@@ -1,10 +1,12 @@
 import uuid
-from typing import Literal
+from typing import Annotated, Literal
 
-from fastapi import APIRouter, Query, Request, status
+from fastapi import APIRouter, Depends, Query, Request, status
 from fastapi.responses import JSONResponse, Response
 from pydantic import BaseModel
 
+from ....core.exceptions import AppError, InvalidRequest
+from ....integrations.path_1_client import AUDIO_TYPES, MAX_RECORDING_BYTES, Transcript
 from ....modules.children import service
 from ....modules.children.schemas import ChildCreate, ChildOut, ChildUpdate
 from ....modules.progress import service as progress_service
@@ -131,3 +133,64 @@ async def path_query(
     child_id: uuid.UUID, path: PathName, body: QueryIn, db: DB, user: CurrentUser, paths: Registry
 ):
     return await queries_service.run(db, paths, user, child_id, path, body)
+
+
+def audio_activity(
+    child_id: uuid.UUID,
+    assessment_id: Annotated[int | None, Query(gt=0, lt=2**63)] = None,
+    question_id: Annotated[str | None, Query(min_length=1, max_length=128)] = None,
+    story_id: Annotated[int | None, Query(gt=0, lt=2**63)] = None,
+):
+    params = {"child_id": str(child_id)}
+    if story_id is not None and assessment_id is None and question_id is None:
+        return {**params, "story_id": story_id}
+    if story_id is None and assessment_id is not None and question_id:
+        return {**params, "assessment_id": assessment_id, "question_id": question_id}
+    raise InvalidRequest("Specify a story or one assessment question.")
+
+
+AudioActivity = Annotated[dict, Depends(audio_activity)]
+AUDIO_RESPONSES = {status: {"model": ErrorResponse} for status in (404, 409, 422, 502, 503, 504)}
+
+
+@router.post(
+    "/{child_id}/paths/path_1/listen",
+    tags=["Path 1 audio"], response_class=Response,
+    responses={**AUDIO_RESPONSES, 200: {"content": {"audio/wav": {}}}},
+    summary="Listen to a stored story or question",
+)
+async def path1_listen(
+    child_id: uuid.UUID, db: DB, user: CurrentUser, paths: Registry,
+    activity: AudioActivity, part: Literal["story", "question"],
+):
+    await service.get_accessible(db, user, child_id)
+    await db.commit()
+    audio = await paths.get("path_1").listen({**activity, "part": part})
+    return Response(audio, media_type="audio/wav", headers={"Cache-Control": "no-store"})
+
+
+@router.post(
+    "/{child_id}/paths/path_1/transcribe",
+    tags=["Path 1 audio"], response_model=Transcript,
+    responses={**AUDIO_RESPONSES, 413: {"model": ErrorResponse}, 415: {"model": ErrorResponse}},
+    openapi_extra={"requestBody": {"required": True, "content": {
+        media: {"schema": {"type": "string", "format": "binary"}} for media in AUDIO_TYPES}}},
+    summary="Transcribe a recording up to 60 seconds and 1 MiB",
+)
+async def path1_transcribe(
+    child_id: uuid.UUID, request: Request, response: Response, db: DB, user: CurrentUser,
+    paths: Registry, activity: AudioActivity,
+):
+    await service.get_accessible(db, user, child_id)
+    await db.commit()
+    media = request.headers.get("content-type", "").partition(";")[0].strip().lower()
+    if media not in AUDIO_TYPES:
+        raise AppError("Send binary WAV, M4A or WebM.", status_code=415, code="INVALID_AUDIO")
+    content = bytearray()
+    async for chunk in request.stream():
+        if len(content) + len(chunk) > MAX_RECORDING_BYTES:
+            raise AppError("Recording exceeds 1 MiB.", status_code=413, code="REQUEST_TOO_LARGE")
+        content.extend(chunk)
+    result = await paths.get("path_1").transcribe(activity, bytes(content), media)
+    response.headers["Cache-Control"] = "no-store"
+    return result
