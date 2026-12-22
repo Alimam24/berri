@@ -3,8 +3,10 @@
 // src/api.js renews the short-lived access token with it when needed.
 import { useEffect, useState } from 'react';
 import { router } from 'expo-router';
-import { api, setLoggedOutHandler, setTokens, setTokensChangedHandler } from './api';
-import { session as stored } from './storage';
+import { api, API_URL, setDrawingStorage, setLoggedOutHandler, setTokens, setTokensChangedHandler } from './api';
+import { drawingJobs, session as stored } from './storage';
+
+setDrawingStorage(drawingJobs(API_URL));
 
 let current = null; // { accessToken, refreshToken, email } or null
 const listeners = new Set();

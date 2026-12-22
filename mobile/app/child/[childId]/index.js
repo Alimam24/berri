@@ -40,7 +40,7 @@ export default function ChildProfile() {
   if (loading && !data) return <Screen><LoadingView /></Screen>;
   if (error && !data) return <Screen><ErrorView error={error} onRetry={reload} onBack={() => router.back()} /></Screen>;
 
-  const { child, skills, problem_solving: ps } = data;
+  const { child, skills, skillsAvailable, problem_solving: ps } = data;
   const quizDone = skills.filter((s) => s.assessment && s.assessment.status === 'submitted').length;
 
   const remove = async () => {
@@ -79,13 +79,13 @@ export default function ChildProfile() {
         <ActivityCard
           icon="book-open"
           title="Story time"
-          line={quizDone ? 'Stories for the skills you chose' : 'Do a skill quiz first'}
+          line={!skillsAvailable ? 'Unavailable right now' : quizDone ? 'Stories for the skills you chose' : 'Do a skill quiz first'}
           onPress={() => router.push(`/child/${childId}/stories`)}
         />
         <ActivityCard
           icon="edit-3"
           title="Problem solving"
-          line={`${ps.done} of ${ps.total} drawing challenges done`}
+          line={ps ? `${ps.done} of ${ps.total} drawing challenges done` : 'Progress unavailable right now'}
           onPress={() => router.push(`/problem/${childId}`)}
         />
       </View>
@@ -121,7 +121,7 @@ export default function ChildProfile() {
         })}
       </View>
       <View style={{ marginTop: 20 }}>
-        <Button title="Start a skill quiz" icon="play" onPress={() => router.push(`/child/${childId}/choose-skill`)} />
+        <Button title="Start a skill quiz" icon="play" disabled={!skillsAvailable} onPress={() => router.push(`/child/${childId}/choose-skill`)} />
       </View>
 
       <Dialog

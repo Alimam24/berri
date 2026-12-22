@@ -11,6 +11,7 @@ import { AppText, Button, ErrorView, IconButton, LoadingView, Screen, TopBar } f
 import { colors } from '../../../src/theme';
 import { DrawingPreview } from '../../../src/problem/DrawingCanvas';
 import { nextSignal } from '../../../src/problem/signals';
+import { worksheetId } from '../../../src/problem/execution';
 
 export default function Progress() {
   const { childId } = useLocalSearchParams();
@@ -63,7 +64,7 @@ export default function Progress() {
           <View key={item.id} style={{ width: cardW }}>
             {item.status === 'done' ? (
               <Pressable onPress={() => setEnlarged(item)} accessibilityRole="imagebutton" accessibilityLabel={`${item.title}, done. Show bigger`}>
-                <DrawingPreview scene={item.scene} strokes={item.strokes} width={cardW} />
+                <DrawingPreview scene={worksheetId(item)} strokes={item.strokes} width={cardW} />
                 <View style={styles.cardLabel}>
                   <Feather name="check-circle" size={18} color={colors.primaryDark} />
                   <AppText variant="caption" color={colors.primaryDark} style={{ marginLeft: 6 }}>
@@ -74,7 +75,7 @@ export default function Progress() {
             ) : item.status === 'up_next' ? (
               <View>
                 <View style={[styles.upNext, { width: cardW }]}>
-                  <DrawingPreview scene={item.scene} width={cardW - 8} />
+                  <DrawingPreview scene={worksheetId(item)} width={cardW - 8} />
                 </View>
                 <AppText variant="caption" color={colors.primary} style={{ marginTop: 6 }}>
                   Up next
@@ -107,7 +108,7 @@ export default function Progress() {
               <View style={{ alignItems: 'flex-end', marginBottom: 8 }}>
                 <IconButton icon="x" label="Close" onPress={() => setEnlarged(null)} />
               </View>
-              <DrawingPreview scene={enlarged.scene} strokes={enlarged.strokes} width={Math.min(width - 40, 720)} />
+              <DrawingPreview scene={worksheetId(enlarged)} strokes={enlarged.strokes} width={Math.min(width - 40, 720)} />
               <AppText variant="label" color="#FFFFFF" center style={{ marginTop: 10 }}>
                 {enlarged.title}
               </AppText>

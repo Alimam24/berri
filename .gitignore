@@ -1,16 +1,13 @@
-# Python
-path-standins/.venv/
+.venv/
+.models/
+/central-source/
+/.mobile-tools/
+/services/path-2/adapter/adapter_model.safetensors
+.env
+.env.local
+data/
+reports/
 __pycache__/
-*.pyc
-path-standins/*.db
-
-# Expo / Node
-mobile/node_modules/
-mobile/.expo/
-mobile/.env
-mobile/dist/
-mobile/web-build/
-
-# OS
-.DS_Store
-Thumbs.db
+*.sqlite3
+*.sqlite3-*
+*.sqlite3.lock

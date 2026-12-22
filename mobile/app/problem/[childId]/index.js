@@ -15,14 +15,14 @@ import {
 import { colors } from '../../../src/theme';
 import DrawingCanvas, { DrawingPreview } from '../../../src/problem/DrawingCanvas';
 import Toolbar from '../../../src/problem/Toolbar';
-import { Confetti, ExampleCollage, Magnifier, PopBadge, PulsingDots } from '../../../src/problem/FlowParts';
+import { Confetti, Magnifier, PopBadge, PulsingDots } from '../../../src/problem/FlowParts';
 import { PICTURE_H, PICTURE_W, isNearlyBlank } from '../../../src/problem/strokes';
+import { worksheetId } from '../../../src/problem/execution';
 
 // Four outcomes → four encouraging screens. The outcome name itself is never shown.
 const FEEDBACK = {
   correct: { title: 'Amazing!', message: 'You found a way to solve the problem!', icon: 'star-outline' },
   partially_correct: { title: 'Great idea!', message: 'You’re almost there. Can you improve it?', icon: 'lightbulb-on-outline' },
-  ineffective: { title: 'Interesting attempt!', message: 'What else could you try?', icon: 'magnify' },
   incorrect: { title: 'That’s okay!', message: 'Every problem has different possibilities. Give it another try!', icon: 'refresh' },
 };
 
@@ -32,6 +32,10 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 
 export default function ProblemSolving() {
   const { childId } = useLocalSearchParams();
+  return <DrawingFlow key={childId} childId={childId} />;
+}
+
+function DrawingFlow({ childId }) {
   const layout = useLayout();
   const { isTablet, isLandscape, pagePadding } = layout;
 
@@ -53,7 +57,10 @@ export default function ProblemSolving() {
   const [result, setResult] = useState(null); // {outcome, tries, promote_continue}
   const [completion, setCompletion] = useState(null); // {kind, strokes, next}
   const [slow, setSlow] = useState(false);
-  const [busy, setBusy] = useState(false);
+  const [worksheetStatus, setWorksheetStatus] = useState('loading');
+  const [sendError, setSendError] = useState(null);
+  const [operation, setOperation] = useState('submit_drawing');
+  const running = useRef(false);
 
   // dialogs and toasts
   const [confirmClear, setConfirmClear] = useState(false);
@@ -68,12 +75,25 @@ export default function ProblemSolving() {
     setPhase('loading');
     setLoadError(null);
     try {
+      setResumeDraft(null);
+      const job = await api.pendingDrawing(childId);
+      if (job) {
+        if (!worksheetId(job.current?.challenge)) throw new Error('This worksheet is unavailable.');
+        setCurrent(job.current);
+        const saved = job.input.strokes || (await drafts.load(childId))?.strokes || [];
+        setStrokes(saved);
+        setOperation(job.input.action);
+        setSendError(null);
+        setPhase('pending');
+        return;
+      }
       const [now, draft] = await Promise.all([api.currentChallenge(childId), drafts.load(childId)]);
       setCurrent(now);
       if (now.finished) {
         setPhase('finished');
         return;
       }
+      if (!worksheetId(now.challenge)) throw new Error('This worksheet is unavailable.');
       if (draft && draft.challengeId === now.challenge.id && draft.strokes && draft.strokes.length) {
         setResumeDraft(draft); // "Continue your drawing?" shows before Screen 1 and 2
       }
@@ -137,6 +157,8 @@ export default function ProblemSolving() {
   };
 
   const openWorkspace = async ({ keep } = {}) => {
+    if (!worksheetId(current?.challenge)) return;
+    setWorksheetStatus('loading');
     if (!keep) applyStrokes([]);
     resetHistory();
     setTool('pen');
@@ -152,32 +174,57 @@ export default function ProblemSolving() {
 
   // ---------- submit ----------
   const submit = async () => {
+    if (worksheetStatus !== 'ready' || !worksheetId(current?.challenge)) return;
     if (isNearlyBlank(strokes)) {
       showToast('Draw your idea first!', { duration: 3000, icon: 'edit-2' }); // not counted as a try
       return;
     }
+    await runDrawing({ action: 'submit_drawing', current, strokes });
+  };
+
+  const runDrawing = async (options) => {
+    if (running.current) return;
+    running.current = true;
+    const action = options?.action || operation;
+    setOperation(action);
     setPhase('processing');
     setSlow(false);
     const slowTimer = setTimeout(() => setSlow(true), SLOW_MS);
     try {
-      const [res] = await Promise.all([api.submitDrawing(childId, current.challenge.id, strokes), wait(MIN_PROCESSING_MS)]);
-      setResult(res);
-      setCurrent((c) => ({ ...c, tries: res.tries }));
-      setPhase('feedback');
-    } catch (e) {
-      if (e.code === 'blank_drawing') {
-        setPhase('workspace');
-        showToast('Draw your idea first!', { duration: 3000, icon: 'edit-2' });
+      const [{ job, output }] = await Promise.all([api.runDrawing(childId, options), wait(MIN_PROCESSING_MS)]);
+      if (job.input.action === 'complete_challenge') {
+        await drafts.clear(childId);
+        setCurrent(job.current);
+        setCompletion(output);
+        setPhase('complete');
       } else {
+        setStrokes(job.input.strokes);
+        setResult(output);
+        setCurrent({ ...job.current, tries: output.tries });
+        setPhase('feedback');
+      }
+    } catch (e) {
+      const job = await api.pendingDrawing(childId).catch(() => null);
+      if (job || e.pending) {
+        setSendError(e);
+        setPhase('pending');
+      } else if (e.code === 'blank_drawing' || e.code === 'bad_strokes') {
+        setPhase('workspace');
+        setWorksheetStatus('loading');
+        showToast(e.code === 'blank_drawing' ? 'Draw your idea first!' : e.message, { duration: 3000, icon: 'edit-2' });
+      } else {
+        setSendError(e);
         setPhase('sendFailed');
       }
     } finally {
       clearTimeout(slowTimer);
+      running.current = false;
     }
   };
 
   // ---------- after feedback ----------
   const editDrawing = () => {
+    setWorksheetStatus('loading');
     resetHistory(); // same lines, same picture; undo history restarts
     setTool('pen');
     setPhase('workspace');
@@ -189,31 +236,25 @@ export default function ProblemSolving() {
     openWorkspace({ keep: false });
   };
 
-  const continueOn = async () => {
-    setBusy(true);
-    try {
-      const done = await api.completeChallenge(childId, current.challenge.id);
-      await drafts.clear(childId);
-      setCompletion(done);
-      setPhase('complete');
-    } catch (e) {
-      showToast(e.offline ? 'No connection. Try again in a moment.' : 'Something went wrong. Please try again.', { icon: 'wifi-off' });
-    } finally {
-      setBusy(false);
-    }
-  };
+  const continueOn = () => runDrawing({ action: 'complete_challenge', current });
 
   const nextChallenge = () => {
     const next = completion && completion.next;
     setResult(null);
     setCompletion(null);
-    applyStrokes([]);
+    setStrokes([]);
+    setWorksheetStatus('loading');
     if (!next || next.finished) {
       setCurrent(next);
       setPhase('finished');
     } else {
       setCurrent(next);
-      setPhase('challenge');
+      if (worksheetId(next.challenge)) {
+        setPhase('challenge');
+      } else {
+        setLoadError(new Error('This worksheet is unavailable.'));
+        setPhase('error');
+      }
     }
   };
 
@@ -257,7 +298,7 @@ export default function ProblemSolving() {
       <Screen wide={isLandscape}>
         <TopBar onExit={exit} />
         <View style={[{ flex: 1, justifyContent: 'center' }, isLandscape && { flexDirection: 'row', alignItems: 'center', gap: 32 }]}>
-          <ExampleCollage width={collageW} />
+          <DrawingPreview scene={worksheetId(challenge)} width={collageW} />
           {text}
         </View>
         {!isLandscape ? (
@@ -342,7 +383,8 @@ export default function ProblemSolving() {
         isTablet={isTablet}
       />
     );
-    const submitBtn = <Button title={isLandscape && !isTablet ? 'Submit' : 'Submit Solution'} icon="send" onPress={submit} />;
+    const submitBtn = <Button title={isLandscape && !isTablet ? 'Submit' : 'Submit Solution'} icon="send"
+      disabled={worksheetStatus !== 'ready'} onPress={submit} />;
     const banner = bannerOpen ? (
       <View style={styles.banner}>
         <MaterialCommunityIcons name="lightbulb-on-outline" size={26} color={colors.primaryDark} />
@@ -360,7 +402,8 @@ export default function ProblemSolving() {
         style={{ flex: 1, alignItems: 'center', justifyContent: 'center' }}
         onLayout={(e) => setCanvasArea({ w: e.nativeEvent.layout.width, h: e.nativeEvent.layout.height })}
       >
-        {canvasW ? <DrawingCanvas scene={challenge.scene} strokes={strokes} tool={tool} onCommit={commit} width={canvasW} /> : null}
+        {canvasW ? <DrawingCanvas key={challenge.id} scene={worksheetId(challenge)} strokes={strokes} tool={tool}
+          onCommit={commit} width={canvasW} onWorksheetStatus={setWorksheetStatus} /> : null}
         {showHint ? (
           <Pressable style={styles.hintCover} onPress={dismissHint} accessibilityRole="button" accessibilityLabel="Close the tools hint">
             <View style={[styles.hint, sideTools ? { left: 8, top: 8 } : { bottom: 8 }]}>
@@ -423,7 +466,7 @@ export default function ProblemSolving() {
             <Magnifier travel={w} />
           </View>
           <AppText variant="title" center style={{ marginTop: 20 }}>
-            Looking at your idea…
+            {operation === 'complete_challenge' ? 'Saving your progress…' : 'Looking at your idea…'}
           </AppText>
           <AppText variant="body" color={colors.inkMuted} center>
             Your drawing is safe while we look.
@@ -440,21 +483,27 @@ export default function ProblemSolving() {
   }
 
   // ---------- Sending failed (edge case) ----------
-  if (phase === 'sendFailed') {
+  if (phase === 'sendFailed' || phase === 'pending') {
+    const pending = phase === 'pending';
     return (
       <Screen>
         <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center' }}>
           <PopBadge icon="cloud-refresh" />
           <AppText variant="title" center style={{ marginTop: 16 }}>
-            We couldn’t send your idea
+            {pending ? 'Your drawing is saved' : 'Berri couldn’t finish this step'}
           </AppText>
           <AppText variant="body" color={colors.inkMuted} center style={{ marginTop: 8 }}>
-            Don’t worry, your drawing is safe. Check the internet and try again.
+            {pending ? 'Check for your result when you’re ready.' : sendError?.message || 'Try again in a moment.'}
           </AppText>
         </View>
         <View style={{ gap: 10, paddingBottom: 16 }}>
-          <Button title="Try sending again" icon="refresh-cw" onPress={submit} />
-          <Button title="Back to my drawing" variant="secondary" onPress={() => setPhase('workspace')} />
+          {pending ? <Button title="Check result" icon="refresh-cw" onPress={() => runDrawing()} /> : null}
+          {!pending && operation === 'complete_challenge' && result
+            ? <Button title="Back to feedback" onPress={() => setPhase('feedback')} />
+            : !pending && sendError?.code !== 'unsupported_result'
+              ? <Button title="Back to my drawing" onPress={editDrawing} />
+              : null}
+          <Button title={pending ? 'Check later' : 'Go back'} variant="secondary" onPress={exit} />
         </View>
       </Screen>
     );
@@ -462,13 +511,13 @@ export default function ProblemSolving() {
 
   // ---------- Screens 6 + 7 · Feedback, Edit / Try Again ----------
   if (phase === 'feedback' && result) {
-    const fb = FEEDBACK[result.outcome] || FEEDBACK.incorrect;
+    const fb = FEEDBACK[result.outcome];
     const solved = result.outcome === 'correct';
     const promote = result.promote_continue;
     const drawW = isLandscape ? Math.min(layout.width * 0.45, (layout.height - 120) * (PICTURE_W / PICTURE_H)) : Math.min(layout.width - pagePadding * 2, 520);
     const actions = solved ? (
       <>
-        <Button title="Continue" icon="arrow-right" onPress={continueOn} loading={busy} />
+        <Button title="Continue" icon="arrow-right" onPress={continueOn} />
         <Button title="Edit My Drawing" variant="secondary" icon="edit-2" onPress={editDrawing} />
         <Button title="Try Again" variant="text" onPress={() => setConfirmFresh(true)} />
       </>
@@ -476,7 +525,7 @@ export default function ProblemSolving() {
       <>
         <Button title="Edit My Drawing" icon="edit-2" onPress={editDrawing} />
         <Button title="Try Again" variant="secondary" onPress={() => setConfirmFresh(true)} />
-        <Button title="Continue" variant={promote ? 'outline' : 'text'} onPress={continueOn} loading={busy} />
+        <Button title="Continue" variant={promote ? 'outline' : 'text'} onPress={continueOn} />
       </>
     );
     const message = (

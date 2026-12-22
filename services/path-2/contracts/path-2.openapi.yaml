@@ -1,0 +1,1053 @@
+openapi: 3.1.0
+info:
+  title: Berri Path 2
+  version: 1.0.0
+paths:
+  /health:
+    get:
+      summary: Health
+      operationId: health_health_get
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HealthStatus'
+  /ready:
+    get:
+      summary: Ready
+      operationId: ready_ready_get
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HealthStatus'
+        '401':
+          description: Unauthorized
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '503':
+          description: Service Unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+      security:
+      - serviceToken: []
+  /v1/executions:
+    post:
+      summary: Execute
+      operationId: execute_v1_executions_post
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Execution'
+        required: true
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                oneOf:
+                - $ref: '#/components/schemas/Pending'
+                - $ref: '#/components/schemas/Completed'
+                - $ref: '#/components/schemas/Failed'
+                title: Response Execute V1 Executions Post
+                discriminator:
+                  propertyName: status
+                  mapping:
+                    accepted: '#/components/schemas/Pending'
+                    processing: '#/components/schemas/Pending'
+                    completed: '#/components/schemas/Completed'
+                    failed: '#/components/schemas/Failed'
+        '202':
+          description: Evaluation queued or running
+          content:
+            application/json:
+              schema:
+                oneOf:
+                - $ref: '#/components/schemas/Pending'
+                - $ref: '#/components/schemas/Completed'
+                - $ref: '#/components/schemas/Failed'
+                title: Response 202 Execute V1 Executions Post
+                discriminator:
+                  propertyName: status
+                  mapping:
+                    accepted: '#/components/schemas/Pending'
+                    processing: '#/components/schemas/Pending'
+                    completed: '#/components/schemas/Completed'
+                    failed: '#/components/schemas/Failed'
+        '401':
+          description: Unauthorized
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '404':
+          description: Not Found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '409':
+          description: Conflict
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '413':
+          description: Request Entity Too Large
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '422':
+          description: Unprocessable Entity
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '500':
+          description: Internal Server Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '503':
+          description: Service Unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+      security:
+      - serviceToken: []
+  /v1/executions/{execution_id}:
+    get:
+      summary: Get Execution
+      operationId: get_execution_v1_executions__execution_id__get
+      security:
+      - serviceToken: []
+      parameters:
+      - name: execution_id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+          title: Execution Id
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                oneOf:
+                - $ref: '#/components/schemas/Pending'
+                - $ref: '#/components/schemas/Completed'
+                - $ref: '#/components/schemas/Failed'
+                discriminator:
+                  propertyName: status
+                  mapping:
+                    accepted: '#/components/schemas/Pending'
+                    processing: '#/components/schemas/Pending'
+                    completed: '#/components/schemas/Completed'
+                    failed: '#/components/schemas/Failed'
+                title: Response Get Execution V1 Executions  Execution Id  Get
+        '401':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Unauthorized
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Not Found
+        '422':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Unprocessable Entity
+        '500':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Internal Server Error
+        '503':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Service Unavailable
+  /v1/queries:
+    post:
+      summary: Query
+      operationId: query_v1_queries_post
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Query'
+        required: true
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/QueryResponse'
+        '401':
+          description: Unauthorized
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '404':
+          description: Not Found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '413':
+          description: Request Entity Too Large
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '422':
+          description: Unprocessable Entity
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '500':
+          description: Internal Server Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '503':
+          description: Service Unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+      security:
+      - serviceToken: []
+  /v1/session-events:
+    post:
+      summary: Session Event
+      operationId: session_event_v1_session_events_post
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SessionEvent'
+        required: true
+      responses:
+        '202':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Acknowledgement'
+        '401':
+          description: Unauthorized
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '413':
+          description: Request Entity Too Large
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '422':
+          description: Unprocessable Entity
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '500':
+          description: Internal Server Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+      security:
+      - serviceToken: []
+  /v1/children/{child_id}:
+    delete:
+      summary: Erase
+      operationId: erase_v1_children__child_id__delete
+      security:
+      - serviceToken: []
+      parameters:
+      - name: child_id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+          title: Child Id
+      responses:
+        '204':
+          description: Successful Response
+        '401':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Unauthorized
+        '422':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Unprocessable Entity
+        '500':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Internal Server Error
+        '503':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Service Unavailable
+components:
+  schemas:
+    Acknowledgement:
+      properties:
+        received:
+          type: boolean
+          const: true
+          title: Received
+      additionalProperties: false
+      type: object
+      required:
+      - received
+      title: Acknowledgement
+    Challenge:
+      properties:
+        id:
+          type: string
+          maxLength: 64
+          minLength: 1
+          title: Id
+        scene:
+          type: string
+          title: Scene
+        title:
+          type: string
+          title: Title
+        instruction:
+          type: string
+          title: Instruction
+      additionalProperties: false
+      type: object
+      required:
+      - id
+      - scene
+      - title
+      - instruction
+      title: Challenge
+    ChallengeCompletion:
+      properties:
+        kind:
+          type: string
+          enum:
+          - solved
+          - effort
+          title: Kind
+        strokes:
+          items:
+            items:
+              prefixItems:
+              - anyOf:
+                - type: integer
+                - type: number
+              - anyOf:
+                - type: integer
+                - type: number
+              type: array
+              maxItems: 2
+              minItems: 2
+            type: array
+          type: array
+          maxItems: 600
+          title: Strokes
+        next:
+          $ref: '#/components/schemas/CurrentChallenge'
+      additionalProperties: false
+      type: object
+      required:
+      - kind
+      - strokes
+      - next
+      title: ChallengeCompletion
+    Completed:
+      properties:
+        request_id:
+          type: string
+          format: uuid
+          title: Request Id
+        execution_id:
+          type: string
+          format: uuid
+          title: Execution Id
+        status:
+          type: string
+          const: completed
+          title: Status
+        result:
+          anyOf:
+          - $ref: '#/components/schemas/SubmissionResult'
+          - $ref: '#/components/schemas/CompletionResult'
+          title: Result
+        error:
+          type: 'null'
+          title: Error
+      additionalProperties: false
+      type: object
+      required:
+      - request_id
+      - execution_id
+      - status
+      - result
+      - error
+      title: Completed
+    CompletedChallenge:
+      properties:
+        id:
+          type: string
+          maxLength: 64
+          minLength: 1
+          title: Id
+        scene:
+          type: string
+          title: Scene
+        title:
+          type: string
+          title: Title
+        instruction:
+          type: string
+          title: Instruction
+        status:
+          type: string
+          const: done
+          title: Status
+        strokes:
+          items:
+            items:
+              prefixItems:
+              - anyOf:
+                - type: integer
+                - type: number
+              - anyOf:
+                - type: integer
+                - type: number
+              type: array
+              maxItems: 2
+              minItems: 2
+            type: array
+          type: array
+          maxItems: 600
+          title: Strokes
+      additionalProperties: false
+      type: object
+      required:
+      - id
+      - scene
+      - title
+      - instruction
+      - status
+      - strokes
+      title: CompletedChallenge
+    CompletionInput:
+      properties:
+        action:
+          type: string
+          const: complete_challenge
+          title: Action
+        challenge_id:
+          type: string
+          maxLength: 64
+          minLength: 1
+          title: Challenge Id
+      additionalProperties: false
+      type: object
+      required:
+      - action
+      - challenge_id
+      title: CompletionInput
+    CompletionResult:
+      properties:
+        kind:
+          type: string
+          const: activity_summary
+          title: Kind
+        summary:
+          $ref: '#/components/schemas/Milestone'
+        progress:
+          items:
+            $ref: '#/components/schemas/ProgressUpdate'
+          type: array
+          title: Progress
+        output:
+          $ref: '#/components/schemas/ChallengeCompletion'
+      additionalProperties: false
+      type: object
+      required:
+      - kind
+      - summary
+      - progress
+      - output
+      title: CompletionResult
+    CurrentChallenge:
+      properties:
+        finished:
+          type: boolean
+          title: Finished
+        challenge:
+          anyOf:
+          - $ref: '#/components/schemas/Challenge'
+          - type: 'null'
+        number:
+          type: integer
+          minimum: 1.0
+          title: Number
+        total:
+          type: integer
+          minimum: 1.0
+          title: Total
+        tries:
+          type: integer
+          minimum: 0.0
+          title: Tries
+      additionalProperties: false
+      type: object
+      required:
+      - finished
+      - challenge
+      - number
+      - total
+      - tries
+      title: CurrentChallenge
+    DrawingSubmission:
+      properties:
+        submission_id:
+          type: integer
+          exclusiveMinimum: 0.0
+          title: Submission Id
+        outcome:
+          type: string
+          enum:
+          - correct
+          - partially_correct
+          - incorrect
+          title: Outcome
+        tries:
+          type: integer
+          minimum: 1.0
+          title: Tries
+        promote_continue:
+          type: boolean
+          title: Promote Continue
+      additionalProperties: false
+      type: object
+      required:
+      - submission_id
+      - outcome
+      - tries
+      - promote_continue
+      title: DrawingSubmission
+    ErrorResponse:
+      properties:
+        error:
+          $ref: '#/components/schemas/HTTPFailure'
+      additionalProperties: false
+      type: object
+      required:
+      - error
+      title: ErrorResponse
+    Execution:
+      properties:
+        request_id:
+          type: string
+          format: uuid
+          title: Request Id
+        child_id:
+          type: string
+          format: uuid
+          title: Child Id
+        session_id:
+          type: string
+          format: uuid
+          title: Session Id
+        challenge_id:
+          anyOf:
+          - type: string
+            maxLength: 64
+            minLength: 1
+          - type: 'null'
+          title: Challenge Id
+        input:
+          oneOf:
+          - $ref: '#/components/schemas/SubmissionInput'
+          - $ref: '#/components/schemas/CompletionInput'
+          title: Input
+          discriminator:
+            propertyName: action
+            mapping:
+              complete_challenge: '#/components/schemas/CompletionInput'
+              submit_drawing: '#/components/schemas/SubmissionInput'
+        metadata:
+          additionalProperties: true
+          type: object
+          title: Metadata
+        child_profile:
+          additionalProperties: true
+          type: object
+          title: Child Profile
+      additionalProperties: false
+      type: object
+      required:
+      - request_id
+      - child_id
+      - session_id
+      - input
+      title: Execution
+    Failed:
+      properties:
+        request_id:
+          type: string
+          format: uuid
+          title: Request Id
+        execution_id:
+          type: string
+          format: uuid
+          title: Execution Id
+        status:
+          type: string
+          const: failed
+          title: Status
+        result:
+          type: 'null'
+          title: Result
+        error:
+          $ref: '#/components/schemas/PathFailure'
+      additionalProperties: false
+      type: object
+      required:
+      - request_id
+      - execution_id
+      - status
+      - result
+      - error
+      title: Failed
+    FutureChallenge:
+      properties:
+        id:
+          type: string
+          maxLength: 64
+          minLength: 1
+          title: Id
+        status:
+          type: string
+          const: coming_up
+          title: Status
+      additionalProperties: false
+      type: object
+      required:
+      - id
+      - status
+      title: FutureChallenge
+    HTTPFailure:
+      properties:
+        code:
+          type: string
+          title: Code
+        message:
+          type: string
+          title: Message
+        details:
+          anyOf:
+          - additionalProperties: true
+            type: object
+          - type: 'null'
+          title: Details
+        request_id:
+          anyOf:
+          - type: string
+            format: uuid
+          - type: 'null'
+          title: Request Id
+      additionalProperties: false
+      type: object
+      required:
+      - code
+      - message
+      - request_id
+      title: HTTPFailure
+    HealthStatus:
+      properties:
+        status:
+          type: string
+          const: ok
+          title: Status
+        path:
+          type: string
+          const: path_2
+          title: Path
+      additionalProperties: false
+      type: object
+      required:
+      - status
+      - path
+      title: HealthStatus
+    Milestone:
+      properties:
+        activity:
+          type: string
+          const: drawing_challenge
+          title: Activity
+        challenge_id:
+          type: string
+          maxLength: 64
+          minLength: 1
+          title: Challenge Id
+        completion:
+          type: string
+          enum:
+          - solved
+          - effort
+          title: Completion
+        outcome:
+          type: string
+          enum:
+          - correct
+          - partially_correct
+          - incorrect
+          title: Outcome
+      additionalProperties: false
+      type: object
+      required:
+      - activity
+      - challenge_id
+      - completion
+      - outcome
+      title: Milestone
+    NextChallenge:
+      properties:
+        id:
+          type: string
+          maxLength: 64
+          minLength: 1
+          title: Id
+        scene:
+          type: string
+          title: Scene
+        title:
+          type: string
+          title: Title
+        instruction:
+          type: string
+          title: Instruction
+        status:
+          type: string
+          const: up_next
+          title: Status
+        strokes:
+          type: 'null'
+          title: Strokes
+      additionalProperties: false
+      type: object
+      required:
+      - id
+      - scene
+      - title
+      - instruction
+      - status
+      - strokes
+      title: NextChallenge
+    PathFailure:
+      properties:
+        code:
+          type: string
+          title: Code
+        message:
+          type: string
+          title: Message
+        details:
+          anyOf:
+          - additionalProperties: true
+            type: object
+          - type: 'null'
+          title: Details
+      additionalProperties: false
+      type: object
+      required:
+      - code
+      - message
+      title: PathFailure
+    Pending:
+      properties:
+        request_id:
+          type: string
+          format: uuid
+          title: Request Id
+        execution_id:
+          type: string
+          format: uuid
+          title: Execution Id
+        status:
+          type: string
+          enum:
+          - accepted
+          - processing
+          title: Status
+        result:
+          type: 'null'
+          title: Result
+        error:
+          type: 'null'
+          title: Error
+      additionalProperties: false
+      type: object
+      required:
+      - request_id
+      - execution_id
+      - status
+      - result
+      - error
+      title: Pending
+    Progress:
+      properties:
+        done:
+          type: integer
+          minimum: 0.0
+          title: Done
+        total:
+          type: integer
+          minimum: 1.0
+          title: Total
+        items:
+          items:
+            oneOf:
+            - $ref: '#/components/schemas/CompletedChallenge'
+            - $ref: '#/components/schemas/NextChallenge'
+            - $ref: '#/components/schemas/FutureChallenge'
+            discriminator:
+              propertyName: status
+              mapping:
+                coming_up: '#/components/schemas/FutureChallenge'
+                done: '#/components/schemas/CompletedChallenge'
+                up_next: '#/components/schemas/NextChallenge'
+          type: array
+          title: Items
+      additionalProperties: false
+      type: object
+      required:
+      - done
+      - total
+      - items
+      title: Progress
+    ProgressUpdate:
+      properties:
+        objective:
+          type: string
+          maxLength: 100
+          minLength: 1
+          title: Objective
+        level:
+          anyOf:
+          - type: string
+            maxLength: 50
+          - type: 'null'
+          title: Level
+        score:
+          anyOf:
+          - type: number
+          - type: 'null'
+          title: Score
+        details:
+          additionalProperties: true
+          type: object
+          title: Details
+      additionalProperties: false
+      type: object
+      required:
+      - objective
+      - level
+      - score
+      - details
+      title: ProgressUpdate
+    Query:
+      properties:
+        request_id:
+          type: string
+          format: uuid
+          title: Request Id
+        child_id:
+          type: string
+          format: uuid
+          title: Child Id
+        query:
+          type: string
+          pattern: ^[a-z][a-z0-9_]{0,63}$
+          title: Query
+        params:
+          additionalProperties: true
+          type: object
+          title: Params
+        child_profile:
+          additionalProperties: true
+          type: object
+          title: Child Profile
+      additionalProperties: false
+      type: object
+      required:
+      - request_id
+      - child_id
+      - query
+      - params
+      title: Query
+    QueryResponse:
+      properties:
+        request_id:
+          type: string
+          format: uuid
+          title: Request Id
+        result:
+          anyOf:
+          - $ref: '#/components/schemas/CurrentChallenge'
+          - $ref: '#/components/schemas/Progress'
+          title: Result
+      additionalProperties: false
+      type: object
+      required:
+      - request_id
+      - result
+      title: QueryResponse
+    SessionEvent:
+      properties:
+        event_id:
+          type: string
+          format: uuid
+          title: Event Id
+        child_id:
+          type: string
+          format: uuid
+          title: Child Id
+        session_id:
+          type: string
+          format: uuid
+          title: Session Id
+        challenge_id:
+          anyOf:
+          - type: string
+            maxLength: 64
+            minLength: 1
+          - type: 'null'
+          title: Challenge Id
+        event:
+          type: string
+          maxLength: 64
+          minLength: 1
+          title: Event
+        occurred_at:
+          type: string
+          format: date-time
+          title: Occurred At
+        metadata:
+          additionalProperties: true
+          type: object
+          title: Metadata
+      additionalProperties: false
+      type: object
+      required:
+      - event_id
+      - child_id
+      - session_id
+      - event
+      - occurred_at
+      title: SessionEvent
+    SubmissionInput:
+      properties:
+        action:
+          type: string
+          const: submit_drawing
+          title: Action
+        challenge_id:
+          type: string
+          maxLength: 64
+          minLength: 1
+          title: Challenge Id
+        strokes:
+          items:
+            items:
+              prefixItems:
+              - anyOf:
+                - type: integer
+                - type: number
+              - anyOf:
+                - type: integer
+                - type: number
+              type: array
+              maxItems: 2
+              minItems: 2
+            type: array
+          type: array
+          maxItems: 600
+          title: Strokes
+      additionalProperties: false
+      type: object
+      required:
+      - action
+      - challenge_id
+      - strokes
+      title: SubmissionInput
+    SubmissionResult:
+      properties:
+        kind:
+          type: string
+          const: activity_summary
+          title: Kind
+        summary:
+          type: 'null'
+          title: Summary
+        progress:
+          items:
+            $ref: '#/components/schemas/ProgressUpdate'
+          type: array
+          maxItems: 0
+          title: Progress
+        output:
+          $ref: '#/components/schemas/DrawingSubmission'
+      additionalProperties: false
+      type: object
+      required:
+      - kind
+      - summary
+      - progress
+      - output
+      title: SubmissionResult
+  securitySchemes:
+    serviceToken:
+      type: http
+      scheme: bearer
