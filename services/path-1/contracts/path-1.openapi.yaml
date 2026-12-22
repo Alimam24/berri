@@ -1,0 +1,1195 @@
+openapi: 3.1.0
+info:
+  title: Berri Path 1 — Social Skills
+  description: Central v1.0.0. Single-worker pilot. Six actions, six queries and audio.
+  version: 1.0.0
+paths:
+  /health:
+    get:
+      summary: Health
+      operationId: health_health_get
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema: {}
+  /v1/executions:
+    post:
+      summary: Start
+      operationId: start_v1_executions_post
+      security:
+      - serviceToken: []
+      parameters:
+      - name: X-Request-ID
+        in: header
+        required: false
+        schema:
+          anyOf:
+          - type: string
+            format: uuid
+          - type: 'null'
+          title: X-Request-Id
+      - name: X-Correlation-ID
+        in: header
+        required: false
+        schema:
+          anyOf:
+          - type: string
+            format: uuid
+          - type: 'null'
+          title: X-Correlation-Id
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ExecutionRequest'
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ExecutionResponse'
+        '401':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Unauthorized
+        '422':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Unprocessable Entity
+        '503':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Service Unavailable
+        '409':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Conflict
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Not Found
+        '202':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ExecutionResponse'
+          description: Accepted
+  /v1/executions/{execution_id}:
+    get:
+      summary: Poll
+      operationId: poll_v1_executions__execution_id__get
+      security:
+      - serviceToken: []
+      parameters:
+      - name: execution_id
+        in: path
+        required: true
+        schema:
+          type: string
+          title: Execution Id
+      - name: X-Request-ID
+        in: header
+        required: false
+        schema:
+          anyOf:
+          - type: string
+            format: uuid
+          - type: 'null'
+          title: X-Request-Id
+      - name: X-Correlation-ID
+        in: header
+        required: false
+        schema:
+          anyOf:
+          - type: string
+            format: uuid
+          - type: 'null'
+          title: X-Correlation-Id
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ExecutionResponse'
+        '401':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Unauthorized
+        '422':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Unprocessable Entity
+        '503':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Service Unavailable
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Not Found
+  /v1/queries:
+    post:
+      summary: Query
+      operationId: query_v1_queries_post
+      security:
+      - serviceToken: []
+      parameters:
+      - name: X-Request-ID
+        in: header
+        required: false
+        schema:
+          anyOf:
+          - type: string
+            format: uuid
+          - type: 'null'
+          title: X-Request-Id
+      - name: X-Correlation-ID
+        in: header
+        required: false
+        schema:
+          anyOf:
+          - type: string
+            format: uuid
+          - type: 'null'
+          title: X-Correlation-Id
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/QueryRequest'
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/QueryResponse'
+        '401':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Unauthorized
+        '422':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Unprocessable Entity
+        '503':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Service Unavailable
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Not Found
+  /v1/session-events:
+    post:
+      summary: Event
+      description: Acknowledge idempotently. Activities survive Central session changes.
+      operationId: event_v1_session_events_post
+      security:
+      - serviceToken: []
+      parameters:
+      - name: X-Request-ID
+        in: header
+        required: false
+        schema:
+          anyOf:
+          - type: string
+            format: uuid
+          - type: 'null'
+          title: X-Request-Id
+      - name: X-Correlation-ID
+        in: header
+        required: false
+        schema:
+          anyOf:
+          - type: string
+            format: uuid
+          - type: 'null'
+          title: X-Correlation-Id
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SessionLifecycleEvent'
+      responses:
+        '202':
+          description: Successful Response
+          content:
+            application/json:
+              schema: {}
+        '401':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Unauthorized
+        '422':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Unprocessable Entity
+        '503':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Service Unavailable
+  /v1/children/{child_id}:
+    delete:
+      summary: Erase
+      operationId: erase_v1_children__child_id__delete
+      security:
+      - serviceToken: []
+      parameters:
+      - name: child_id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+          title: Child Id
+      - name: X-Request-ID
+        in: header
+        required: false
+        schema:
+          anyOf:
+          - type: string
+            format: uuid
+          - type: 'null'
+          title: X-Request-Id
+      - name: X-Correlation-ID
+        in: header
+        required: false
+        schema:
+          anyOf:
+          - type: string
+            format: uuid
+          - type: 'null'
+          title: X-Correlation-Id
+      responses:
+        '204':
+          description: Successful Response
+        '401':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Unauthorized
+        '422':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Unprocessable Entity
+        '503':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Service Unavailable
+  /v1/listen:
+    post:
+      summary: Listen
+      operationId: listen_v1_listen_post
+      security:
+      - serviceToken: []
+      parameters:
+      - name: child_id
+        in: query
+        required: true
+        schema:
+          type: string
+          format: uuid
+          title: Child Id
+      - name: part
+        in: query
+        required: true
+        schema:
+          enum:
+          - story
+          - question
+          type: string
+          title: Part
+      - name: assessment_id
+        in: query
+        required: false
+        schema:
+          anyOf:
+          - type: integer
+          - type: 'null'
+          title: Assessment Id
+      - name: question_id
+        in: query
+        required: false
+        schema:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Question Id
+      - name: story_id
+        in: query
+        required: false
+        schema:
+          anyOf:
+          - type: integer
+          - type: 'null'
+          title: Story Id
+      - name: X-Request-ID
+        in: header
+        required: false
+        schema:
+          anyOf:
+          - type: string
+            format: uuid
+          - type: 'null'
+          title: X-Request-Id
+      - name: X-Correlation-ID
+        in: header
+        required: false
+        schema:
+          anyOf:
+          - type: string
+            format: uuid
+          - type: 'null'
+          title: X-Correlation-Id
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            audio/wav: {}
+        '401':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Unauthorized
+        '422':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Unprocessable Entity
+        '503':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Service Unavailable
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Not Found
+        '409':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Conflict
+  /v1/transcribe:
+    post:
+      summary: Transcribe
+      operationId: transcribe_v1_transcribe_post
+      security:
+      - serviceToken: []
+      parameters:
+      - name: child_id
+        in: query
+        required: true
+        schema:
+          type: string
+          format: uuid
+          title: Child Id
+      - name: assessment_id
+        in: query
+        required: false
+        schema:
+          anyOf:
+          - type: integer
+          - type: 'null'
+          title: Assessment Id
+      - name: question_id
+        in: query
+        required: false
+        schema:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Question Id
+      - name: story_id
+        in: query
+        required: false
+        schema:
+          anyOf:
+          - type: integer
+          - type: 'null'
+          title: Story Id
+      - name: X-Request-ID
+        in: header
+        required: false
+        schema:
+          anyOf:
+          - type: string
+            format: uuid
+          - type: 'null'
+          title: X-Request-Id
+      - name: X-Correlation-ID
+        in: header
+        required: false
+        schema:
+          anyOf:
+          - type: string
+            format: uuid
+          - type: 'null'
+          title: X-Correlation-Id
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties:
+                  type: string
+                title: Response Transcribe V1 Transcribe Post
+        '401':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Unauthorized
+        '422':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Unprocessable Entity
+        '503':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Service Unavailable
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Not Found
+        '409':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Conflict
+        '413':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Request Entity Too Large
+        '415':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Unsupported Media Type
+      requestBody:
+        required: true
+        content:
+          audio/wav:
+            schema:
+              type: string
+              format: binary
+          audio/mp4:
+            schema:
+              type: string
+              format: binary
+          audio/webm:
+            schema:
+              type: string
+              format: binary
+          audio/x-m4a:
+            schema:
+              type: string
+              format: binary
+components:
+  schemas:
+    ActivityResult:
+      properties:
+        kind:
+          type: string
+          enum:
+          - activity_summary
+          - assessment_summary
+          title: Kind
+          default: activity_summary
+        output:
+          anyOf:
+          - $ref: '#/components/schemas/StoryView'
+          - $ref: '#/components/schemas/AssessmentView'
+          - $ref: '#/components/schemas/Saved'
+          title: Output
+        summary:
+          anyOf:
+          - additionalProperties: true
+            type: object
+          - type: 'null'
+          title: Summary
+        progress:
+          items:
+            $ref: '#/components/schemas/Measurement'
+          type: array
+          title: Progress
+      type: object
+      required:
+      - output
+      title: ActivityResult
+    Answer:
+      properties:
+        action:
+          type: string
+          const: story_answer
+          title: Action
+        story_id:
+          type: integer
+          exclusiveMinimum: 0.0
+          title: Story Id
+        text:
+          type: string
+          maxLength: 1000
+          minLength: 1
+          title: Text
+      additionalProperties: false
+      type: object
+      required:
+      - action
+      - story_id
+      - text
+      title: Answer
+    AssessmentView:
+      properties:
+        id:
+          type: integer
+          exclusiveMinimum: 0.0
+          title: Id
+        child_id:
+          type: string
+          format: uuid
+          title: Child Id
+        child_name:
+          type: string
+          title: Child Name
+        skill:
+          $ref: '#/components/schemas/Skill'
+        status:
+          type: string
+          enum:
+          - in_progress
+          - evaluating
+          - submitted
+          title: Status
+          default: in_progress
+        questions:
+          items:
+            $ref: '#/components/schemas/Question'
+          type: array
+          maxItems: 6
+          minItems: 6
+          title: Questions
+        answers:
+          additionalProperties:
+            type: string
+          type: object
+          title: Answers
+        skipped_questions:
+          items:
+            type: string
+          type: array
+          title: Skipped Questions
+        current_question_index:
+          anyOf:
+          - type: integer
+            maximum: 5.0
+            minimum: 0.0
+          - type: 'null'
+          title: Current Question Index
+          default: 0
+      type: object
+      required:
+      - id
+      - child_id
+      - child_name
+      - skill
+      - questions
+      title: AssessmentView
+    AvailableSkill:
+      properties:
+        id:
+          type: string
+          title: Id
+        name:
+          type: string
+          title: Name
+        available:
+          type: boolean
+          title: Available
+      type: object
+      required:
+      - id
+      - name
+      - available
+      title: AvailableSkill
+    ErrorResponse:
+      properties:
+        error:
+          $ref: '#/components/schemas/PathError'
+      type: object
+      required:
+      - error
+      title: ErrorResponse
+    ExecutionRequest:
+      properties:
+        request_id:
+          type: string
+          format: uuid
+          title: Request Id
+        child_id:
+          type: string
+          format: uuid
+          title: Child Id
+        child_profile:
+          additionalProperties: true
+          type: object
+          title: Child Profile
+        session_id:
+          type: string
+          format: uuid
+          title: Session Id
+        challenge_id:
+          anyOf:
+          - type: string
+            maxLength: 64
+          - type: 'null'
+          title: Challenge Id
+        input:
+          oneOf:
+          - $ref: '#/components/schemas/StartAssessment'
+          - $ref: '#/components/schemas/SaveAnswer'
+          - $ref: '#/components/schemas/Submit'
+          - $ref: '#/components/schemas/NewStory'
+          - $ref: '#/components/schemas/Progress'
+          - $ref: '#/components/schemas/Answer'
+          title: Input
+          discriminator:
+            propertyName: action
+            mapping:
+              new_story: '#/components/schemas/NewStory'
+              save_answer: '#/components/schemas/SaveAnswer'
+              start_assessment: '#/components/schemas/StartAssessment'
+              story_answer: '#/components/schemas/Answer'
+              story_progress: '#/components/schemas/Progress'
+              submit_assessment: '#/components/schemas/Submit'
+        metadata:
+          additionalProperties: true
+          type: object
+          title: Metadata
+      type: object
+      required:
+      - request_id
+      - child_id
+      - session_id
+      - input
+      - metadata
+      title: ExecutionRequest
+    ExecutionResponse:
+      properties:
+        request_id:
+          type: string
+          format: uuid
+          title: Request Id
+        execution_id:
+          type: string
+          format: uuid
+          title: Execution Id
+        status:
+          type: string
+          enum:
+          - completed
+          - processing
+          - failed
+          title: Status
+        result:
+          anyOf:
+          - $ref: '#/components/schemas/ActivityResult'
+          - type: 'null'
+        error:
+          anyOf:
+          - additionalProperties: true
+            type: object
+          - type: 'null'
+          title: Error
+      type: object
+      required:
+      - request_id
+      - execution_id
+      - status
+      title: ExecutionResponse
+    Measurement:
+      properties:
+        objective:
+          type: string
+          title: Objective
+        score:
+          type: number
+          maximum: 100.0
+          minimum: 0.0
+          title: Score
+        details:
+          additionalProperties:
+            type: string
+          type: object
+          title: Details
+      type: object
+      required:
+      - objective
+      - score
+      - details
+      title: Measurement
+    NewStory:
+      properties:
+        action:
+          type: string
+          const: new_story
+          title: Action
+        skill_id:
+          type: string
+          enum:
+          - SK1
+          - SK2
+          title: Skill Id
+      additionalProperties: false
+      type: object
+      required:
+      - action
+      - skill_id
+      title: NewStory
+    PathError:
+      properties:
+        code:
+          type: string
+          title: Code
+        message:
+          type: string
+          title: Message
+      type: object
+      required:
+      - code
+      - message
+      title: PathError
+    Progress:
+      properties:
+        action:
+          type: string
+          const: story_progress
+          title: Action
+        story_id:
+          type: integer
+          exclusiveMinimum: 0.0
+          title: Story Id
+      additionalProperties: false
+      type: object
+      required:
+      - action
+      - story_id
+      title: Progress
+    QueryRequest:
+      properties:
+        request_id:
+          type: string
+          format: uuid
+          title: Request Id
+        child_id:
+          type: string
+          format: uuid
+          title: Child Id
+        child_profile:
+          additionalProperties: true
+          type: object
+          title: Child Profile
+        query:
+          type: string
+          enum:
+          - skills
+          - overview
+          - assessment
+          - report
+          - stories
+          - story
+          title: Query
+        params:
+          additionalProperties: true
+          type: object
+          title: Params
+      type: object
+      required:
+      - request_id
+      - child_id
+      - query
+      - params
+      title: QueryRequest
+    QueryResponse:
+      properties:
+        request_id:
+          type: string
+          format: uuid
+          title: Request Id
+        result:
+          anyOf:
+          - $ref: '#/components/schemas/Report'
+          - $ref: '#/components/schemas/StoryView'
+          - $ref: '#/components/schemas/AssessmentView'
+          - items:
+              $ref: '#/components/schemas/AvailableSkill'
+            type: array
+          - items:
+              $ref: '#/components/schemas/StorySummary'
+            type: array
+          title: Result
+      type: object
+      required:
+      - request_id
+      - result
+      title: QueryResponse
+    Question:
+      properties:
+        id:
+          type: string
+          title: Id
+        story:
+          type: string
+          title: Story
+        question:
+          type: string
+          title: Question
+      type: object
+      required:
+      - id
+      - story
+      - question
+      title: Question
+    Report:
+      properties:
+        skills:
+          items:
+            $ref: '#/components/schemas/ReportSkill'
+          type: array
+          title: Skills
+      type: object
+      required:
+      - skills
+      title: Report
+    ReportSkill:
+      properties:
+        id:
+          type: string
+          title: Id
+        name:
+          type: string
+          title: Name
+        available:
+          type: boolean
+          title: Available
+        assessment:
+          anyOf:
+          - additionalProperties: true
+            type: object
+          - type: 'null'
+          title: Assessment
+        complete:
+          type: boolean
+          title: Complete
+        assessed:
+          type: boolean
+          title: Assessed
+        components:
+          additionalProperties:
+            anyOf:
+            - type: number
+            - type: 'null'
+          type: object
+          title: Components
+      type: object
+      required:
+      - id
+      - name
+      - available
+      - assessment
+      - complete
+      - assessed
+      - components
+      title: ReportSkill
+    SaveAnswer:
+      properties:
+        action:
+          type: string
+          const: save_answer
+          title: Action
+        assessment_id:
+          type: integer
+          exclusiveMinimum: 0.0
+          title: Assessment Id
+        question_id:
+          type: string
+          title: Question Id
+        text:
+          type: string
+          maxLength: 1000
+          title: Text
+        skipped:
+          type: boolean
+          title: Skipped
+          default: false
+      additionalProperties: false
+      type: object
+      required:
+      - action
+      - assessment_id
+      - question_id
+      - text
+      title: SaveAnswer
+    Saved:
+      properties:
+        ok:
+          type: boolean
+          const: true
+          title: Ok
+      type: object
+      required:
+      - ok
+      title: Saved
+    SessionLifecycleEvent:
+      properties:
+        event_id:
+          type: string
+          format: uuid
+          title: Event Id
+        event:
+          type: string
+          minLength: 1
+          title: Event
+        session_id:
+          type: string
+          format: uuid
+          title: Session Id
+        child_id:
+          type: string
+          format: uuid
+          title: Child Id
+        occurred_at:
+          type: string
+          format: date-time
+          title: Occurred At
+        challenge_id:
+          anyOf:
+          - type: string
+            maxLength: 64
+          - type: 'null'
+          title: Challenge Id
+        metadata:
+          additionalProperties: true
+          type: object
+          title: Metadata
+      type: object
+      required:
+      - event_id
+      - event
+      - session_id
+      - child_id
+      - occurred_at
+      title: SessionLifecycleEvent
+    Skill:
+      properties:
+        id:
+          type: string
+          title: Id
+        name:
+          type: string
+          title: Name
+      type: object
+      required:
+      - id
+      - name
+      title: Skill
+    StartAssessment:
+      properties:
+        action:
+          type: string
+          const: start_assessment
+          title: Action
+        skill_id:
+          type: string
+          enum:
+          - SK1
+          - SK2
+          title: Skill Id
+      additionalProperties: false
+      type: object
+      required:
+      - action
+      - skill_id
+      title: StartAssessment
+    StorySummary:
+      properties:
+        id:
+          type: integer
+          exclusiveMinimum: 0.0
+          title: Id
+        skill_id:
+          type: string
+          title: Skill Id
+        created_at:
+          type: string
+          format: date-time
+          title: Created At
+        status:
+          type: string
+          enum:
+          - new
+          - reading
+          - answered
+          title: Status
+      type: object
+      required:
+      - id
+      - skill_id
+      - created_at
+      - status
+      title: StorySummary
+    StoryView:
+      properties:
+        id:
+          type: integer
+          exclusiveMinimum: 0.0
+          title: Id
+        child_id:
+          type: string
+          format: uuid
+          title: Child Id
+        skill:
+          $ref: '#/components/schemas/Skill'
+        story:
+          type: string
+          title: Story
+        question:
+          type: string
+          title: Question
+        status:
+          type: string
+          enum:
+          - new
+          - reading
+          - answered
+          title: Status
+        answer:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Answer
+        created_at:
+          type: string
+          format: date-time
+          title: Created At
+        evaluation_status:
+          anyOf:
+          - type: string
+            enum:
+            - pending
+            - scored
+          - type: 'null'
+          title: Evaluation Status
+      type: object
+      required:
+      - id
+      - child_id
+      - skill
+      - story
+      - question
+      - status
+      - answer
+      - created_at
+      title: StoryView
+    Submit:
+      properties:
+        action:
+          type: string
+          const: submit_assessment
+          title: Action
+        assessment_id:
+          type: integer
+          exclusiveMinimum: 0.0
+          title: Assessment Id
+      additionalProperties: false
+      type: object
+      required:
+      - action
+      - assessment_id
+      title: Submit
+  securitySchemes:
+    serviceToken:
+      type: http
+      scheme: bearer
+x-central-contract-version: 1.0.0
+x-path-1-scope:
+  queries:
+  - skills
+  - overview
+  - assessment
+  - report
+  - stories
+  - story
+  actions:
+  - start_assessment
+  - save_answer
+  - submit_assessment
+  - new_story
+  - story_progress
+  - story_answer
+  audio:
+  - listen
+  - transcribe

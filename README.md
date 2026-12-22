@@ -58,5 +58,6 @@ The app adds `/api/v1` to `EXPO_PUBLIC_API_URL`. Enable Path 2 to try the drawin
 | [services/path-3](services/path-3/README.md) | Recommendation implementation, setup, and acceptance checks |
 | [mobile](mobile) | Expo app for Android and iOS |
 | [Path service contract](services/central/contracts/path-service.openapi.yaml) | Shared HTTP contract that Path services implement |
+| [Path 1 OpenAPI](services/path-1/contracts/path-1.openapi.yaml) | Assessment, story, progress, and audio API |
 
 The [Path integration guide](PATH_INTEGRATION.md) covers connecting services over HTTP, using a team Compose override, and testing against the shared contract.

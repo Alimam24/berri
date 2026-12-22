@@ -1,0 +1,38 @@
+[
+  {
+    "question_id": "SK2-C1-Q1",
+    "component_id": "C1",
+    "story": "Your group needs to create a poster for a school project, but everyone has a different idea about what to include.",
+    "assessment_question": "What could your group do to work toward the same goal?"
+  },
+  {
+    "question_id": "SK2-C1-Q2",
+    "component_id": "C1",
+    "story": "You and your classmates are building a model together, but some team members are working on different ideas.",
+    "assessment_question": "How could you help your team achieve its shared goal?"
+  },
+  {
+    "question_id": "SK2-C2-Q1",
+    "component_id": "C2",
+    "story": "Your team is preparing a school presentation, and each member has been given a different task.",
+    "assessment_question": "What should you do to help your team finish the presentation?"
+  },
+  {
+    "question_id": "SK2-C2-Q2",
+    "component_id": "C2",
+    "story": "You are working on a group project, but you have not finished your assigned task. Your teammates are waiting for you.",
+    "assessment_question": "What should you do, and why?"
+  },
+  {
+    "question_id": "SK2-C3-Q1",
+    "component_id": "C3",
+    "story": "One of your teammates is having difficulty completing their part of a group project.",
+    "assessment_question": "What could you do to support them?"
+  },
+  {
+    "question_id": "SK2-C3-Q2",
+    "component_id": "C3",
+    "story": "During a team activity, one of your teammates makes a mistake and feels discouraged.",
+    "assessment_question": "What could you say or do to help them continue participating?"
+  }
+]

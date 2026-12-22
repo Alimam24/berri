@@ -1,0 +1,1062 @@
+{
+  "experiment_id": "EXP-G11",
+  "skill_id": "SK1",
+  "source_experiment_id": "EXP-05",
+  "query_template": "concise_construct_v1",
+  "top_k": 3,
+  "test_cases": [
+    {
+      "test_case_id": "TC01",
+      "query": {
+        "test_scenario_id": "TC01",
+        "skill_id": "SK1",
+        "skill_name": "Respecting Others' Opinions",
+        "component_id": "C1",
+        "component_name": "Recognizing Different Perspectives",
+        "learning_objective_id": "LO1",
+        "learning_objective": "Identify that people may have different opinions, ideas, and preferences, and understand why these differences may exist.",
+        "assessment_objective": "Can the child recognize that two people may have different thoughts or opinions about the same thing and explain why these differences may exist?",
+        "difficulty_level": "True Beginner",
+        "query": "Target Age Group:\nChildren aged 9–12 years.\n\nRetrieval Objective:\nRetrieve relevant, scientifically grounded, and practically applicable research knowledge to support the generation of an age-appropriate educational story and assessment question aligned with the selected component, learning objective, assessment objective, and difficulty level.\n\nThe retrieved knowledge should support:\n\n- Age-appropriate cognitive and social development.\n- Effective teaching and learning strategies for the selected component.\n- Educational story and scenario design.\n- Assessment question design.\n- Appropriate scaffolding, social cues, and reasoning demands according to the assigned difficulty level.\n- Psychological and developmental considerations relevant to the target age group."
+      },
+      "dense_query": "Component: Recognizing Different Perspectives (social perspective taking)\n\nLearning Objective: Identify that people may have different opinions, ideas, and preferences, and understand why these differences may exist.\n\nAssessment Objective: Can the child recognize that two people may have different thoughts or opinions about the same thing and explain why these differences may exist?\n\nDifficulty Level: True Beginner\n\nTarget Age Group:\nChildren aged 9–12 years.",
+      "retrieval_method": "GTE-base + Dense",
+      "top_k": 3,
+      "retrieved_chunks": [
+        {
+          "chunk_id": "P02_CH006",
+          "text": "Productive collaborative argumentation exposes students to multiple perspectives of\npeers. When students interact with peers who are different in their achievement levels,\ncognitive functioning, levels of knowledge, and sociocultural backgrounds, they experience new perspectives of thinking. They come to understand that effective problem\nsolving occurs when various perspectives are considered (Vygotsky & Cole, 1978).\nCollaborative argumentation challenges students to consider alternative possibilities\n\nand solutions, recognizing the need to coordinate and integrate unique perspectives on\ngiven topics if they are going to have any chance of developing common solutions\n(Berkowitz & Gibbs, 1985).",
+          "metadata": {
+            "document_id": "P02",
+            "document_name": "Linking knowledge justification with peers to the learning of social perspective taking.pdf",
+            "skill_id": "SK1",
+            "component_ids": [
+              "C1"
+            ],
+            "section": "Exposure to multiple perspectives and justifications by peers",
+            "page_start": 4,
+            "page_end": 5,
+            "token_count": 117
+          },
+          "rank": 1,
+          "original_rank": 3,
+          "rerank_score": 0.6527729
+        },
+        {
+          "chunk_id": "P02_CH003",
+          "text": "Social Perspective Taking (SPT) develops through social interactions and often involves\ncomplex social reasoning and human relations (Diazgranados et al., 2016), and has been\nfound to be positively associated with social outcomes, such as the abilities to negotiate\nand communicate effectively with others (Galinsky et al., 2008) and to engage in\ncooperative and altruistic behaviors (Batson et al., 1997). Research on the development\nof SPT can be traced back to Selman’s (1981) Piagetian inspired constructs of social\nreasoning and decision making. Piaget (1963) suggested that human cognition follows a\nscheme of development ranging from preoperational, to concrete operational, and to\nformal operational. Building on these seminal theories, Selman (1981) argues that “the\nextent to which a child reflectively understands the coordination of multiple social\nperspectives, both intrapsychically (within the self) and interpersonally (between self\nand others), reflects an underlying structure of social thought identified as levels in the\ncoordination of social perspectives.” (pp. 405–406). This model is often associated with\nthe more individual-oriented approach to the development of social thinking. Other\napproaches to SPT focus more directly on emotions and a caring orientation in social\ndecision making. One’s disposition and capacity to feel for others (i.e., affective empathy)\nplays a pivotal role in achieving a better understanding of people and their immediate\nand distant needs especially when confronted with difficult or even painful\ncircumstances.\n\nIn spite of their differences in foci, both approaches acknowledge the legitimacy and\neffectiveness of dialogue and conversations in achieving understanding of others (Blatt &\nKohlberg, 1975; Noddings, 2010). The presence of others in social dialogue provides valid\nsocial inputs necessary for cognitive coordination across perspectives (Damon & Killen,\n1982; Mason & Gibbs, 1993), and creates contexts and conditions conducive to modeling,\npracticing, conversing about, and confirming the types of ‘caring’ that triggers SPT\ndevelopment (Noddings, 2010). A central question is what type of educational intervention should we (and can we) devise that would trigger the use of SPT as a tool in social\nawareness and problem solving.",
+          "metadata": {
+            "document_id": "P02",
+            "document_name": "Linking knowledge justification with peers to the learning of social perspective taking.pdf",
+            "skill_id": "SK1",
+            "component_ids": [
+              "C1"
+            ],
+            "section": "Social perspective taking",
+            "page_start": 3,
+            "page_end": 4,
+            "token_count": 459
+          },
+          "rank": 2,
+          "original_rank": 4,
+          "rerank_score": 0.6420735
+        },
+        {
+          "chunk_id": "P03_CH023",
+          "text": "We employed the Assessment of Social Perspective-taking Performance (adapted from Kim et al., 2018) to measure SPT performance. The ASPP comprises four vignettes with hypothetical scenarios where a protagonist observes peers engage in social exclusion\nor bullying of a child (Vignette 1: Children are teasing a new student, because they think he is different) or violation of school rules\n(Vignette 2: A student wants to cheat on a test because with a failing grade, he cannot participate in the next school soccer tournament). Every scenario consists of two subtasks where the protagonist asks a character who has a different social role or background for\nadvice (Vignette 1: A former victim vs. a bully’s friend, Vignette 2: A hard studying student vs. a soccer team member). The participants\nare prompted to anticipate what advice the different characters would provide, considering their respective social roles or background\nexperiences, and how this advice might unfold.\n\nTo ensure the test was suitable for the Swiss school context, we accounted for differences between Swiss and American school\ncultures by making slight content modifications to the vignettes and translating the original task into German (example material is\nprovided in the online supplementary material). The vignettes and subsequent sub-tasks were accompanied by illustrations of the\n\nstories and characters to help the children follow the story more easily. In selecting and portraying characters, we aimed to reflect the\ndiversity of students in Swiss schools. The children listened to a short introduction via headphones, followed by the stories of the\ndifferent vignettes. For each subtask, the children answered the same three open-ended questions in writing (i.e., “What do you think\nactor X would recommend to the protagonist?”, “Why do you think actor X would make that recommendation?”, “What might go\nwrong with actor X’s recommendation?”). Two different versions were administered (Form A and Form B) consisting of two identical\nand one unique vignette to reduce practice effects. This resulted in a total of six subtasks per form. The two versions were administered\nin a counterbalanced manner across all participants to control for potential order effects and test version biases.",
+          "metadata": {
+            "document_id": "P03",
+            "document_name": "Promoting social perspective-taking performance in late.pdf",
+            "skill_id": "SK1",
+            "component_ids": [
+              "C1"
+            ],
+            "section": "6.4.1. Social perspective taking",
+            "page_start": 6,
+            "page_end": 7,
+            "token_count": 451
+          },
+          "rank": 3,
+          "original_rank": 2,
+          "rerank_score": 0.62758607
+        }
+      ],
+      "original_chunk_ids": [
+        "P03_CH003",
+        "P03_CH023",
+        "P02_CH006",
+        "P02_CH003",
+        "P03_CH004"
+      ],
+      "original_top_k": 5,
+      "rerank_query": "Target Age Group:\nChildren aged 9–12 years.\n\nRetrieval Objective:\nRetrieve relevant, scientifically grounded, and practically applicable research knowledge to support the generation of an age-appropriate educational story and assessment question aligned with the selected component, learning objective, assessment objective, and difficulty level.\n\nThe retrieved knowledge should support:\n\n- Age-appropriate cognitive and social development.\n- Effective teaching and learning strategies for the selected component.\n- Educational story and scenario design.\n- Assessment question design.\n- Appropriate scaffolding, social cues, and reasoning demands according to the assigned difficulty level.\n- Psychological and developmental considerations relevant to the target age group.\nSkill: Respecting Others' Opinions\nComponent: Recognizing Different Perspectives\nLearning Objective: Identify that people may have different opinions, ideas, and preferences, and understand why these differences may exist.\nAssessment Objective: Can the child recognize that two people may have different thoughts or opinions about the same thing and explain why these differences may exist?\nDifficulty Level: True Beginner",
+      "reranker_model": "rerank-v4.0-fast"
+    },
+    {
+      "test_case_id": "TC02",
+      "query": {
+        "test_scenario_id": "TC02",
+        "skill_id": "SK1",
+        "skill_name": "Respecting Others' Opinions",
+        "component_id": "C1",
+        "component_name": "Recognizing Different Perspectives",
+        "learning_objective_id": "LO1",
+        "learning_objective": "Identify that people may have different opinions, ideas, and preferences, and understand why these differences may exist.",
+        "assessment_objective": "Can the child recognize that two people may have different thoughts or opinions about the same thing and explain why these differences may exist?",
+        "difficulty_level": "Beginner",
+        "query": "Target Age Group:\nChildren aged 9–12 years.\n\nRetrieval Objective:\nRetrieve relevant, scientifically grounded, and practically applicable research knowledge to support the generation of an age-appropriate educational story and assessment question aligned with the selected component, learning objective, assessment objective, and difficulty level.\n\nThe retrieved knowledge should support:\n\n- Age-appropriate cognitive and social development.\n- Effective teaching and learning strategies for the selected component.\n- Educational story and scenario design.\n- Assessment question design.\n- Appropriate scaffolding, social cues, and reasoning demands according to the assigned difficulty level.\n- Psychological and developmental considerations relevant to the target age group."
+      },
+      "dense_query": "Component: Recognizing Different Perspectives (social perspective taking)\n\nLearning Objective: Identify that people may have different opinions, ideas, and preferences, and understand why these differences may exist.\n\nAssessment Objective: Can the child recognize that two people may have different thoughts or opinions about the same thing and explain why these differences may exist?\n\nDifficulty Level: Beginner\n\nTarget Age Group:\nChildren aged 9–12 years.",
+      "retrieval_method": "GTE-base + Dense",
+      "top_k": 3,
+      "retrieved_chunks": [
+        {
+          "chunk_id": "P02_CH006",
+          "text": "Productive collaborative argumentation exposes students to multiple perspectives of\npeers. When students interact with peers who are different in their achievement levels,\ncognitive functioning, levels of knowledge, and sociocultural backgrounds, they experience new perspectives of thinking. They come to understand that effective problem\nsolving occurs when various perspectives are considered (Vygotsky & Cole, 1978).\nCollaborative argumentation challenges students to consider alternative possibilities\n\nand solutions, recognizing the need to coordinate and integrate unique perspectives on\ngiven topics if they are going to have any chance of developing common solutions\n(Berkowitz & Gibbs, 1985).",
+          "metadata": {
+            "document_id": "P02",
+            "document_name": "Linking knowledge justification with peers to the learning of social perspective taking.pdf",
+            "skill_id": "SK1",
+            "component_ids": [
+              "C1"
+            ],
+            "section": "Exposure to multiple perspectives and justifications by peers",
+            "page_start": 4,
+            "page_end": 5,
+            "token_count": 117
+          },
+          "rank": 1,
+          "original_rank": 2,
+          "rerank_score": 0.65982175
+        },
+        {
+          "chunk_id": "P02_CH003",
+          "text": "Social Perspective Taking (SPT) develops through social interactions and often involves\ncomplex social reasoning and human relations (Diazgranados et al., 2016), and has been\nfound to be positively associated with social outcomes, such as the abilities to negotiate\nand communicate effectively with others (Galinsky et al., 2008) and to engage in\ncooperative and altruistic behaviors (Batson et al., 1997). Research on the development\nof SPT can be traced back to Selman’s (1981) Piagetian inspired constructs of social\nreasoning and decision making. Piaget (1963) suggested that human cognition follows a\nscheme of development ranging from preoperational, to concrete operational, and to\nformal operational. Building on these seminal theories, Selman (1981) argues that “the\nextent to which a child reflectively understands the coordination of multiple social\nperspectives, both intrapsychically (within the self) and interpersonally (between self\nand others), reflects an underlying structure of social thought identified as levels in the\ncoordination of social perspectives.” (pp. 405–406). This model is often associated with\nthe more individual-oriented approach to the development of social thinking. Other\napproaches to SPT focus more directly on emotions and a caring orientation in social\ndecision making. One’s disposition and capacity to feel for others (i.e., affective empathy)\nplays a pivotal role in achieving a better understanding of people and their immediate\nand distant needs especially when confronted with difficult or even painful\ncircumstances.\n\nIn spite of their differences in foci, both approaches acknowledge the legitimacy and\neffectiveness of dialogue and conversations in achieving understanding of others (Blatt &\nKohlberg, 1975; Noddings, 2010). The presence of others in social dialogue provides valid\nsocial inputs necessary for cognitive coordination across perspectives (Damon & Killen,\n1982; Mason & Gibbs, 1993), and creates contexts and conditions conducive to modeling,\npracticing, conversing about, and confirming the types of ‘caring’ that triggers SPT\ndevelopment (Noddings, 2010). A central question is what type of educational intervention should we (and can we) devise that would trigger the use of SPT as a tool in social\nawareness and problem solving.",
+          "metadata": {
+            "document_id": "P02",
+            "document_name": "Linking knowledge justification with peers to the learning of social perspective taking.pdf",
+            "skill_id": "SK1",
+            "component_ids": [
+              "C1"
+            ],
+            "section": "Social perspective taking",
+            "page_start": 3,
+            "page_end": 4,
+            "token_count": 459
+          },
+          "rank": 2,
+          "original_rank": 4,
+          "rerank_score": 0.6509999
+        },
+        {
+          "chunk_id": "P03_CH023",
+          "text": "We employed the Assessment of Social Perspective-taking Performance (adapted from Kim et al., 2018) to measure SPT performance. The ASPP comprises four vignettes with hypothetical scenarios where a protagonist observes peers engage in social exclusion\nor bullying of a child (Vignette 1: Children are teasing a new student, because they think he is different) or violation of school rules\n(Vignette 2: A student wants to cheat on a test because with a failing grade, he cannot participate in the next school soccer tournament). Every scenario consists of two subtasks where the protagonist asks a character who has a different social role or background for\nadvice (Vignette 1: A former victim vs. a bully’s friend, Vignette 2: A hard studying student vs. a soccer team member). The participants\nare prompted to anticipate what advice the different characters would provide, considering their respective social roles or background\nexperiences, and how this advice might unfold.\n\nTo ensure the test was suitable for the Swiss school context, we accounted for differences between Swiss and American school\ncultures by making slight content modifications to the vignettes and translating the original task into German (example material is\nprovided in the online supplementary material). The vignettes and subsequent sub-tasks were accompanied by illustrations of the\n\nstories and characters to help the children follow the story more easily. In selecting and portraying characters, we aimed to reflect the\ndiversity of students in Swiss schools. The children listened to a short introduction via headphones, followed by the stories of the\ndifferent vignettes. For each subtask, the children answered the same three open-ended questions in writing (i.e., “What do you think\nactor X would recommend to the protagonist?”, “Why do you think actor X would make that recommendation?”, “What might go\nwrong with actor X’s recommendation?”). Two different versions were administered (Form A and Form B) consisting of two identical\nand one unique vignette to reduce practice effects. This resulted in a total of six subtasks per form. The two versions were administered\nin a counterbalanced manner across all participants to control for potential order effects and test version biases.",
+          "metadata": {
+            "document_id": "P03",
+            "document_name": "Promoting social perspective-taking performance in late.pdf",
+            "skill_id": "SK1",
+            "component_ids": [
+              "C1"
+            ],
+            "section": "6.4.1. Social perspective taking",
+            "page_start": 6,
+            "page_end": 7,
+            "token_count": 451
+          },
+          "rank": 3,
+          "original_rank": 3,
+          "rerank_score": 0.63123065
+        }
+      ],
+      "original_chunk_ids": [
+        "P03_CH003",
+        "P02_CH006",
+        "P03_CH023",
+        "P02_CH003",
+        "P03_CH004"
+      ],
+      "original_top_k": 5,
+      "rerank_query": "Target Age Group:\nChildren aged 9–12 years.\n\nRetrieval Objective:\nRetrieve relevant, scientifically grounded, and practically applicable research knowledge to support the generation of an age-appropriate educational story and assessment question aligned with the selected component, learning objective, assessment objective, and difficulty level.\n\nThe retrieved knowledge should support:\n\n- Age-appropriate cognitive and social development.\n- Effective teaching and learning strategies for the selected component.\n- Educational story and scenario design.\n- Assessment question design.\n- Appropriate scaffolding, social cues, and reasoning demands according to the assigned difficulty level.\n- Psychological and developmental considerations relevant to the target age group.\nSkill: Respecting Others' Opinions\nComponent: Recognizing Different Perspectives\nLearning Objective: Identify that people may have different opinions, ideas, and preferences, and understand why these differences may exist.\nAssessment Objective: Can the child recognize that two people may have different thoughts or opinions about the same thing and explain why these differences may exist?\nDifficulty Level: Beginner",
+      "reranker_model": "rerank-v4.0-fast"
+    },
+    {
+      "test_case_id": "TC03",
+      "query": {
+        "test_scenario_id": "TC03",
+        "skill_id": "SK1",
+        "skill_name": "Respecting Others' Opinions",
+        "component_id": "C1",
+        "component_name": "Recognizing Different Perspectives",
+        "learning_objective_id": "LO1",
+        "learning_objective": "Identify that people may have different opinions, ideas, and preferences, and understand why these differences may exist.",
+        "assessment_objective": "Can the child recognize that two people may have different thoughts or opinions about the same thing and explain why these differences may exist?",
+        "difficulty_level": "Intermediate",
+        "query": "Target Age Group:\nChildren aged 9–12 years.\n\nRetrieval Objective:\nRetrieve relevant, scientifically grounded, and practically applicable research knowledge to support the generation of an age-appropriate educational story and assessment question aligned with the selected component, learning objective, assessment objective, and difficulty level.\n\nThe retrieved knowledge should support:\n\n- Age-appropriate cognitive and social development.\n- Effective teaching and learning strategies for the selected component.\n- Educational story and scenario design.\n- Assessment question design.\n- Appropriate scaffolding, social cues, and reasoning demands according to the assigned difficulty level.\n- Psychological and developmental considerations relevant to the target age group."
+      },
+      "dense_query": "Component: Recognizing Different Perspectives (social perspective taking)\n\nLearning Objective: Identify that people may have different opinions, ideas, and preferences, and understand why these differences may exist.\n\nAssessment Objective: Can the child recognize that two people may have different thoughts or opinions about the same thing and explain why these differences may exist?\n\nDifficulty Level: Intermediate\n\nTarget Age Group:\nChildren aged 9–12 years.",
+      "retrieval_method": "GTE-base + Dense",
+      "top_k": 3,
+      "retrieved_chunks": [
+        {
+          "chunk_id": "P02_CH006",
+          "text": "Productive collaborative argumentation exposes students to multiple perspectives of\npeers. When students interact with peers who are different in their achievement levels,\ncognitive functioning, levels of knowledge, and sociocultural backgrounds, they experience new perspectives of thinking. They come to understand that effective problem\nsolving occurs when various perspectives are considered (Vygotsky & Cole, 1978).\nCollaborative argumentation challenges students to consider alternative possibilities\n\nand solutions, recognizing the need to coordinate and integrate unique perspectives on\ngiven topics if they are going to have any chance of developing common solutions\n(Berkowitz & Gibbs, 1985).",
+          "metadata": {
+            "document_id": "P02",
+            "document_name": "Linking knowledge justification with peers to the learning of social perspective taking.pdf",
+            "skill_id": "SK1",
+            "component_ids": [
+              "C1"
+            ],
+            "section": "Exposure to multiple perspectives and justifications by peers",
+            "page_start": 4,
+            "page_end": 5,
+            "token_count": 117
+          },
+          "rank": 1,
+          "original_rank": 2,
+          "rerank_score": 0.67198735
+        },
+        {
+          "chunk_id": "P02_CH003",
+          "text": "Social Perspective Taking (SPT) develops through social interactions and often involves\ncomplex social reasoning and human relations (Diazgranados et al., 2016), and has been\nfound to be positively associated with social outcomes, such as the abilities to negotiate\nand communicate effectively with others (Galinsky et al., 2008) and to engage in\ncooperative and altruistic behaviors (Batson et al., 1997). Research on the development\nof SPT can be traced back to Selman’s (1981) Piagetian inspired constructs of social\nreasoning and decision making. Piaget (1963) suggested that human cognition follows a\nscheme of development ranging from preoperational, to concrete operational, and to\nformal operational. Building on these seminal theories, Selman (1981) argues that “the\nextent to which a child reflectively understands the coordination of multiple social\nperspectives, both intrapsychically (within the self) and interpersonally (between self\nand others), reflects an underlying structure of social thought identified as levels in the\ncoordination of social perspectives.” (pp. 405–406). This model is often associated with\nthe more individual-oriented approach to the development of social thinking. Other\napproaches to SPT focus more directly on emotions and a caring orientation in social\ndecision making. One’s disposition and capacity to feel for others (i.e., affective empathy)\nplays a pivotal role in achieving a better understanding of people and their immediate\nand distant needs especially when confronted with difficult or even painful\ncircumstances.\n\nIn spite of their differences in foci, both approaches acknowledge the legitimacy and\neffectiveness of dialogue and conversations in achieving understanding of others (Blatt &\nKohlberg, 1975; Noddings, 2010). The presence of others in social dialogue provides valid\nsocial inputs necessary for cognitive coordination across perspectives (Damon & Killen,\n1982; Mason & Gibbs, 1993), and creates contexts and conditions conducive to modeling,\npracticing, conversing about, and confirming the types of ‘caring’ that triggers SPT\ndevelopment (Noddings, 2010). A central question is what type of educational intervention should we (and can we) devise that would trigger the use of SPT as a tool in social\nawareness and problem solving.",
+          "metadata": {
+            "document_id": "P02",
+            "document_name": "Linking knowledge justification with peers to the learning of social perspective taking.pdf",
+            "skill_id": "SK1",
+            "component_ids": [
+              "C1"
+            ],
+            "section": "Social perspective taking",
+            "page_start": 3,
+            "page_end": 4,
+            "token_count": 459
+          },
+          "rank": 2,
+          "original_rank": 4,
+          "rerank_score": 0.6668006
+        },
+        {
+          "chunk_id": "P03_CH003",
+          "text": "Although children develop multiple key concepts about others’ mental states early in childhood (Wellman, 2014a), SPT continues\nto mature through middle and late childhood (Osterhaus & Koerber, 2021; Schultz et al., 2003). For example, older compared to\nyounger children are more likely to discuss the relationship between two or more mental states (e.g., by causally linking or contrasting\ndifferent perspectives; Pearson & Pillow, 2016). These findings can be explained by a developmental shift from simple inference of\nothers’ perspectives to complex coordination and integration of multiple perspectives (Selman, 2003). From a social-relational\nperspective, it is important to understand that oneself and others may have different viewpoints in a social situation due to their\nroles or circumstances, and that considering these different viewpoints can be crucial for navigating the complex social dynamics older\nchildren and young adolescents face (Diazgranados et al., 2016; Martin et al., 2008; Selman, 2003).\n\nTo adequately capture such advanced forms of SPT, instruments need to assess SPT within contexts that reflect the social and\nrelational complexities older children encounter (Diazgranados et al., 2016). However, many existing measures rely on decontextualized stimuli rather than socially embedded situations. For instance, some tasks use photographs of isolated eye regions (Reading\nthe Mind in the Eyes Test; Baron-Cohen et al., 2001), whereas others present brief story vignettes with little connection to children’s\neveryday interpersonal experiences (Strange Stories Test; Happ´e, 1994).",
+          "metadata": {
+            "document_id": "P03",
+            "document_name": "Promoting social perspective-taking performance in late.pdf",
+            "skill_id": "SK1",
+            "component_ids": [
+              "C1"
+            ],
+            "section": "1. Development of social perspective taking",
+            "page_start": 2,
+            "page_end": 2,
+            "token_count": 327
+          },
+          "rank": 3,
+          "original_rank": 1,
+          "rerank_score": 0.6420735
+        }
+      ],
+      "original_chunk_ids": [
+        "P03_CH003",
+        "P02_CH006",
+        "P03_CH023",
+        "P02_CH003",
+        "P03_CH004"
+      ],
+      "original_top_k": 5,
+      "rerank_query": "Target Age Group:\nChildren aged 9–12 years.\n\nRetrieval Objective:\nRetrieve relevant, scientifically grounded, and practically applicable research knowledge to support the generation of an age-appropriate educational story and assessment question aligned with the selected component, learning objective, assessment objective, and difficulty level.\n\nThe retrieved knowledge should support:\n\n- Age-appropriate cognitive and social development.\n- Effective teaching and learning strategies for the selected component.\n- Educational story and scenario design.\n- Assessment question design.\n- Appropriate scaffolding, social cues, and reasoning demands according to the assigned difficulty level.\n- Psychological and developmental considerations relevant to the target age group.\nSkill: Respecting Others' Opinions\nComponent: Recognizing Different Perspectives\nLearning Objective: Identify that people may have different opinions, ideas, and preferences, and understand why these differences may exist.\nAssessment Objective: Can the child recognize that two people may have different thoughts or opinions about the same thing and explain why these differences may exist?\nDifficulty Level: Intermediate",
+      "reranker_model": "rerank-v4.0-fast"
+    },
+    {
+      "test_case_id": "TC04",
+      "query": {
+        "test_scenario_id": "TC04",
+        "skill_id": "SK1",
+        "skill_name": "Respecting Others' Opinions",
+        "component_id": "C1",
+        "component_name": "Recognizing Different Perspectives",
+        "learning_objective_id": "LO1",
+        "learning_objective": "Identify that people may have different opinions, ideas, and preferences, and understand why these differences may exist.",
+        "assessment_objective": "Can the child recognize that two people may have different thoughts or opinions about the same thing and explain why these differences may exist?",
+        "difficulty_level": "Advanced",
+        "query": "Target Age Group:\nChildren aged 9–12 years.\n\nRetrieval Objective:\nRetrieve relevant, scientifically grounded, and practically applicable research knowledge to support the generation of an age-appropriate educational story and assessment question aligned with the selected component, learning objective, assessment objective, and difficulty level.\n\nThe retrieved knowledge should support:\n\n- Age-appropriate cognitive and social development.\n- Effective teaching and learning strategies for the selected component.\n- Educational story and scenario design.\n- Assessment question design.\n- Appropriate scaffolding, social cues, and reasoning demands according to the assigned difficulty level.\n- Psychological and developmental considerations relevant to the target age group."
+      },
+      "dense_query": "Component: Recognizing Different Perspectives (social perspective taking)\n\nLearning Objective: Identify that people may have different opinions, ideas, and preferences, and understand why these differences may exist.\n\nAssessment Objective: Can the child recognize that two people may have different thoughts or opinions about the same thing and explain why these differences may exist?\n\nDifficulty Level: Advanced\n\nTarget Age Group:\nChildren aged 9–12 years.",
+      "retrieval_method": "GTE-base + Dense",
+      "top_k": 3,
+      "retrieved_chunks": [
+        {
+          "chunk_id": "P02_CH006",
+          "text": "Productive collaborative argumentation exposes students to multiple perspectives of\npeers. When students interact with peers who are different in their achievement levels,\ncognitive functioning, levels of knowledge, and sociocultural backgrounds, they experience new perspectives of thinking. They come to understand that effective problem\nsolving occurs when various perspectives are considered (Vygotsky & Cole, 1978).\nCollaborative argumentation challenges students to consider alternative possibilities\n\nand solutions, recognizing the need to coordinate and integrate unique perspectives on\ngiven topics if they are going to have any chance of developing common solutions\n(Berkowitz & Gibbs, 1985).",
+          "metadata": {
+            "document_id": "P02",
+            "document_name": "Linking knowledge justification with peers to the learning of social perspective taking.pdf",
+            "skill_id": "SK1",
+            "component_ids": [
+              "C1"
+            ],
+            "section": "Exposure to multiple perspectives and justifications by peers",
+            "page_start": 4,
+            "page_end": 5,
+            "token_count": 117
+          },
+          "rank": 1,
+          "original_rank": 3,
+          "rerank_score": 0.6668006
+        },
+        {
+          "chunk_id": "P02_CH003",
+          "text": "Social Perspective Taking (SPT) develops through social interactions and often involves\ncomplex social reasoning and human relations (Diazgranados et al., 2016), and has been\nfound to be positively associated with social outcomes, such as the abilities to negotiate\nand communicate effectively with others (Galinsky et al., 2008) and to engage in\ncooperative and altruistic behaviors (Batson et al., 1997). Research on the development\nof SPT can be traced back to Selman’s (1981) Piagetian inspired constructs of social\nreasoning and decision making. Piaget (1963) suggested that human cognition follows a\nscheme of development ranging from preoperational, to concrete operational, and to\nformal operational. Building on these seminal theories, Selman (1981) argues that “the\nextent to which a child reflectively understands the coordination of multiple social\nperspectives, both intrapsychically (within the self) and interpersonally (between self\nand others), reflects an underlying structure of social thought identified as levels in the\ncoordination of social perspectives.” (pp. 405–406). This model is often associated with\nthe more individual-oriented approach to the development of social thinking. Other\napproaches to SPT focus more directly on emotions and a caring orientation in social\ndecision making. One’s disposition and capacity to feel for others (i.e., affective empathy)\nplays a pivotal role in achieving a better understanding of people and their immediate\nand distant needs especially when confronted with difficult or even painful\ncircumstances.\n\nIn spite of their differences in foci, both approaches acknowledge the legitimacy and\neffectiveness of dialogue and conversations in achieving understanding of others (Blatt &\nKohlberg, 1975; Noddings, 2010). The presence of others in social dialogue provides valid\nsocial inputs necessary for cognitive coordination across perspectives (Damon & Killen,\n1982; Mason & Gibbs, 1993), and creates contexts and conditions conducive to modeling,\npracticing, conversing about, and confirming the types of ‘caring’ that triggers SPT\ndevelopment (Noddings, 2010). A central question is what type of educational intervention should we (and can we) devise that would trigger the use of SPT as a tool in social\nawareness and problem solving.",
+          "metadata": {
+            "document_id": "P02",
+            "document_name": "Linking knowledge justification with peers to the learning of social perspective taking.pdf",
+            "skill_id": "SK1",
+            "component_ids": [
+              "C1"
+            ],
+            "section": "Social perspective taking",
+            "page_start": 3,
+            "page_end": 4,
+            "token_count": 459
+          },
+          "rank": 2,
+          "original_rank": 4,
+          "rerank_score": 0.6650626
+        },
+        {
+          "chunk_id": "P03_CH003",
+          "text": "Although children develop multiple key concepts about others’ mental states early in childhood (Wellman, 2014a), SPT continues\nto mature through middle and late childhood (Osterhaus & Koerber, 2021; Schultz et al., 2003). For example, older compared to\nyounger children are more likely to discuss the relationship between two or more mental states (e.g., by causally linking or contrasting\ndifferent perspectives; Pearson & Pillow, 2016). These findings can be explained by a developmental shift from simple inference of\nothers’ perspectives to complex coordination and integration of multiple perspectives (Selman, 2003). From a social-relational\nperspective, it is important to understand that oneself and others may have different viewpoints in a social situation due to their\nroles or circumstances, and that considering these different viewpoints can be crucial for navigating the complex social dynamics older\nchildren and young adolescents face (Diazgranados et al., 2016; Martin et al., 2008; Selman, 2003).\n\nTo adequately capture such advanced forms of SPT, instruments need to assess SPT within contexts that reflect the social and\nrelational complexities older children encounter (Diazgranados et al., 2016). However, many existing measures rely on decontextualized stimuli rather than socially embedded situations. For instance, some tasks use photographs of isolated eye regions (Reading\nthe Mind in the Eyes Test; Baron-Cohen et al., 2001), whereas others present brief story vignettes with little connection to children’s\neveryday interpersonal experiences (Strange Stories Test; Happ´e, 1994).",
+          "metadata": {
+            "document_id": "P03",
+            "document_name": "Promoting social perspective-taking performance in late.pdf",
+            "skill_id": "SK1",
+            "component_ids": [
+              "C1"
+            ],
+            "section": "1. Development of social perspective taking",
+            "page_start": 2,
+            "page_end": 2,
+            "token_count": 327
+          },
+          "rank": 3,
+          "original_rank": 1,
+          "rerank_score": 0.6438669
+        }
+      ],
+      "original_chunk_ids": [
+        "P03_CH003",
+        "P03_CH023",
+        "P02_CH006",
+        "P02_CH003",
+        "P03_CH004"
+      ],
+      "original_top_k": 5,
+      "rerank_query": "Target Age Group:\nChildren aged 9–12 years.\n\nRetrieval Objective:\nRetrieve relevant, scientifically grounded, and practically applicable research knowledge to support the generation of an age-appropriate educational story and assessment question aligned with the selected component, learning objective, assessment objective, and difficulty level.\n\nThe retrieved knowledge should support:\n\n- Age-appropriate cognitive and social development.\n- Effective teaching and learning strategies for the selected component.\n- Educational story and scenario design.\n- Assessment question design.\n- Appropriate scaffolding, social cues, and reasoning demands according to the assigned difficulty level.\n- Psychological and developmental considerations relevant to the target age group.\nSkill: Respecting Others' Opinions\nComponent: Recognizing Different Perspectives\nLearning Objective: Identify that people may have different opinions, ideas, and preferences, and understand why these differences may exist.\nAssessment Objective: Can the child recognize that two people may have different thoughts or opinions about the same thing and explain why these differences may exist?\nDifficulty Level: Advanced",
+      "reranker_model": "rerank-v4.0-fast"
+    },
+    {
+      "test_case_id": "TC05",
+      "query": {
+        "test_scenario_id": "TC05",
+        "skill_id": "SK1",
+        "skill_name": "Respecting Others' Opinions",
+        "component_id": "C2",
+        "component_name": "Acceptance of Different Opinions",
+        "learning_objective_id": "LO2",
+        "learning_objective": "Accept that others may hold different opinions, ideas, and preferences without expecting them to change or agree with one's own.",
+        "assessment_objective": "Can the child accept that other people may hold different opinions, ideas, or preferences, even when these differ from their own?",
+        "difficulty_level": "True Beginner",
+        "query": "Target Age Group:\nChildren aged 9–12 years.\n\nRetrieval Objective:\nRetrieve relevant, scientifically grounded, and practically applicable research knowledge to support the generation of an age-appropriate educational story and assessment question aligned with the selected component, learning objective, assessment objective, and difficulty level.\n\nThe retrieved knowledge should support:\n\n- Age-appropriate cognitive and social development.\n- Effective teaching and learning strategies for the selected component.\n- Educational story and scenario design.\n- Assessment question design.\n- Appropriate scaffolding, social cues, and reasoning demands according to the assigned difficulty level.\n- Psychological and developmental considerations relevant to the target age group."
+      },
+      "dense_query": "Component: Acceptance of Different Opinions (tolerance of diverse beliefs)\n\nLearning Objective: Accept that others may hold different opinions, ideas, and preferences without expecting them to change or agree with one's own.\n\nAssessment Objective: Can the child accept that other people may hold different opinions, ideas, or preferences, even when these differ from their own?\n\nDifficulty Level: True Beginner\n\nTarget Age Group:\nChildren aged 9–12 years.",
+      "retrieval_method": "GTE-base + Dense",
+      "top_k": 3,
+      "retrieved_chunks": [
+        {
+          "chunk_id": "P06_CH026",
+          "text": "This research bears on how children in their early\nschool years think about diversity of belief. Re-\ncallFfor this is an important feature of this study’s\ndesignFthat participants were asked to judge beliefs that were different from those they had endorsed in a baseline assessment. In their judgments,\nchildren distinguished between divergent beliefs\nthat in their view were wrong and those that, though\ndifferent from their own, could nevertheless be right;\nthey also judged that it was unacceptable for people\nto endorse certain divergent beliefs but acceptable\nfor them to endorse others (including some that\nparticipants themselves considered to be wrong).\nThe realm of diversity stood out as a central feature\naccording to which these young children distinguished between relative and nonrelative beliefs and\nbetween acceptable and unacceptable diversity; age-related effects were also embedded in the matrix of\nthis realm-specific organization. Because children’s\njudgments of relativity and tolerance displayed distinct realm-related patterns we, first, recapitulate the\nmain results for each type of judgment.\n\nTable 4\nRelativism and Tolerance Judgments, by Realm of Disagreement and Age (Percentages)\n\nJudgment\n\nMorality\nFacts\nAmbiguous facts\nTaste\n\n5\n7\n9\n5\n7\n9\n5\n7\n9\n5\n7\n9\n\nNonrelative – nontolerant (NR – NT)\n94\n84\n77\n45\n19\n22\n24\n16\n3\n42\n19\n3\nNonrelative – tolerant (NR – T)\n6\n16\n19\n55\n78\n72\n41\n35\n29\n23\n16\n3\nRelative – tolerant (R – T)\n0\n0\n3\n0\n3\n6\n34\n48\n68\n34\n66\n94\n\nn\n32\n32\n31\n31\n32\n32\n29\n31\n31\n31\n32\n32\n\nNote. Percentages may not add up to 100 because of rounding.\n\nTable 5\nPerson Descriptors, by Realm of Disagreement and Age (Percentages)\n\nPerson descriptor\n\nMorality\nFacts\nAmbiguous facts\nTaste\n\n5\n7\n9\n5\n7\n9\n5\n7\n9\n5\n7\n9\n\nNice/normal\n6\n16\n6\n22\n53\n34\n50\n72\n69\n37\n66\n69\nBad\n63\n66\n78\n16\n3\n3\n16\n6\n0\n41\n22\n6\nNot smart\n25\n13\n9\n50\n28\n41\n19\n9\n0\n9\n0\n3\nJudgment withheld\n3\n3\n0\n0\n3\n13\n3\n3\n28\n3\n0\n19\nWeird\n0\n3\n6\n6\n13\n9\n6\n6\n3\n3\n9\n3\nUnelaborated\n3\n0\n0\n6\n0\n0\n6\n3\n0\n6\n3\n0\n\nNote. Percentages may not add up to 100 because of rounding.",
+          "metadata": {
+            "document_id": "P06",
+            "document_name": "wainryb-children-thinking-diversity-of-belief.pdf",
+            "skill_id": "SK1",
+            "component_ids": [
+              "C2"
+            ],
+            "section": "Discussion",
+            "page_start": 10,
+            "page_end": 10,
+            "token_count": 472
+          },
+          "rank": 1,
+          "original_rank": 3,
+          "rerank_score": 0.6474416
+        },
+        {
+          "chunk_id": "P06_CH003",
+          "text": "The assessment of children’s thinking about diversity of belief may be approached in more than one\nway. Given a particular disagreement, one possibility\nis to examine whether children think that multiple\nbeliefs may be right or that only one belief is right;\nanother possibility is to examine whether children\nthink it acceptable or unacceptable for persons to\nendorse beliefs different from their own. The first\napproach suggests the notion of relativism; the\nsecond approach suggests the notion of tolerance.\nRelativism and\ntolerance\nare often used inter-\nchangeably in discussions bearing on issues related\nto diversity. This confusion found its way into psychological research, where relativism and tolerance\nare rarely recognized as separate dimensions and\nwhere data concerning children’s tolerant or intolerant attitudes toward diverse beliefs or toward the\nproponents of diverse beliefs are used to infer their\nconceptions of knowledge as relative or nonrelative,\nand vice versa (e.g., Enright & Lapsley, 1981; Mansfield & Clinchy, 1997).\n\nThe muddling of relativism and tolerance is un-\nfortunate, however, because assuming a tolerant attitude toward diversity does not require one to judge\nthat all ideas are equally right and does not presume\nthat\nbeliefs\ncannot\nbe\nevaluated\nagainst\nnonrelativistic criteria. Moreover, it is possible that\nrelativism and tolerance follow different developmental paths. To obtain a comprehensive picture of\n\nCecilia Wainryb, Leigh A. Shaw, Marcie Langley, Kim Cottam,\nand Renee Lewis, Department of Psychology, University of Utah.\n\nChild Development, May/June 2004, Volume 75, Number 3, Pages 687 – 703\n\nyoung children’s thinking about diversity of belief, it\nbecomes necessary to assess each dimension sepa-\nrately. In the present study we asked participants to\nconsider a series of disagreements between pairs of\ncharacters who expressed opposite beliefs, and elicited their judgments of relativism (i.e., whether only\none or both beliefs are right) and their judgments of\ntolerance (i.e., whether it is acceptable or unacceptable for a character to believe a divergent belief).\nBecause previous research has equated tolerance to a\npositive evaluation of the proponents of divergent\nbeliefs (Enright & Lapsley, 1981; Sigelman & Toebben, 1992), participants’ judgments about the disagreeing persons were also elicited.",
+          "metadata": {
+            "document_id": "P06",
+            "document_name": "wainryb-children-thinking-diversity-of-belief.pdf",
+            "skill_id": "SK1",
+            "component_ids": [
+              "C2"
+            ],
+            "section": null,
+            "page_start": 1,
+            "page_end": 2,
+            "token_count": 475
+          },
+          "rank": 2,
+          "original_rank": 4,
+          "rerank_score": 0.6294102
+        },
+        {
+          "chunk_id": "P06_CH028",
+          "text": "Children’s judgments of tolerance were also differentiated by realm, but in a different manner. In\nthis case, children distinguished systematically between the realm of morality, in which diversity is not\n(or is less) acceptable, and all other realms, in which\ndiversity is relatively more acceptable. Most children\nmade nontolerant judgments of divergent moral\nbeliefs, reasoned that divergent moral beliefs (but\nrarely other divergent beliefs) result in harm or un-\nfairness to others, and described characters who\nendorsed divergent moral beliefs (but rarely those\nendorsing other divergent beliefs) as bad. By contrast, children reasoned that it is acceptable (or at\nleast more acceptable) for persons to endorse divergent beliefs bearing on realms other than morality, mostly because the content of those beliefs is a\nmatter of personal choice.\n\nWhen considered jointly, children’s judgments of\nrelativism and tolerance provide further evidence to\nthe differentiations that young children make when\nthey think about diversity. Children displayed three\ndistinct views of diversity of belief. One view, that\ndivergent beliefs are wrong or mistaken (i.e., not\nrelative) and diversity of belief is unacceptable (NR–\nNT), was primarily associated with the moral realm\n\nof belief. The opposite view, that beliefs are relative\nand diversity of belief is acceptable (R–T), was held\nmostly in regard to beliefs bearing on taste and ambiguous facts. A third view, that divergent beliefs are\nwrong or mistaken (not relative) but it is nonetheless\nacceptable for persons to endorse them (NR–T), was\nin the main associated with fact beliefs. Although it\nis interesting enough that children between the ages\nof 5 and 9 have three distinct views of diversity, the\ntruly noteworthy findings were that only a minority\n(29%, 13%, and 3%, respectively, for 5-, 7-, and 9-\nyear-olds) endorsed only one view of diversity\nacross all realms of belief, and more than half (50%,\n52%, and 63%, respectively, for 5-, 7-, and 9-year-olds) endorsed each of the three views.",
+          "metadata": {
+            "document_id": "P06",
+            "document_name": "wainryb-children-thinking-diversity-of-belief.pdf",
+            "skill_id": "SK1",
+            "component_ids": [
+              "C2"
+            ],
+            "section": "Discussion",
+            "page_start": 11,
+            "page_end": 11,
+            "token_count": 431
+          },
+          "rank": 3,
+          "original_rank": 5,
+          "rerank_score": 0.60542583
+        }
+      ],
+      "original_chunk_ids": [
+        "P06_CH023",
+        "P06_CH042",
+        "P06_CH026",
+        "P06_CH003",
+        "P06_CH028"
+      ],
+      "original_top_k": 5,
+      "rerank_query": "Target Age Group:\nChildren aged 9–12 years.\n\nRetrieval Objective:\nRetrieve relevant, scientifically grounded, and practically applicable research knowledge to support the generation of an age-appropriate educational story and assessment question aligned with the selected component, learning objective, assessment objective, and difficulty level.\n\nThe retrieved knowledge should support:\n\n- Age-appropriate cognitive and social development.\n- Effective teaching and learning strategies for the selected component.\n- Educational story and scenario design.\n- Assessment question design.\n- Appropriate scaffolding, social cues, and reasoning demands according to the assigned difficulty level.\n- Psychological and developmental considerations relevant to the target age group.\nSkill: Respecting Others' Opinions\nComponent: Acceptance of Different Opinions\nLearning Objective: Accept that others may hold different opinions, ideas, and preferences without expecting them to change or agree with one's own.\nAssessment Objective: Can the child accept that other people may hold different opinions, ideas, or preferences, even when these differ from their own?\nDifficulty Level: True Beginner",
+      "reranker_model": "rerank-v4.0-fast"
+    },
+    {
+      "test_case_id": "TC06",
+      "query": {
+        "test_scenario_id": "TC06",
+        "skill_id": "SK1",
+        "skill_name": "Respecting Others' Opinions",
+        "component_id": "C2",
+        "component_name": "Acceptance of Different Opinions",
+        "learning_objective_id": "LO2",
+        "learning_objective": "Accept that others may hold different opinions, ideas, and preferences without expecting them to change or agree with one's own.",
+        "assessment_objective": "Can the child accept that other people may hold different opinions, ideas, or preferences, even when these differ from their own?",
+        "difficulty_level": "Beginner",
+        "query": "Target Age Group:\nChildren aged 9–12 years.\n\nRetrieval Objective:\nRetrieve relevant, scientifically grounded, and practically applicable research knowledge to support the generation of an age-appropriate educational story and assessment question aligned with the selected component, learning objective, assessment objective, and difficulty level.\n\nThe retrieved knowledge should support:\n\n- Age-appropriate cognitive and social development.\n- Effective teaching and learning strategies for the selected component.\n- Educational story and scenario design.\n- Assessment question design.\n- Appropriate scaffolding, social cues, and reasoning demands according to the assigned difficulty level.\n- Psychological and developmental considerations relevant to the target age group."
+      },
+      "dense_query": "Component: Acceptance of Different Opinions (tolerance of diverse beliefs)\n\nLearning Objective: Accept that others may hold different opinions, ideas, and preferences without expecting them to change or agree with one's own.\n\nAssessment Objective: Can the child accept that other people may hold different opinions, ideas, or preferences, even when these differ from their own?\n\nDifficulty Level: Beginner\n\nTarget Age Group:\nChildren aged 9–12 years.",
+      "retrieval_method": "GTE-base + Dense",
+      "top_k": 3,
+      "retrieved_chunks": [
+        {
+          "chunk_id": "P06_CH026",
+          "text": "This research bears on how children in their early\nschool years think about diversity of belief. Re-\ncallFfor this is an important feature of this study’s\ndesignFthat participants were asked to judge beliefs that were different from those they had endorsed in a baseline assessment. In their judgments,\nchildren distinguished between divergent beliefs\nthat in their view were wrong and those that, though\ndifferent from their own, could nevertheless be right;\nthey also judged that it was unacceptable for people\nto endorse certain divergent beliefs but acceptable\nfor them to endorse others (including some that\nparticipants themselves considered to be wrong).\nThe realm of diversity stood out as a central feature\naccording to which these young children distinguished between relative and nonrelative beliefs and\nbetween acceptable and unacceptable diversity; age-related effects were also embedded in the matrix of\nthis realm-specific organization. Because children’s\njudgments of relativity and tolerance displayed distinct realm-related patterns we, first, recapitulate the\nmain results for each type of judgment.\n\nTable 4\nRelativism and Tolerance Judgments, by Realm of Disagreement and Age (Percentages)\n\nJudgment\n\nMorality\nFacts\nAmbiguous facts\nTaste\n\n5\n7\n9\n5\n7\n9\n5\n7\n9\n5\n7\n9\n\nNonrelative – nontolerant (NR – NT)\n94\n84\n77\n45\n19\n22\n24\n16\n3\n42\n19\n3\nNonrelative – tolerant (NR – T)\n6\n16\n19\n55\n78\n72\n41\n35\n29\n23\n16\n3\nRelative – tolerant (R – T)\n0\n0\n3\n0\n3\n6\n34\n48\n68\n34\n66\n94\n\nn\n32\n32\n31\n31\n32\n32\n29\n31\n31\n31\n32\n32\n\nNote. Percentages may not add up to 100 because of rounding.\n\nTable 5\nPerson Descriptors, by Realm of Disagreement and Age (Percentages)\n\nPerson descriptor\n\nMorality\nFacts\nAmbiguous facts\nTaste\n\n5\n7\n9\n5\n7\n9\n5\n7\n9\n5\n7\n9\n\nNice/normal\n6\n16\n6\n22\n53\n34\n50\n72\n69\n37\n66\n69\nBad\n63\n66\n78\n16\n3\n3\n16\n6\n0\n41\n22\n6\nNot smart\n25\n13\n9\n50\n28\n41\n19\n9\n0\n9\n0\n3\nJudgment withheld\n3\n3\n0\n0\n3\n13\n3\n3\n28\n3\n0\n19\nWeird\n0\n3\n6\n6\n13\n9\n6\n6\n3\n3\n9\n3\nUnelaborated\n3\n0\n0\n6\n0\n0\n6\n3\n0\n6\n3\n0\n\nNote. Percentages may not add up to 100 because of rounding.",
+          "metadata": {
+            "document_id": "P06",
+            "document_name": "wainryb-children-thinking-diversity-of-belief.pdf",
+            "skill_id": "SK1",
+            "component_ids": [
+              "C2"
+            ],
+            "section": "Discussion",
+            "page_start": 10,
+            "page_end": 10,
+            "token_count": 472
+          },
+          "rank": 1,
+          "original_rank": 3,
+          "rerank_score": 0.6509999
+        },
+        {
+          "chunk_id": "P06_CH003",
+          "text": "The assessment of children’s thinking about diversity of belief may be approached in more than one\nway. Given a particular disagreement, one possibility\nis to examine whether children think that multiple\nbeliefs may be right or that only one belief is right;\nanother possibility is to examine whether children\nthink it acceptable or unacceptable for persons to\nendorse beliefs different from their own. The first\napproach suggests the notion of relativism; the\nsecond approach suggests the notion of tolerance.\nRelativism and\ntolerance\nare often used inter-\nchangeably in discussions bearing on issues related\nto diversity. This confusion found its way into psychological research, where relativism and tolerance\nare rarely recognized as separate dimensions and\nwhere data concerning children’s tolerant or intolerant attitudes toward diverse beliefs or toward the\nproponents of diverse beliefs are used to infer their\nconceptions of knowledge as relative or nonrelative,\nand vice versa (e.g., Enright & Lapsley, 1981; Mansfield & Clinchy, 1997).\n\nThe muddling of relativism and tolerance is un-\nfortunate, however, because assuming a tolerant attitude toward diversity does not require one to judge\nthat all ideas are equally right and does not presume\nthat\nbeliefs\ncannot\nbe\nevaluated\nagainst\nnonrelativistic criteria. Moreover, it is possible that\nrelativism and tolerance follow different developmental paths. To obtain a comprehensive picture of\n\nCecilia Wainryb, Leigh A. Shaw, Marcie Langley, Kim Cottam,\nand Renee Lewis, Department of Psychology, University of Utah.\n\nChild Development, May/June 2004, Volume 75, Number 3, Pages 687 – 703\n\nyoung children’s thinking about diversity of belief, it\nbecomes necessary to assess each dimension sepa-\nrately. In the present study we asked participants to\nconsider a series of disagreements between pairs of\ncharacters who expressed opposite beliefs, and elicited their judgments of relativism (i.e., whether only\none or both beliefs are right) and their judgments of\ntolerance (i.e., whether it is acceptable or unacceptable for a character to believe a divergent belief).\nBecause previous research has equated tolerance to a\npositive evaluation of the proponents of divergent\nbeliefs (Enright & Lapsley, 1981; Sigelman & Toebben, 1992), participants’ judgments about the disagreeing persons were also elicited.",
+          "metadata": {
+            "document_id": "P06",
+            "document_name": "wainryb-children-thinking-diversity-of-belief.pdf",
+            "skill_id": "SK1",
+            "component_ids": [
+              "C2"
+            ],
+            "section": null,
+            "page_start": 1,
+            "page_end": 2,
+            "token_count": 475
+          },
+          "rank": 2,
+          "original_rank": 4,
+          "rerank_score": 0.63123065
+        },
+        {
+          "chunk_id": "P06_CH028",
+          "text": "Children’s judgments of tolerance were also differentiated by realm, but in a different manner. In\nthis case, children distinguished systematically between the realm of morality, in which diversity is not\n(or is less) acceptable, and all other realms, in which\ndiversity is relatively more acceptable. Most children\nmade nontolerant judgments of divergent moral\nbeliefs, reasoned that divergent moral beliefs (but\nrarely other divergent beliefs) result in harm or un-\nfairness to others, and described characters who\nendorsed divergent moral beliefs (but rarely those\nendorsing other divergent beliefs) as bad. By contrast, children reasoned that it is acceptable (or at\nleast more acceptable) for persons to endorse divergent beliefs bearing on realms other than morality, mostly because the content of those beliefs is a\nmatter of personal choice.\n\nWhen considered jointly, children’s judgments of\nrelativism and tolerance provide further evidence to\nthe differentiations that young children make when\nthey think about diversity. Children displayed three\ndistinct views of diversity of belief. One view, that\ndivergent beliefs are wrong or mistaken (i.e., not\nrelative) and diversity of belief is unacceptable (NR–\nNT), was primarily associated with the moral realm\n\nof belief. The opposite view, that beliefs are relative\nand diversity of belief is acceptable (R–T), was held\nmostly in regard to beliefs bearing on taste and ambiguous facts. A third view, that divergent beliefs are\nwrong or mistaken (not relative) but it is nonetheless\nacceptable for persons to endorse them (NR–T), was\nin the main associated with fact beliefs. Although it\nis interesting enough that children between the ages\nof 5 and 9 have three distinct views of diversity, the\ntruly noteworthy findings were that only a minority\n(29%, 13%, and 3%, respectively, for 5-, 7-, and 9-\nyear-olds) endorsed only one view of diversity\nacross all realms of belief, and more than half (50%,\n52%, and 63%, respectively, for 5-, 7-, and 9-year-olds) endorsed each of the three views.",
+          "metadata": {
+            "document_id": "P06",
+            "document_name": "wainryb-children-thinking-diversity-of-belief.pdf",
+            "skill_id": "SK1",
+            "component_ids": [
+              "C2"
+            ],
+            "section": "Discussion",
+            "page_start": 11,
+            "page_end": 11,
+            "token_count": 431
+          },
+          "rank": 3,
+          "original_rank": 5,
+          "rerank_score": 0.61286587
+        }
+      ],
+      "original_chunk_ids": [
+        "P06_CH023",
+        "P06_CH042",
+        "P06_CH026",
+        "P06_CH003",
+        "P06_CH028"
+      ],
+      "original_top_k": 5,
+      "rerank_query": "Target Age Group:\nChildren aged 9–12 years.\n\nRetrieval Objective:\nRetrieve relevant, scientifically grounded, and practically applicable research knowledge to support the generation of an age-appropriate educational story and assessment question aligned with the selected component, learning objective, assessment objective, and difficulty level.\n\nThe retrieved knowledge should support:\n\n- Age-appropriate cognitive and social development.\n- Effective teaching and learning strategies for the selected component.\n- Educational story and scenario design.\n- Assessment question design.\n- Appropriate scaffolding, social cues, and reasoning demands according to the assigned difficulty level.\n- Psychological and developmental considerations relevant to the target age group.\nSkill: Respecting Others' Opinions\nComponent: Acceptance of Different Opinions\nLearning Objective: Accept that others may hold different opinions, ideas, and preferences without expecting them to change or agree with one's own.\nAssessment Objective: Can the child accept that other people may hold different opinions, ideas, or preferences, even when these differ from their own?\nDifficulty Level: Beginner",
+      "reranker_model": "rerank-v4.0-fast"
+    },
+    {
+      "test_case_id": "TC07",
+      "query": {
+        "test_scenario_id": "TC07",
+        "skill_id": "SK1",
+        "skill_name": "Respecting Others' Opinions",
+        "component_id": "C2",
+        "component_name": "Acceptance of Different Opinions",
+        "learning_objective_id": "LO2",
+        "learning_objective": "Accept that others may hold different opinions, ideas, and preferences without expecting them to change or agree with one's own.",
+        "assessment_objective": "Can the child accept that other people may hold different opinions, ideas, or preferences, even when these differ from their own?",
+        "difficulty_level": "Intermediate",
+        "query": "Target Age Group:\nChildren aged 9–12 years.\n\nRetrieval Objective:\nRetrieve relevant, scientifically grounded, and practically applicable research knowledge to support the generation of an age-appropriate educational story and assessment question aligned with the selected component, learning objective, assessment objective, and difficulty level.\n\nThe retrieved knowledge should support:\n\n- Age-appropriate cognitive and social development.\n- Effective teaching and learning strategies for the selected component.\n- Educational story and scenario design.\n- Assessment question design.\n- Appropriate scaffolding, social cues, and reasoning demands according to the assigned difficulty level.\n- Psychological and developmental considerations relevant to the target age group."
+      },
+      "dense_query": "Component: Acceptance of Different Opinions (tolerance of diverse beliefs)\n\nLearning Objective: Accept that others may hold different opinions, ideas, and preferences without expecting them to change or agree with one's own.\n\nAssessment Objective: Can the child accept that other people may hold different opinions, ideas, or preferences, even when these differ from their own?\n\nDifficulty Level: Intermediate\n\nTarget Age Group:\nChildren aged 9–12 years.",
+      "retrieval_method": "GTE-base + Dense",
+      "top_k": 3,
+      "retrieved_chunks": [
+        {
+          "chunk_id": "P06_CH026",
+          "text": "This research bears on how children in their early\nschool years think about diversity of belief. Re-\ncallFfor this is an important feature of this study’s\ndesignFthat participants were asked to judge beliefs that were different from those they had endorsed in a baseline assessment. In their judgments,\nchildren distinguished between divergent beliefs\nthat in their view were wrong and those that, though\ndifferent from their own, could nevertheless be right;\nthey also judged that it was unacceptable for people\nto endorse certain divergent beliefs but acceptable\nfor them to endorse others (including some that\nparticipants themselves considered to be wrong).\nThe realm of diversity stood out as a central feature\naccording to which these young children distinguished between relative and nonrelative beliefs and\nbetween acceptable and unacceptable diversity; age-related effects were also embedded in the matrix of\nthis realm-specific organization. Because children’s\njudgments of relativity and tolerance displayed distinct realm-related patterns we, first, recapitulate the\nmain results for each type of judgment.\n\nTable 4\nRelativism and Tolerance Judgments, by Realm of Disagreement and Age (Percentages)\n\nJudgment\n\nMorality\nFacts\nAmbiguous facts\nTaste\n\n5\n7\n9\n5\n7\n9\n5\n7\n9\n5\n7\n9\n\nNonrelative – nontolerant (NR – NT)\n94\n84\n77\n45\n19\n22\n24\n16\n3\n42\n19\n3\nNonrelative – tolerant (NR – T)\n6\n16\n19\n55\n78\n72\n41\n35\n29\n23\n16\n3\nRelative – tolerant (R – T)\n0\n0\n3\n0\n3\n6\n34\n48\n68\n34\n66\n94\n\nn\n32\n32\n31\n31\n32\n32\n29\n31\n31\n31\n32\n32\n\nNote. Percentages may not add up to 100 because of rounding.\n\nTable 5\nPerson Descriptors, by Realm of Disagreement and Age (Percentages)\n\nPerson descriptor\n\nMorality\nFacts\nAmbiguous facts\nTaste\n\n5\n7\n9\n5\n7\n9\n5\n7\n9\n5\n7\n9\n\nNice/normal\n6\n16\n6\n22\n53\n34\n50\n72\n69\n37\n66\n69\nBad\n63\n66\n78\n16\n3\n3\n16\n6\n0\n41\n22\n6\nNot smart\n25\n13\n9\n50\n28\n41\n19\n9\n0\n9\n0\n3\nJudgment withheld\n3\n3\n0\n0\n3\n13\n3\n3\n28\n3\n0\n19\nWeird\n0\n3\n6\n6\n13\n9\n6\n6\n3\n3\n9\n3\nUnelaborated\n3\n0\n0\n6\n0\n0\n6\n3\n0\n6\n3\n0\n\nNote. Percentages may not add up to 100 because of rounding.",
+          "metadata": {
+            "document_id": "P06",
+            "document_name": "wainryb-children-thinking-diversity-of-belief.pdf",
+            "skill_id": "SK1",
+            "component_ids": [
+              "C2"
+            ],
+            "section": "Discussion",
+            "page_start": 10,
+            "page_end": 10,
+            "token_count": 472
+          },
+          "rank": 1,
+          "original_rank": 3,
+          "rerank_score": 0.6420735
+        },
+        {
+          "chunk_id": "P06_CH003",
+          "text": "The assessment of children’s thinking about diversity of belief may be approached in more than one\nway. Given a particular disagreement, one possibility\nis to examine whether children think that multiple\nbeliefs may be right or that only one belief is right;\nanother possibility is to examine whether children\nthink it acceptable or unacceptable for persons to\nendorse beliefs different from their own. The first\napproach suggests the notion of relativism; the\nsecond approach suggests the notion of tolerance.\nRelativism and\ntolerance\nare often used inter-\nchangeably in discussions bearing on issues related\nto diversity. This confusion found its way into psychological research, where relativism and tolerance\nare rarely recognized as separate dimensions and\nwhere data concerning children’s tolerant or intolerant attitudes toward diverse beliefs or toward the\nproponents of diverse beliefs are used to infer their\nconceptions of knowledge as relative or nonrelative,\nand vice versa (e.g., Enright & Lapsley, 1981; Mansfield & Clinchy, 1997).\n\nThe muddling of relativism and tolerance is un-\nfortunate, however, because assuming a tolerant attitude toward diversity does not require one to judge\nthat all ideas are equally right and does not presume\nthat\nbeliefs\ncannot\nbe\nevaluated\nagainst\nnonrelativistic criteria. Moreover, it is possible that\nrelativism and tolerance follow different developmental paths. To obtain a comprehensive picture of\n\nCecilia Wainryb, Leigh A. Shaw, Marcie Langley, Kim Cottam,\nand Renee Lewis, Department of Psychology, University of Utah.\n\nChild Development, May/June 2004, Volume 75, Number 3, Pages 687 – 703\n\nyoung children’s thinking about diversity of belief, it\nbecomes necessary to assess each dimension sepa-\nrately. In the present study we asked participants to\nconsider a series of disagreements between pairs of\ncharacters who expressed opposite beliefs, and elicited their judgments of relativism (i.e., whether only\none or both beliefs are right) and their judgments of\ntolerance (i.e., whether it is acceptable or unacceptable for a character to believe a divergent belief).\nBecause previous research has equated tolerance to a\npositive evaluation of the proponents of divergent\nbeliefs (Enright & Lapsley, 1981; Sigelman & Toebben, 1992), participants’ judgments about the disagreeing persons were also elicited.",
+          "metadata": {
+            "document_id": "P06",
+            "document_name": "wainryb-children-thinking-diversity-of-belief.pdf",
+            "skill_id": "SK1",
+            "component_ids": [
+              "C2"
+            ],
+            "section": null,
+            "page_start": 1,
+            "page_end": 2,
+            "token_count": 475
+          },
+          "rank": 2,
+          "original_rank": 5,
+          "rerank_score": 0.63486034
+        },
+        {
+          "chunk_id": "P06_CH028",
+          "text": "Children’s judgments of tolerance were also differentiated by realm, but in a different manner. In\nthis case, children distinguished systematically between the realm of morality, in which diversity is not\n(or is less) acceptable, and all other realms, in which\ndiversity is relatively more acceptable. Most children\nmade nontolerant judgments of divergent moral\nbeliefs, reasoned that divergent moral beliefs (but\nrarely other divergent beliefs) result in harm or un-\nfairness to others, and described characters who\nendorsed divergent moral beliefs (but rarely those\nendorsing other divergent beliefs) as bad. By contrast, children reasoned that it is acceptable (or at\nleast more acceptable) for persons to endorse divergent beliefs bearing on realms other than morality, mostly because the content of those beliefs is a\nmatter of personal choice.\n\nWhen considered jointly, children’s judgments of\nrelativism and tolerance provide further evidence to\nthe differentiations that young children make when\nthey think about diversity. Children displayed three\ndistinct views of diversity of belief. One view, that\ndivergent beliefs are wrong or mistaken (i.e., not\nrelative) and diversity of belief is unacceptable (NR–\nNT), was primarily associated with the moral realm\n\nof belief. The opposite view, that beliefs are relative\nand diversity of belief is acceptable (R–T), was held\nmostly in regard to beliefs bearing on taste and ambiguous facts. A third view, that divergent beliefs are\nwrong or mistaken (not relative) but it is nonetheless\nacceptable for persons to endorse them (NR–T), was\nin the main associated with fact beliefs. Although it\nis interesting enough that children between the ages\nof 5 and 9 have three distinct views of diversity, the\ntruly noteworthy findings were that only a minority\n(29%, 13%, and 3%, respectively, for 5-, 7-, and 9-\nyear-olds) endorsed only one view of diversity\nacross all realms of belief, and more than half (50%,\n52%, and 63%, respectively, for 5-, 7-, and 9-year-olds) endorsed each of the three views.",
+          "metadata": {
+            "document_id": "P06",
+            "document_name": "wainryb-children-thinking-diversity-of-belief.pdf",
+            "skill_id": "SK1",
+            "component_ids": [
+              "C2"
+            ],
+            "section": "Discussion",
+            "page_start": 11,
+            "page_end": 11,
+            "token_count": 431
+          },
+          "rank": 3,
+          "original_rank": 4,
+          "rerank_score": 0.60542583
+        }
+      ],
+      "original_chunk_ids": [
+        "P06_CH023",
+        "P06_CH042",
+        "P06_CH026",
+        "P06_CH028",
+        "P06_CH003"
+      ],
+      "original_top_k": 5,
+      "rerank_query": "Target Age Group:\nChildren aged 9–12 years.\n\nRetrieval Objective:\nRetrieve relevant, scientifically grounded, and practically applicable research knowledge to support the generation of an age-appropriate educational story and assessment question aligned with the selected component, learning objective, assessment objective, and difficulty level.\n\nThe retrieved knowledge should support:\n\n- Age-appropriate cognitive and social development.\n- Effective teaching and learning strategies for the selected component.\n- Educational story and scenario design.\n- Assessment question design.\n- Appropriate scaffolding, social cues, and reasoning demands according to the assigned difficulty level.\n- Psychological and developmental considerations relevant to the target age group.\nSkill: Respecting Others' Opinions\nComponent: Acceptance of Different Opinions\nLearning Objective: Accept that others may hold different opinions, ideas, and preferences without expecting them to change or agree with one's own.\nAssessment Objective: Can the child accept that other people may hold different opinions, ideas, or preferences, even when these differ from their own?\nDifficulty Level: Intermediate",
+      "reranker_model": "rerank-v4.0-fast"
+    },
+    {
+      "test_case_id": "TC08",
+      "query": {
+        "test_scenario_id": "TC08",
+        "skill_id": "SK1",
+        "skill_name": "Respecting Others' Opinions",
+        "component_id": "C2",
+        "component_name": "Acceptance of Different Opinions",
+        "learning_objective_id": "LO2",
+        "learning_objective": "Accept that others may hold different opinions, ideas, and preferences without expecting them to change or agree with one's own.",
+        "assessment_objective": "Can the child accept that other people may hold different opinions, ideas, or preferences, even when these differ from their own?",
+        "difficulty_level": "Advanced",
+        "query": "Target Age Group:\nChildren aged 9–12 years.\n\nRetrieval Objective:\nRetrieve relevant, scientifically grounded, and practically applicable research knowledge to support the generation of an age-appropriate educational story and assessment question aligned with the selected component, learning objective, assessment objective, and difficulty level.\n\nThe retrieved knowledge should support:\n\n- Age-appropriate cognitive and social development.\n- Effective teaching and learning strategies for the selected component.\n- Educational story and scenario design.\n- Assessment question design.\n- Appropriate scaffolding, social cues, and reasoning demands according to the assigned difficulty level.\n- Psychological and developmental considerations relevant to the target age group."
+      },
+      "dense_query": "Component: Acceptance of Different Opinions (tolerance of diverse beliefs)\n\nLearning Objective: Accept that others may hold different opinions, ideas, and preferences without expecting them to change or agree with one's own.\n\nAssessment Objective: Can the child accept that other people may hold different opinions, ideas, or preferences, even when these differ from their own?\n\nDifficulty Level: Advanced\n\nTarget Age Group:\nChildren aged 9–12 years.",
+      "retrieval_method": "GTE-base + Dense",
+      "top_k": 3,
+      "retrieved_chunks": [
+        {
+          "chunk_id": "P06_CH026",
+          "text": "This research bears on how children in their early\nschool years think about diversity of belief. Re-\ncallFfor this is an important feature of this study’s\ndesignFthat participants were asked to judge beliefs that were different from those they had endorsed in a baseline assessment. In their judgments,\nchildren distinguished between divergent beliefs\nthat in their view were wrong and those that, though\ndifferent from their own, could nevertheless be right;\nthey also judged that it was unacceptable for people\nto endorse certain divergent beliefs but acceptable\nfor them to endorse others (including some that\nparticipants themselves considered to be wrong).\nThe realm of diversity stood out as a central feature\naccording to which these young children distinguished between relative and nonrelative beliefs and\nbetween acceptable and unacceptable diversity; age-related effects were also embedded in the matrix of\nthis realm-specific organization. Because children’s\njudgments of relativity and tolerance displayed distinct realm-related patterns we, first, recapitulate the\nmain results for each type of judgment.\n\nTable 4\nRelativism and Tolerance Judgments, by Realm of Disagreement and Age (Percentages)\n\nJudgment\n\nMorality\nFacts\nAmbiguous facts\nTaste\n\n5\n7\n9\n5\n7\n9\n5\n7\n9\n5\n7\n9\n\nNonrelative – nontolerant (NR – NT)\n94\n84\n77\n45\n19\n22\n24\n16\n3\n42\n19\n3\nNonrelative – tolerant (NR – T)\n6\n16\n19\n55\n78\n72\n41\n35\n29\n23\n16\n3\nRelative – tolerant (R – T)\n0\n0\n3\n0\n3\n6\n34\n48\n68\n34\n66\n94\n\nn\n32\n32\n31\n31\n32\n32\n29\n31\n31\n31\n32\n32\n\nNote. Percentages may not add up to 100 because of rounding.\n\nTable 5\nPerson Descriptors, by Realm of Disagreement and Age (Percentages)\n\nPerson descriptor\n\nMorality\nFacts\nAmbiguous facts\nTaste\n\n5\n7\n9\n5\n7\n9\n5\n7\n9\n5\n7\n9\n\nNice/normal\n6\n16\n6\n22\n53\n34\n50\n72\n69\n37\n66\n69\nBad\n63\n66\n78\n16\n3\n3\n16\n6\n0\n41\n22\n6\nNot smart\n25\n13\n9\n50\n28\n41\n19\n9\n0\n9\n0\n3\nJudgment withheld\n3\n3\n0\n0\n3\n13\n3\n3\n28\n3\n0\n19\nWeird\n0\n3\n6\n6\n13\n9\n6\n6\n3\n3\n9\n3\nUnelaborated\n3\n0\n0\n6\n0\n0\n6\n3\n0\n6\n3\n0\n\nNote. Percentages may not add up to 100 because of rounding.",
+          "metadata": {
+            "document_id": "P06",
+            "document_name": "wainryb-children-thinking-diversity-of-belief.pdf",
+            "skill_id": "SK1",
+            "component_ids": [
+              "C2"
+            ],
+            "section": "Discussion",
+            "page_start": 10,
+            "page_end": 10,
+            "token_count": 472
+          },
+          "rank": 1,
+          "original_rank": 4,
+          "rerank_score": 0.63486034
+        },
+        {
+          "chunk_id": "P06_CH003",
+          "text": "The assessment of children’s thinking about diversity of belief may be approached in more than one\nway. Given a particular disagreement, one possibility\nis to examine whether children think that multiple\nbeliefs may be right or that only one belief is right;\nanother possibility is to examine whether children\nthink it acceptable or unacceptable for persons to\nendorse beliefs different from their own. The first\napproach suggests the notion of relativism; the\nsecond approach suggests the notion of tolerance.\nRelativism and\ntolerance\nare often used inter-\nchangeably in discussions bearing on issues related\nto diversity. This confusion found its way into psychological research, where relativism and tolerance\nare rarely recognized as separate dimensions and\nwhere data concerning children’s tolerant or intolerant attitudes toward diverse beliefs or toward the\nproponents of diverse beliefs are used to infer their\nconceptions of knowledge as relative or nonrelative,\nand vice versa (e.g., Enright & Lapsley, 1981; Mansfield & Clinchy, 1997).\n\nThe muddling of relativism and tolerance is un-\nfortunate, however, because assuming a tolerant attitude toward diversity does not require one to judge\nthat all ideas are equally right and does not presume\nthat\nbeliefs\ncannot\nbe\nevaluated\nagainst\nnonrelativistic criteria. Moreover, it is possible that\nrelativism and tolerance follow different developmental paths. To obtain a comprehensive picture of\n\nCecilia Wainryb, Leigh A. Shaw, Marcie Langley, Kim Cottam,\nand Renee Lewis, Department of Psychology, University of Utah.\n\nChild Development, May/June 2004, Volume 75, Number 3, Pages 687 – 703\n\nyoung children’s thinking about diversity of belief, it\nbecomes necessary to assess each dimension sepa-\nrately. In the present study we asked participants to\nconsider a series of disagreements between pairs of\ncharacters who expressed opposite beliefs, and elicited their judgments of relativism (i.e., whether only\none or both beliefs are right) and their judgments of\ntolerance (i.e., whether it is acceptable or unacceptable for a character to believe a divergent belief).\nBecause previous research has equated tolerance to a\npositive evaluation of the proponents of divergent\nbeliefs (Enright & Lapsley, 1981; Sigelman & Toebben, 1992), participants’ judgments about the disagreeing persons were also elicited.",
+          "metadata": {
+            "document_id": "P06",
+            "document_name": "wainryb-children-thinking-diversity-of-belief.pdf",
+            "skill_id": "SK1",
+            "component_ids": [
+              "C2"
+            ],
+            "section": null,
+            "page_start": 1,
+            "page_end": 2,
+            "token_count": 475
+          },
+          "rank": 2,
+          "original_rank": 3,
+          "rerank_score": 0.63304734
+        },
+        {
+          "chunk_id": "P06_CH028",
+          "text": "Children’s judgments of tolerance were also differentiated by realm, but in a different manner. In\nthis case, children distinguished systematically between the realm of morality, in which diversity is not\n(or is less) acceptable, and all other realms, in which\ndiversity is relatively more acceptable. Most children\nmade nontolerant judgments of divergent moral\nbeliefs, reasoned that divergent moral beliefs (but\nrarely other divergent beliefs) result in harm or un-\nfairness to others, and described characters who\nendorsed divergent moral beliefs (but rarely those\nendorsing other divergent beliefs) as bad. By contrast, children reasoned that it is acceptable (or at\nleast more acceptable) for persons to endorse divergent beliefs bearing on realms other than morality, mostly because the content of those beliefs is a\nmatter of personal choice.\n\nWhen considered jointly, children’s judgments of\nrelativism and tolerance provide further evidence to\nthe differentiations that young children make when\nthey think about diversity. Children displayed three\ndistinct views of diversity of belief. One view, that\ndivergent beliefs are wrong or mistaken (i.e., not\nrelative) and diversity of belief is unacceptable (NR–\nNT), was primarily associated with the moral realm\n\nof belief. The opposite view, that beliefs are relative\nand diversity of belief is acceptable (R–T), was held\nmostly in regard to beliefs bearing on taste and ambiguous facts. A third view, that divergent beliefs are\nwrong or mistaken (not relative) but it is nonetheless\nacceptable for persons to endorse them (NR–T), was\nin the main associated with fact beliefs. Although it\nis interesting enough that children between the ages\nof 5 and 9 have three distinct views of diversity, the\ntruly noteworthy findings were that only a minority\n(29%, 13%, and 3%, respectively, for 5-, 7-, and 9-\nyear-olds) endorsed only one view of diversity\nacross all realms of belief, and more than half (50%,\n52%, and 63%, respectively, for 5-, 7-, and 9-year-olds) endorsed each of the three views.",
+          "metadata": {
+            "document_id": "P06",
+            "document_name": "wainryb-children-thinking-diversity-of-belief.pdf",
+            "skill_id": "SK1",
+            "component_ids": [
+              "C2"
+            ],
+            "section": "Discussion",
+            "page_start": 11,
+            "page_end": 11,
+            "token_count": 431
+          },
+          "rank": 3,
+          "original_rank": 5,
+          "rerank_score": 0.60168713
+        }
+      ],
+      "original_chunk_ids": [
+        "P06_CH023",
+        "P06_CH042",
+        "P06_CH003",
+        "P06_CH026",
+        "P06_CH028"
+      ],
+      "original_top_k": 5,
+      "rerank_query": "Target Age Group:\nChildren aged 9–12 years.\n\nRetrieval Objective:\nRetrieve relevant, scientifically grounded, and practically applicable research knowledge to support the generation of an age-appropriate educational story and assessment question aligned with the selected component, learning objective, assessment objective, and difficulty level.\n\nThe retrieved knowledge should support:\n\n- Age-appropriate cognitive and social development.\n- Effective teaching and learning strategies for the selected component.\n- Educational story and scenario design.\n- Assessment question design.\n- Appropriate scaffolding, social cues, and reasoning demands according to the assigned difficulty level.\n- Psychological and developmental considerations relevant to the target age group.\nSkill: Respecting Others' Opinions\nComponent: Acceptance of Different Opinions\nLearning Objective: Accept that others may hold different opinions, ideas, and preferences without expecting them to change or agree with one's own.\nAssessment Objective: Can the child accept that other people may hold different opinions, ideas, or preferences, even when these differ from their own?\nDifficulty Level: Advanced",
+      "reranker_model": "rerank-v4.0-fast"
+    },
+    {
+      "test_case_id": "TC09",
+      "query": {
+        "test_scenario_id": "TC09",
+        "skill_id": "SK1",
+        "skill_name": "Respecting Others' Opinions",
+        "component_id": "C3",
+        "component_name": "Respectful Listening and Disagreement",
+        "learning_objective_id": "LO3",
+        "learning_objective": "Develop active listening skills and learn to express disagreement respectfully without insulting or dismissing others.",
+        "assessment_objective": "Can the child identify or describe an appropriate and respectful way to respond to someone who expresses a different opinion?",
+        "difficulty_level": "True Beginner",
+        "query": "Target Age Group:\nChildren aged 9–12 years.\n\nRetrieval Objective:\nRetrieve relevant, scientifically grounded, and practically applicable research knowledge to support the generation of an age-appropriate educational story and assessment question aligned with the selected component, learning objective, assessment objective, and difficulty level.\n\nThe retrieved knowledge should support:\n\n- Age-appropriate cognitive and social development.\n- Effective teaching and learning strategies for the selected component.\n- Educational story and scenario design.\n- Assessment question design.\n- Appropriate scaffolding, social cues, and reasoning demands according to the assigned difficulty level.\n- Psychological and developmental considerations relevant to the target age group."
+      },
+      "dense_query": "Component: Respectful Listening and Disagreement (active listening and respectful disagreement)\n\nLearning Objective: Develop active listening skills and learn to express disagreement respectfully without insulting or dismissing others.\n\nAssessment Objective: Can the child identify or describe an appropriate and respectful way to respond to someone who expresses a different opinion?\n\nDifficulty Level: True Beginner\n\nTarget Age Group:\nChildren aged 9–12 years.",
+      "retrieval_method": "GTE-base + Dense",
+      "top_k": 3,
+      "retrieved_chunks": [
+        {
+          "chunk_id": "P07_CH006",
+          "text": "again, and both things on four.\nNicola: Yes, two.\nLuke: Both on four. Yes.\nNicola: Why don't you do one—oh, you have already! Now press 'ready'. The top\n\nweight will go faster.\nPaul: Would it?\nLuke: Yes, because it's smooth.\nNicola: Yes, Because it's slippery, it'll go faster. Yes, it does.\nLuke: Why?\nPaul: Because if there was a rough surface and the bottom one was on ice ...\nNicola: If there was a rough surface, there's more friction, it would slow it down.\nLuke, Paul: Yes.\n\nWe see Luke, Nicola and Paul all offering opinions and giving reasons to support them.\nThey seek each other's views and check agreement. Relevant information is made\nexplicit. All the children are actively involved, their reasoning is often made explicit in\n\nthe talk, and they come to agreement before taking joint action. These are all features\nof exploratory talk.\n\nOur definition of exploratory talk typifies a kind of language use which plays an\nimportant function in the cultural activities of many societies (for example, in the pursuit\nof science, law, government and the negotiation of business). It represents an 'educated'\nway of using language to construct knowledge which one would expect to be fostered\nby school experience. However, the SLANT researchers found that the natural incidence\nin primary classrooms of talk of an 'exploratory' kind was very low. More often children\ninteracted in an uncooperative, competitive way which generated disputational talk.\nWhen they did cooperate, they tended to share and build information in an uncritical\nway, which the SLANT researchers called cumulative talk (see Mercer, 1995 and 1996\nfor more explanation and examples). And in accord with the findings of Barnes & Todd\n(1995) and others (as mentioned earlier), it was found that primary teachers hardly ever\ndrew children's attention to the way they used language together, or explicitly sought to\nencourage effective ways of using it to share knowledge and solve problems.",
+          "metadata": {
+            "document_id": "P07",
+            "document_name": "ChildrensTalkandtheDevelopmentofReasoningintheClassroom.pdf",
+            "skill_id": "SK1",
+            "component_ids": [
+              "C3"
+            ],
+            "section": "Exploratory Talk and Reasoning",
+            "page_start": 3,
+            "page_end": 4,
+            "token_count": 431
+          },
+          "rank": 1,
+          "original_rank": 2,
+          "rerank_score": 0.6856128
+        },
+        {
+          "chunk_id": "P08_CH033",
+          "text": "different sides of the story.\nHarper: We went back in the text and looked for things that\n\nwe could use to try to say.\nTeacher: Okay, so this question goes along with what we are\n\ntalking about. So, remember, at the beginning of this\ngroup, we made class goals for all of us in the class?\nWhich do you think we’ve improved the most? Like,\nyou’ve seen the most growth? In which of those goals\nup there?\nHarper: Arguing more. Everyone participates. We used the\n\ntext to support our answers, to support our opinion.\nCameron: And then, we also that we explain our ideas clearly,\n\nand we didn’t mumble what we have to say.\nElliot: We listen to both sides.\nSpencer: Yeah, we stayed on task.\nCameron: And we respected each other.\n\n........\nSpencer: I learned to give lots of details, and lots of reasons on\n\nmy opinion, and my point of view on the story.\nHarper: I learned to respect what everyone had to say\n\nabout their opinion.\n\nTABLE 4 | Idea building.\n\nLow group\nHigh group\n\nWeek\n2\n4\n6\n2\n4\n6\n\nDisc. length (minutes)\n29\n17\n28\n21\n25\n32\n\nIdea building (count)\n40\n0\n8\n13\n32\n37\n\nIdea building per minute\n1.38\n0\n0.29\n0.62\n1.28\n1.16\n\nTABLE 5 | Number of arguments by group member.\n\nGroup\nStudent\nWeek 2\nWeek 6\n\nLow\nJordan\n23\n20\n\nRyan\n14\n16\n\nTaylor\n2\n3\n\nPeyton\n30\n11\n\nAli\n33\nAbsent\n\nHigh\nCameron\n7\n14\n\nElliot\n4\n36\n\nHarper\n6\n28\n\nJaymie\n4\n29\n\nParker\n7\n20\n\nSpencer\n5\nAbsent",
+          "metadata": {
+            "document_id": "P08",
+            "document_name": "fpsyg-11-587058.pdf",
+            "skill_id": "SK1",
+            "component_ids": [
+              "C3"
+            ],
+            "section": "Social Dynamics",
+            "page_start": 10,
+            "page_end": 10,
+            "token_count": 331
+          },
+          "rank": 2,
+          "original_rank": 3,
+          "rerank_score": 0.6091522
+        },
+        {
+          "chunk_id": "P07_CH012",
+          "text": "1. Discuss things together. That means:\n• ask everyone for their opinion,\n• ask for reasons why,\n• listen to people.\n2. Be prepared to change your mind.\n3. Think before you speak.\n4. Respect other people's ideas—don't just use your own.\n5. Share all the ideas and information you have.\n6. Make sure the group agrees after talking.\n\nThe TRAC programme included some computer-based group activities designed to elicit\n\nand support children's use of talk for joint reasoning. Some of these used commercial\nsoftware while other software was specially designed by one of the authors (Wegerif)\nwith content based on the science and citizenship curricula for Year 5 children in English\nschools. (The Tracks software, which figures in Sequence 1, is an example. See Wegerif\net al., 1998 for more information.)",
+          "metadata": {
+            "document_id": "P07",
+            "document_name": "ChildrensTalkandtheDevelopmentofReasoningintheClassroom.pdf",
+            "skill_id": "SK1",
+            "component_ids": [
+              "C3"
+            ],
+            "section": "Class 5D's Ground Rules for Talk",
+            "page_start": 6,
+            "page_end": 7,
+            "token_count": 178
+          },
+          "rank": 3,
+          "original_rank": 1,
+          "rerank_score": 0.60542583
+        }
+      ],
+      "original_chunk_ids": [
+        "P07_CH012",
+        "P07_CH006",
+        "P08_CH033",
+        "P07_CH011",
+        "P07_CH017"
+      ],
+      "original_top_k": 5,
+      "rerank_query": "Target Age Group:\nChildren aged 9–12 years.\n\nRetrieval Objective:\nRetrieve relevant, scientifically grounded, and practically applicable research knowledge to support the generation of an age-appropriate educational story and assessment question aligned with the selected component, learning objective, assessment objective, and difficulty level.\n\nThe retrieved knowledge should support:\n\n- Age-appropriate cognitive and social development.\n- Effective teaching and learning strategies for the selected component.\n- Educational story and scenario design.\n- Assessment question design.\n- Appropriate scaffolding, social cues, and reasoning demands according to the assigned difficulty level.\n- Psychological and developmental considerations relevant to the target age group.\nSkill: Respecting Others' Opinions\nComponent: Respectful Listening and Disagreement\nLearning Objective: Develop active listening skills and learn to express disagreement respectfully without insulting or dismissing others.\nAssessment Objective: Can the child identify or describe an appropriate and respectful way to respond to someone who expresses a different opinion?\nDifficulty Level: True Beginner",
+      "reranker_model": "rerank-v4.0-fast"
+    },
+    {
+      "test_case_id": "TC10",
+      "query": {
+        "test_scenario_id": "TC10",
+        "skill_id": "SK1",
+        "skill_name": "Respecting Others' Opinions",
+        "component_id": "C3",
+        "component_name": "Respectful Listening and Disagreement",
+        "learning_objective_id": "LO3",
+        "learning_objective": "Develop active listening skills and learn to express disagreement respectfully without insulting or dismissing others.",
+        "assessment_objective": "Can the child identify or describe an appropriate and respectful way to respond to someone who expresses a different opinion?",
+        "difficulty_level": "Beginner",
+        "query": "Target Age Group:\nChildren aged 9–12 years.\n\nRetrieval Objective:\nRetrieve relevant, scientifically grounded, and practically applicable research knowledge to support the generation of an age-appropriate educational story and assessment question aligned with the selected component, learning objective, assessment objective, and difficulty level.\n\nThe retrieved knowledge should support:\n\n- Age-appropriate cognitive and social development.\n- Effective teaching and learning strategies for the selected component.\n- Educational story and scenario design.\n- Assessment question design.\n- Appropriate scaffolding, social cues, and reasoning demands according to the assigned difficulty level.\n- Psychological and developmental considerations relevant to the target age group."
+      },
+      "dense_query": "Component: Respectful Listening and Disagreement (active listening and respectful disagreement)\n\nLearning Objective: Develop active listening skills and learn to express disagreement respectfully without insulting or dismissing others.\n\nAssessment Objective: Can the child identify or describe an appropriate and respectful way to respond to someone who expresses a different opinion?\n\nDifficulty Level: Beginner\n\nTarget Age Group:\nChildren aged 9–12 years.",
+      "retrieval_method": "GTE-base + Dense",
+      "top_k": 3,
+      "retrieved_chunks": [
+        {
+          "chunk_id": "P07_CH006",
+          "text": "again, and both things on four.\nNicola: Yes, two.\nLuke: Both on four. Yes.\nNicola: Why don't you do one—oh, you have already! Now press 'ready'. The top\n\nweight will go faster.\nPaul: Would it?\nLuke: Yes, because it's smooth.\nNicola: Yes, Because it's slippery, it'll go faster. Yes, it does.\nLuke: Why?\nPaul: Because if there was a rough surface and the bottom one was on ice ...\nNicola: If there was a rough surface, there's more friction, it would slow it down.\nLuke, Paul: Yes.\n\nWe see Luke, Nicola and Paul all offering opinions and giving reasons to support them.\nThey seek each other's views and check agreement. Relevant information is made\nexplicit. All the children are actively involved, their reasoning is often made explicit in\n\nthe talk, and they come to agreement before taking joint action. These are all features\nof exploratory talk.\n\nOur definition of exploratory talk typifies a kind of language use which plays an\nimportant function in the cultural activities of many societies (for example, in the pursuit\nof science, law, government and the negotiation of business). It represents an 'educated'\nway of using language to construct knowledge which one would expect to be fostered\nby school experience. However, the SLANT researchers found that the natural incidence\nin primary classrooms of talk of an 'exploratory' kind was very low. More often children\ninteracted in an uncooperative, competitive way which generated disputational talk.\nWhen they did cooperate, they tended to share and build information in an uncritical\nway, which the SLANT researchers called cumulative talk (see Mercer, 1995 and 1996\nfor more explanation and examples). And in accord with the findings of Barnes & Todd\n(1995) and others (as mentioned earlier), it was found that primary teachers hardly ever\ndrew children's attention to the way they used language together, or explicitly sought to\nencourage effective ways of using it to share knowledge and solve problems.",
+          "metadata": {
+            "document_id": "P07",
+            "document_name": "ChildrensTalkandtheDevelopmentofReasoningintheClassroom.pdf",
+            "skill_id": "SK1",
+            "component_ids": [
+              "C3"
+            ],
+            "section": "Exploratory Talk and Reasoning",
+            "page_start": 3,
+            "page_end": 4,
+            "token_count": 431
+          },
+          "rank": 1,
+          "original_rank": 2,
+          "rerank_score": 0.6889709
+        },
+        {
+          "chunk_id": "P07_CH012",
+          "text": "1. Discuss things together. That means:\n• ask everyone for their opinion,\n• ask for reasons why,\n• listen to people.\n2. Be prepared to change your mind.\n3. Think before you speak.\n4. Respect other people's ideas—don't just use your own.\n5. Share all the ideas and information you have.\n6. Make sure the group agrees after talking.\n\nThe TRAC programme included some computer-based group activities designed to elicit\n\nand support children's use of talk for joint reasoning. Some of these used commercial\nsoftware while other software was specially designed by one of the authors (Wegerif)\nwith content based on the science and citizenship curricula for Year 5 children in English\nschools. (The Tracks software, which figures in Sequence 1, is an example. See Wegerif\net al., 1998 for more information.)",
+          "metadata": {
+            "document_id": "P07",
+            "document_name": "ChildrensTalkandtheDevelopmentofReasoningintheClassroom.pdf",
+            "skill_id": "SK1",
+            "component_ids": [
+              "C3"
+            ],
+            "section": "Class 5D's Ground Rules for Talk",
+            "page_start": 6,
+            "page_end": 7,
+            "token_count": 178
+          },
+          "rank": 2,
+          "original_rank": 1,
+          "rerank_score": 0.6110107
+        },
+        {
+          "chunk_id": "P08_CH033",
+          "text": "different sides of the story.\nHarper: We went back in the text and looked for things that\n\nwe could use to try to say.\nTeacher: Okay, so this question goes along with what we are\n\ntalking about. So, remember, at the beginning of this\ngroup, we made class goals for all of us in the class?\nWhich do you think we’ve improved the most? Like,\nyou’ve seen the most growth? In which of those goals\nup there?\nHarper: Arguing more. Everyone participates. We used the\n\ntext to support our answers, to support our opinion.\nCameron: And then, we also that we explain our ideas clearly,\n\nand we didn’t mumble what we have to say.\nElliot: We listen to both sides.\nSpencer: Yeah, we stayed on task.\nCameron: And we respected each other.\n\n........\nSpencer: I learned to give lots of details, and lots of reasons on\n\nmy opinion, and my point of view on the story.\nHarper: I learned to respect what everyone had to say\n\nabout their opinion.\n\nTABLE 4 | Idea building.\n\nLow group\nHigh group\n\nWeek\n2\n4\n6\n2\n4\n6\n\nDisc. length (minutes)\n29\n17\n28\n21\n25\n32\n\nIdea building (count)\n40\n0\n8\n13\n32\n37\n\nIdea building per minute\n1.38\n0\n0.29\n0.62\n1.28\n1.16\n\nTABLE 5 | Number of arguments by group member.\n\nGroup\nStudent\nWeek 2\nWeek 6\n\nLow\nJordan\n23\n20\n\nRyan\n14\n16\n\nTaylor\n2\n3\n\nPeyton\n30\n11\n\nAli\n33\nAbsent\n\nHigh\nCameron\n7\n14\n\nElliot\n4\n36\n\nHarper\n6\n28\n\nJaymie\n4\n29\n\nParker\n7\n20\n\nSpencer\n5\nAbsent",
+          "metadata": {
+            "document_id": "P08",
+            "document_name": "fpsyg-11-587058.pdf",
+            "skill_id": "SK1",
+            "component_ids": [
+              "C3"
+            ],
+            "section": "Social Dynamics",
+            "page_start": 10,
+            "page_end": 10,
+            "token_count": 331
+          },
+          "rank": 3,
+          "original_rank": 3,
+          "rerank_score": 0.6091522
+        }
+      ],
+      "original_chunk_ids": [
+        "P07_CH012",
+        "P07_CH006",
+        "P08_CH033",
+        "P07_CH011",
+        "P07_CH017"
+      ],
+      "original_top_k": 5,
+      "rerank_query": "Target Age Group:\nChildren aged 9–12 years.\n\nRetrieval Objective:\nRetrieve relevant, scientifically grounded, and practically applicable research knowledge to support the generation of an age-appropriate educational story and assessment question aligned with the selected component, learning objective, assessment objective, and difficulty level.\n\nThe retrieved knowledge should support:\n\n- Age-appropriate cognitive and social development.\n- Effective teaching and learning strategies for the selected component.\n- Educational story and scenario design.\n- Assessment question design.\n- Appropriate scaffolding, social cues, and reasoning demands according to the assigned difficulty level.\n- Psychological and developmental considerations relevant to the target age group.\nSkill: Respecting Others' Opinions\nComponent: Respectful Listening and Disagreement\nLearning Objective: Develop active listening skills and learn to express disagreement respectfully without insulting or dismissing others.\nAssessment Objective: Can the child identify or describe an appropriate and respectful way to respond to someone who expresses a different opinion?\nDifficulty Level: Beginner",
+      "reranker_model": "rerank-v4.0-fast"
+    },
+    {
+      "test_case_id": "TC11",
+      "query": {
+        "test_scenario_id": "TC11",
+        "skill_id": "SK1",
+        "skill_name": "Respecting Others' Opinions",
+        "component_id": "C3",
+        "component_name": "Respectful Listening and Disagreement",
+        "learning_objective_id": "LO3",
+        "learning_objective": "Develop active listening skills and learn to express disagreement respectfully without insulting or dismissing others.",
+        "assessment_objective": "Can the child identify or describe an appropriate and respectful way to respond to someone who expresses a different opinion?",
+        "difficulty_level": "Intermediate",
+        "query": "Target Age Group:\nChildren aged 9–12 years.\n\nRetrieval Objective:\nRetrieve relevant, scientifically grounded, and practically applicable research knowledge to support the generation of an age-appropriate educational story and assessment question aligned with the selected component, learning objective, assessment objective, and difficulty level.\n\nThe retrieved knowledge should support:\n\n- Age-appropriate cognitive and social development.\n- Effective teaching and learning strategies for the selected component.\n- Educational story and scenario design.\n- Assessment question design.\n- Appropriate scaffolding, social cues, and reasoning demands according to the assigned difficulty level.\n- Psychological and developmental considerations relevant to the target age group."
+      },
+      "dense_query": "Component: Respectful Listening and Disagreement (active listening and respectful disagreement)\n\nLearning Objective: Develop active listening skills and learn to express disagreement respectfully without insulting or dismissing others.\n\nAssessment Objective: Can the child identify or describe an appropriate and respectful way to respond to someone who expresses a different opinion?\n\nDifficulty Level: Intermediate\n\nTarget Age Group:\nChildren aged 9–12 years.",
+      "retrieval_method": "GTE-base + Dense",
+      "top_k": 3,
+      "retrieved_chunks": [
+        {
+          "chunk_id": "P07_CH006",
+          "text": "again, and both things on four.\nNicola: Yes, two.\nLuke: Both on four. Yes.\nNicola: Why don't you do one—oh, you have already! Now press 'ready'. The top\n\nweight will go faster.\nPaul: Would it?\nLuke: Yes, because it's smooth.\nNicola: Yes, Because it's slippery, it'll go faster. Yes, it does.\nLuke: Why?\nPaul: Because if there was a rough surface and the bottom one was on ice ...\nNicola: If there was a rough surface, there's more friction, it would slow it down.\nLuke, Paul: Yes.\n\nWe see Luke, Nicola and Paul all offering opinions and giving reasons to support them.\nThey seek each other's views and check agreement. Relevant information is made\nexplicit. All the children are actively involved, their reasoning is often made explicit in\n\nthe talk, and they come to agreement before taking joint action. These are all features\nof exploratory talk.\n\nOur definition of exploratory talk typifies a kind of language use which plays an\nimportant function in the cultural activities of many societies (for example, in the pursuit\nof science, law, government and the negotiation of business). It represents an 'educated'\nway of using language to construct knowledge which one would expect to be fostered\nby school experience. However, the SLANT researchers found that the natural incidence\nin primary classrooms of talk of an 'exploratory' kind was very low. More often children\ninteracted in an uncooperative, competitive way which generated disputational talk.\nWhen they did cooperate, they tended to share and build information in an uncritical\nway, which the SLANT researchers called cumulative talk (see Mercer, 1995 and 1996\nfor more explanation and examples). And in accord with the findings of Barnes & Todd\n(1995) and others (as mentioned earlier), it was found that primary teachers hardly ever\ndrew children's attention to the way they used language together, or explicitly sought to\nencourage effective ways of using it to share knowledge and solve problems.",
+          "metadata": {
+            "document_id": "P07",
+            "document_name": "ChildrensTalkandtheDevelopmentofReasoningintheClassroom.pdf",
+            "skill_id": "SK1",
+            "component_ids": [
+              "C3"
+            ],
+            "section": "Exploratory Talk and Reasoning",
+            "page_start": 3,
+            "page_end": 4,
+            "token_count": 431
+          },
+          "rank": 1,
+          "original_rank": 2,
+          "rerank_score": 0.6889709
+        },
+        {
+          "chunk_id": "P08_CH033",
+          "text": "different sides of the story.\nHarper: We went back in the text and looked for things that\n\nwe could use to try to say.\nTeacher: Okay, so this question goes along with what we are\n\ntalking about. So, remember, at the beginning of this\ngroup, we made class goals for all of us in the class?\nWhich do you think we’ve improved the most? Like,\nyou’ve seen the most growth? In which of those goals\nup there?\nHarper: Arguing more. Everyone participates. We used the\n\ntext to support our answers, to support our opinion.\nCameron: And then, we also that we explain our ideas clearly,\n\nand we didn’t mumble what we have to say.\nElliot: We listen to both sides.\nSpencer: Yeah, we stayed on task.\nCameron: And we respected each other.\n\n........\nSpencer: I learned to give lots of details, and lots of reasons on\n\nmy opinion, and my point of view on the story.\nHarper: I learned to respect what everyone had to say\n\nabout their opinion.\n\nTABLE 4 | Idea building.\n\nLow group\nHigh group\n\nWeek\n2\n4\n6\n2\n4\n6\n\nDisc. length (minutes)\n29\n17\n28\n21\n25\n32\n\nIdea building (count)\n40\n0\n8\n13\n32\n37\n\nIdea building per minute\n1.38\n0\n0.29\n0.62\n1.28\n1.16\n\nTABLE 5 | Number of arguments by group member.\n\nGroup\nStudent\nWeek 2\nWeek 6\n\nLow\nJordan\n23\n20\n\nRyan\n14\n16\n\nTaylor\n2\n3\n\nPeyton\n30\n11\n\nAli\n33\nAbsent\n\nHigh\nCameron\n7\n14\n\nElliot\n4\n36\n\nHarper\n6\n28\n\nJaymie\n4\n29\n\nParker\n7\n20\n\nSpencer\n5\nAbsent",
+          "metadata": {
+            "document_id": "P08",
+            "document_name": "fpsyg-11-587058.pdf",
+            "skill_id": "SK1",
+            "component_ids": [
+              "C3"
+            ],
+            "section": "Social Dynamics",
+            "page_start": 10,
+            "page_end": 10,
+            "token_count": 331
+          },
+          "rank": 2,
+          "original_rank": 3,
+          "rerank_score": 0.61286587
+        },
+        {
+          "chunk_id": "P07_CH012",
+          "text": "1. Discuss things together. That means:\n• ask everyone for their opinion,\n• ask for reasons why,\n• listen to people.\n2. Be prepared to change your mind.\n3. Think before you speak.\n4. Respect other people's ideas—don't just use your own.\n5. Share all the ideas and information you have.\n6. Make sure the group agrees after talking.\n\nThe TRAC programme included some computer-based group activities designed to elicit\n\nand support children's use of talk for joint reasoning. Some of these used commercial\nsoftware while other software was specially designed by one of the authors (Wegerif)\nwith content based on the science and citizenship curricula for Year 5 children in English\nschools. (The Tracks software, which figures in Sequence 1, is an example. See Wegerif\net al., 1998 for more information.)",
+          "metadata": {
+            "document_id": "P07",
+            "document_name": "ChildrensTalkandtheDevelopmentofReasoningintheClassroom.pdf",
+            "skill_id": "SK1",
+            "component_ids": [
+              "C3"
+            ],
+            "section": "Class 5D's Ground Rules for Talk",
+            "page_start": 6,
+            "page_end": 7,
+            "token_count": 178
+          },
+          "rank": 3,
+          "original_rank": 1,
+          "rerank_score": 0.60729057
+        }
+      ],
+      "original_chunk_ids": [
+        "P07_CH012",
+        "P07_CH006",
+        "P08_CH033",
+        "P07_CH011",
+        "P07_CH017"
+      ],
+      "original_top_k": 5,
+      "rerank_query": "Target Age Group:\nChildren aged 9–12 years.\n\nRetrieval Objective:\nRetrieve relevant, scientifically grounded, and practically applicable research knowledge to support the generation of an age-appropriate educational story and assessment question aligned with the selected component, learning objective, assessment objective, and difficulty level.\n\nThe retrieved knowledge should support:\n\n- Age-appropriate cognitive and social development.\n- Effective teaching and learning strategies for the selected component.\n- Educational story and scenario design.\n- Assessment question design.\n- Appropriate scaffolding, social cues, and reasoning demands according to the assigned difficulty level.\n- Psychological and developmental considerations relevant to the target age group.\nSkill: Respecting Others' Opinions\nComponent: Respectful Listening and Disagreement\nLearning Objective: Develop active listening skills and learn to express disagreement respectfully without insulting or dismissing others.\nAssessment Objective: Can the child identify or describe an appropriate and respectful way to respond to someone who expresses a different opinion?\nDifficulty Level: Intermediate",
+      "reranker_model": "rerank-v4.0-fast"
+    },
+    {
+      "test_case_id": "TC12",
+      "query": {
+        "test_scenario_id": "TC12",
+        "skill_id": "SK1",
+        "skill_name": "Respecting Others' Opinions",
+        "component_id": "C3",
+        "component_name": "Respectful Listening and Disagreement",
+        "learning_objective_id": "LO3",
+        "learning_objective": "Develop active listening skills and learn to express disagreement respectfully without insulting or dismissing others.",
+        "assessment_objective": "Can the child identify or describe an appropriate and respectful way to respond to someone who expresses a different opinion?",
+        "difficulty_level": "Advanced",
+        "query": "Target Age Group:\nChildren aged 9–12 years.\n\nRetrieval Objective:\nRetrieve relevant, scientifically grounded, and practically applicable research knowledge to support the generation of an age-appropriate educational story and assessment question aligned with the selected component, learning objective, assessment objective, and difficulty level.\n\nThe retrieved knowledge should support:\n\n- Age-appropriate cognitive and social development.\n- Effective teaching and learning strategies for the selected component.\n- Educational story and scenario design.\n- Assessment question design.\n- Appropriate scaffolding, social cues, and reasoning demands according to the assigned difficulty level.\n- Psychological and developmental considerations relevant to the target age group."
+      },
+      "dense_query": "Component: Respectful Listening and Disagreement (active listening and respectful disagreement)\n\nLearning Objective: Develop active listening skills and learn to express disagreement respectfully without insulting or dismissing others.\n\nAssessment Objective: Can the child identify or describe an appropriate and respectful way to respond to someone who expresses a different opinion?\n\nDifficulty Level: Advanced\n\nTarget Age Group:\nChildren aged 9–12 years.",
+      "retrieval_method": "GTE-base + Dense",
+      "top_k": 3,
+      "retrieved_chunks": [
+        {
+          "chunk_id": "P07_CH006",
+          "text": "again, and both things on four.\nNicola: Yes, two.\nLuke: Both on four. Yes.\nNicola: Why don't you do one—oh, you have already! Now press 'ready'. The top\n\nweight will go faster.\nPaul: Would it?\nLuke: Yes, because it's smooth.\nNicola: Yes, Because it's slippery, it'll go faster. Yes, it does.\nLuke: Why?\nPaul: Because if there was a rough surface and the bottom one was on ice ...\nNicola: If there was a rough surface, there's more friction, it would slow it down.\nLuke, Paul: Yes.\n\nWe see Luke, Nicola and Paul all offering opinions and giving reasons to support them.\nThey seek each other's views and check agreement. Relevant information is made\nexplicit. All the children are actively involved, their reasoning is often made explicit in\n\nthe talk, and they come to agreement before taking joint action. These are all features\nof exploratory talk.\n\nOur definition of exploratory talk typifies a kind of language use which plays an\nimportant function in the cultural activities of many societies (for example, in the pursuit\nof science, law, government and the negotiation of business). It represents an 'educated'\nway of using language to construct knowledge which one would expect to be fostered\nby school experience. However, the SLANT researchers found that the natural incidence\nin primary classrooms of talk of an 'exploratory' kind was very low. More often children\ninteracted in an uncooperative, competitive way which generated disputational talk.\nWhen they did cooperate, they tended to share and build information in an uncritical\nway, which the SLANT researchers called cumulative talk (see Mercer, 1995 and 1996\nfor more explanation and examples). And in accord with the findings of Barnes & Todd\n(1995) and others (as mentioned earlier), it was found that primary teachers hardly ever\ndrew children's attention to the way they used language together, or explicitly sought to\nencourage effective ways of using it to share knowledge and solve problems.",
+          "metadata": {
+            "document_id": "P07",
+            "document_name": "ChildrensTalkandtheDevelopmentofReasoningintheClassroom.pdf",
+            "skill_id": "SK1",
+            "component_ids": [
+              "C3"
+            ],
+            "section": "Exploratory Talk and Reasoning",
+            "page_start": 3,
+            "page_end": 4,
+            "token_count": 431
+          },
+          "rank": 1,
+          "original_rank": 2,
+          "rerank_score": 0.6822351
+        },
+        {
+          "chunk_id": "P08_CH033",
+          "text": "different sides of the story.\nHarper: We went back in the text and looked for things that\n\nwe could use to try to say.\nTeacher: Okay, so this question goes along with what we are\n\ntalking about. So, remember, at the beginning of this\ngroup, we made class goals for all of us in the class?\nWhich do you think we’ve improved the most? Like,\nyou’ve seen the most growth? In which of those goals\nup there?\nHarper: Arguing more. Everyone participates. We used the\n\ntext to support our answers, to support our opinion.\nCameron: And then, we also that we explain our ideas clearly,\n\nand we didn’t mumble what we have to say.\nElliot: We listen to both sides.\nSpencer: Yeah, we stayed on task.\nCameron: And we respected each other.\n\n........\nSpencer: I learned to give lots of details, and lots of reasons on\n\nmy opinion, and my point of view on the story.\nHarper: I learned to respect what everyone had to say\n\nabout their opinion.\n\nTABLE 4 | Idea building.\n\nLow group\nHigh group\n\nWeek\n2\n4\n6\n2\n4\n6\n\nDisc. length (minutes)\n29\n17\n28\n21\n25\n32\n\nIdea building (count)\n40\n0\n8\n13\n32\n37\n\nIdea building per minute\n1.38\n0\n0.29\n0.62\n1.28\n1.16\n\nTABLE 5 | Number of arguments by group member.\n\nGroup\nStudent\nWeek 2\nWeek 6\n\nLow\nJordan\n23\n20\n\nRyan\n14\n16\n\nTaylor\n2\n3\n\nPeyton\n30\n11\n\nAli\n33\nAbsent\n\nHigh\nCameron\n7\n14\n\nElliot\n4\n36\n\nHarper\n6\n28\n\nJaymie\n4\n29\n\nParker\n7\n20\n\nSpencer\n5\nAbsent",
+          "metadata": {
+            "document_id": "P08",
+            "document_name": "fpsyg-11-587058.pdf",
+            "skill_id": "SK1",
+            "component_ids": [
+              "C3"
+            ],
+            "section": "Social Dynamics",
+            "page_start": 10,
+            "page_end": 10,
+            "token_count": 331
+          },
+          "rank": 2,
+          "original_rank": 3,
+          "rerank_score": 0.60542583
+        },
+        {
+          "chunk_id": "P07_CH012",
+          "text": "1. Discuss things together. That means:\n• ask everyone for their opinion,\n• ask for reasons why,\n• listen to people.\n2. Be prepared to change your mind.\n3. Think before you speak.\n4. Respect other people's ideas—don't just use your own.\n5. Share all the ideas and information you have.\n6. Make sure the group agrees after talking.\n\nThe TRAC programme included some computer-based group activities designed to elicit\n\nand support children's use of talk for joint reasoning. Some of these used commercial\nsoftware while other software was specially designed by one of the authors (Wegerif)\nwith content based on the science and citizenship curricula for Year 5 children in English\nschools. (The Tracks software, which figures in Sequence 1, is an example. See Wegerif\net al., 1998 for more information.)",
+          "metadata": {
+            "document_id": "P07",
+            "document_name": "ChildrensTalkandtheDevelopmentofReasoningintheClassroom.pdf",
+            "skill_id": "SK1",
+            "component_ids": [
+              "C3"
+            ],
+            "section": "Class 5D's Ground Rules for Talk",
+            "page_start": 6,
+            "page_end": 7,
+            "token_count": 178
+          },
+          "rank": 3,
+          "original_rank": 1,
+          "rerank_score": 0.5979366
+        }
+      ],
+      "original_chunk_ids": [
+        "P07_CH012",
+        "P07_CH006",
+        "P08_CH033",
+        "P07_CH017",
+        "P07_CH011"
+      ],
+      "original_top_k": 5,
+      "rerank_query": "Target Age Group:\nChildren aged 9–12 years.\n\nRetrieval Objective:\nRetrieve relevant, scientifically grounded, and practically applicable research knowledge to support the generation of an age-appropriate educational story and assessment question aligned with the selected component, learning objective, assessment objective, and difficulty level.\n\nThe retrieved knowledge should support:\n\n- Age-appropriate cognitive and social development.\n- Effective teaching and learning strategies for the selected component.\n- Educational story and scenario design.\n- Assessment question design.\n- Appropriate scaffolding, social cues, and reasoning demands according to the assigned difficulty level.\n- Psychological and developmental considerations relevant to the target age group.\nSkill: Respecting Others' Opinions\nComponent: Respectful Listening and Disagreement\nLearning Objective: Develop active listening skills and learn to express disagreement respectfully without insulting or dismissing others.\nAssessment Objective: Can the child identify or describe an appropriate and respectful way to respond to someone who expresses a different opinion?\nDifficulty Level: Advanced",
+      "reranker_model": "rerank-v4.0-fast"
+    }
+  ],
+  "source_sha256": {
+    "data/results/exp_05_gte_dense.json": "bf19365a62a60a1b36c9abd4b6d337835366d5bad713e1fcd2c3711c2e19b4fa",
+    "data/processed/chunks.json": "9b9775104e6b73c4d7456caac092b3824d86fe225964974e1c8fc5e066f1266a",
+    "data/rag_evaluation_queries.json": "1b8d4bfba50d4dfbefeba8187c62ba36143abddbbcddaf323c711be3f8513bf9"
+  },
+  "original_top_k": 5,
+  "reranker_model": "rerank-v4.0-fast",
+  "reranking_query_version": "educational-v1",
+  "candidate_file_sha256": "26f3b275f760a7e4dd410b6fd04d4ee37109023037ffb0c1650615c6fec77d7a"
+}

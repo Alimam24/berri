@@ -15,7 +15,7 @@ The base stack starts PostgreSQL, Central and its worker. It needs no Path 2 tok
 
 ## Connect your service
 
-Put each implementation, its Dockerfile, tests and Path-specific OpenAPI file under [services/path-1](services/path-1/README.md) or [services/path-3](services/path-3/README.md). Run your service independently during development. For a service listening on the Windows host, set its URL as seen from Docker Desktop, for example `PATH_1_BASE_URL=http://host.docker.internal:8001` or `PATH_3_BASE_URL=http://host.docker.internal:8003`. If your service is in a Compose override on the root stack's `paths` network, use its Compose service name and container port. Use the base URL without a `/v1` suffix.
+See the [Path 1 setup and handoff](services/path-1/README.md) and its [OpenAPI contract](services/path-1/contracts/path-1.openapi.yaml). The Path 3 implementation belongs under [services/path-3](services/path-3/README.md). Run your service independently during development. For a service listening on the Windows host, set its URL as seen from Docker Desktop, for example `PATH_1_BASE_URL=http://host.docker.internal:8001` or `PATH_3_BASE_URL=http://host.docker.internal:8003`. If your service is in a Compose override on the root stack's `paths` network, use its Compose service name and container port. Use the base URL without a `/v1` suffix.
 
 Set the matching `PATH_1_SERVICE_TOKEN` or `PATH_3_SERVICE_TOKEN` in Central's `.env`, and configure the same value in your service. Give each service a distinct token. Recreate Central and its worker after changing these values.
 

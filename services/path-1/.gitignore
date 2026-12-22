@@ -1,0 +1,15 @@
+.venv/
+.env
+.env.*
+!.env.example
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.uv-cache/
+.tmp/
+*.log
+*.sqlite*
+# Review redistribution rights before publishing the local research archive.
+research/rag/data/
+local/
+models/

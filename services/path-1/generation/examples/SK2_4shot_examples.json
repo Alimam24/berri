@@ -1,0 +1,722 @@
+[
+  {
+    "skill_id": "SK2",
+    "component_id": "C1",
+    "difficulty_level": "True Beginner",
+    "label": "New (proposed)",
+    "reference_story": "Ella and Noah were making a paper garden together. Noah cut out flowers while Ella picked up the last green sheet. Ella wanted to make a bookmark, but their garden still needed leaves. “I'll use it for our garden because we both want to finish it,” Ella said. She cut out leaves, and Noah placed them beside the flowers. The following day, they started a paper pond together. Noah had the only blue sheet left. Their pond still needed water, but Noah wanted to make a paper boat for himself.",
+    "reference_assessment_question": "What should Noah do with the blue sheet, and why?",
+    "difficulty_explanation": {
+      "situation_complexity": "One obvious choice between a personal craft and the shared pond.",
+      "social_cues": "The missing material, shared task and personal preference are directly stated.",
+      "educational_guidance": "Ella explicitly connects her choice to their shared goal.",
+      "transfer_of_learning": "A paper pond mirrors the garden with a different material and an unresolved choice.",
+      "reasoning_requirements": "Choose a suitable use of the paper and connect it to completing the pond."
+    }
+  },
+  {
+    "skill_id": "SK2",
+    "component_id": "C1",
+    "difficulty_level": "True Beginner",
+    "label": "New (proposed)",
+    "reference_story": "Maya and Leo wanted to finish their little beanbag game by landing a beanbag in each of four hoops. Leo liked throwing into the nearest hoop again and again. The last hoop was still empty. “I'll aim for that one now, so we can finish our game together,” Leo said. Maya passed him a beanbag, and they reached their goal. The next morning, they tried to find one object of each color for a collection. Maya loved finding blue things. They already had blue, but they still needed something yellow.",
+    "reference_assessment_question": "What should Maya look for next, and why?",
+    "difficulty_explanation": {
+      "situation_complexity": "One obvious choice between a favorite color and completing the shared collection.",
+      "social_cues": "The collection goal, missing color and personal preference are directly stated.",
+      "educational_guidance": "Leo explicitly connects changing his choice to finishing their shared game.",
+      "transfer_of_learning": "The collection introduces another simple choice between repeating a favorite activity and completing a shared set.",
+      "reasoning_requirements": "Choose an action and explain its connection to the shared collection goal."
+    }
+  },
+  {
+    "skill_id": "SK2",
+    "component_id": "C1",
+    "difficulty_level": "True Beginner",
+    "label": "New (proposed)",
+    "reference_story": "Amir and Sophie were building a toy road together. Amir had the last two straight pieces and wanted to make a tiny road of his own. Their big road still had a gap. “Our cars need one road that joins up,” Amir said. He filled the gap with his pieces. Sophie joined the ends, and they rolled their cars across. Later, they built a toy railway. Sophie had the last curved track piece. Their railway had an open corner, but she wanted to use the piece for a separate little track.",
+    "reference_assessment_question": "What should Sophie do with the track piece, and why?",
+    "difficulty_explanation": {
+      "situation_complexity": "One obvious choice between a separate track and completing the shared railway.",
+      "social_cues": "The open corner and Sophie's preference are clearly visible and stated.",
+      "educational_guidance": "Amir demonstrates and directly explains the shared outcome.",
+      "transfer_of_learning": "The new railway challenge closely mirrors the road without resolving it.",
+      "reasoning_requirements": "Select a use for the piece and explain its link to their railway."
+    }
+  },
+  {
+    "skill_id": "SK2",
+    "component_id": "C1",
+    "difficulty_level": "True Beginner",
+    "label": "New (proposed)",
+    "reference_story": "Lina and Omar wanted to make a matching picture from their stamps. Omar liked the star stamp and wanted to keep using it on his own notebook. Their shared picture still needed stars. “Let's finish our picture first, so we can enjoy it together,” he said. He stamped the stars, and Lina filled the sky with moons. Later, they decided to make a matching pair of paper flags. Lina had the only red marker. The marker had just enough ink for the red stripes on both flags, but she wanted to use it for her own drawing.",
+    "reference_assessment_question": "What should Lina do with the red marker, and why?",
+    "difficulty_explanation": {
+      "situation_complexity": "One simple choice about using limited ink for a personal drawing or the shared flags.",
+      "social_cues": "The limited ink, required stripes and individual drawing preference are explicit.",
+      "educational_guidance": "Omar directly connects the chosen action with the shared goal.",
+      "transfer_of_learning": "The flags introduce a closely related but fresh resource decision.",
+      "reasoning_requirements": "Identify an action that supports the flags and explain the shared benefit."
+    }
+  },
+  {
+    "skill_id": "SK2",
+    "component_id": "C1",
+    "difficulty_level": "Beginner",
+    "label": "New (proposed)",
+    "reference_story": "Nora and Ben were making a picture with leaves and flowers. Ben wanted to add a shiny border, but the center of their picture was still empty. He put the flowers in the center while Nora arranged the leaves. They finished the picture and had time for a little border too. When the picture was finished, they started a paper town. Nora liked drawing fancy windows. Their town still needed a road between its two buildings. Only a narrow strip of blank paper remained, and Nora was already sketching a window on it.",
+    "reference_assessment_question": "What should Nora do next, and why?",
+    "difficulty_explanation": {
+      "situation_complexity": "A straightforward shared design choice includes limited space.",
+      "social_cues": "The missing road is explicit; the cost of using the strip for a window is easy to infer.",
+      "educational_guidance": "Ben prioritizes the unfinished center naturally, with a successful shared result.",
+      "transfer_of_learning": "The new task involves a connected town rather than filling a picture.",
+      "reasoning_requirements": "Infer how the remaining paper could support the town and explain the choice."
+    }
+  },
+  {
+    "skill_id": "SK2",
+    "component_id": "C1",
+    "difficulty_level": "Beginner",
+    "label": "New (proposed)",
+    "reference_story": "Zoe and Eli were creating a short dance together. Zoe wanted to practice her favorite spin again. Eli had the opening steps ready, but their dance still had no ending. Zoe tried a few ending steps with Eli until they could perform the whole dance. Then she practiced her spin once more. Later, they made a short song using a small drum and a bell. Eli enjoyed making fast drum sounds. They had a beginning and a middle, but the song still needed a final beat. Practice time was nearly over.",
+    "reference_assessment_question": "What should Eli do before practice ends, and why?",
+    "difficulty_explanation": {
+      "situation_complexity": "One shared completion goal with a time limit and a preferred activity.",
+      "social_cues": "The unfinished song and Eli's preference are mostly explicit.",
+      "educational_guidance": "Zoe naturally completes the dance before returning to her favorite move.",
+      "transfer_of_learning": "The song is a different creative performance with a comparable unfinished ending.",
+      "reasoning_requirements": "Infer a useful priority and relate it to completing their song."
+    }
+  },
+  {
+    "skill_id": "SK2",
+    "component_id": "C1",
+    "difficulty_level": "Beginner",
+    "label": "New (proposed)",
+    "reference_story": "Hana and Adam were preparing a picnic snack to enjoy together. Adam liked making neat rows of crackers, but their fruit was still in its box. He set out the fruit while Hana filled their cups. They had everything ready, and Adam straightened the crackers afterward. When they finished eating, they planned a short exercise game with three movements. Hana wanted to repeat her favorite stretch. Adam had tried the first two movements with her, but they had not practiced the third. Only a few minutes of play time remained.",
+    "reference_assessment_question": "What should Hana do next, and why?",
+    "difficulty_explanation": {
+      "situation_complexity": "A simple shared completion goal has the additional constraint of limited play time.",
+      "social_cues": "The third movement is explicitly unfinished; its priority over repeating a favorite stretch is easy to infer.",
+      "educational_guidance": "Adam naturally attends to the shared picnic setup before returning to his preferred detail.",
+      "transfer_of_learning": "The final challenge changes from preparing a snack to completing a practice sequence.",
+      "reasoning_requirements": "Infer an appropriate priority and explain how it helps them complete their shared game."
+    }
+  },
+  {
+    "skill_id": "SK2",
+    "component_id": "C1",
+    "difficulty_level": "Beginner",
+    "label": "New (proposed)",
+    "reference_story": "Milo and Sara were putting together a cardboard house for their toy animals. Milo wanted to paint the roof purple. Sara had joined the walls, but the roof was still loose. Milo used the remaining tape to attach it. They placed the house on the shelf without the roof falling off. For their next model, they began making a cardboard garage for their toy cars. Sara wanted to add a bright paper flag. They had one strip of tape left, and the garage door was not attached to its frame.",
+    "reference_assessment_question": "How should Sara use the remaining tape, and why?",
+    "difficulty_explanation": {
+      "situation_complexity": "One resource choice with the added detail of an unattached door.",
+      "social_cues": "The remaining tape, desired flag and unfinished garage are stated.",
+      "educational_guidance": "Milo demonstrates prioritizing a working shared object through his action.",
+      "transfer_of_learning": "The garage introduces a new functional feature and preferred decoration.",
+      "reasoning_requirements": "Infer a suitable priority for the tape and explain the shared result."
+    }
+  },
+  {
+    "skill_id": "SK2",
+    "component_id": "C1",
+    "difficulty_level": "Intermediate",
+    "label": "New (proposed)",
+    "reference_story": "Iris and Finn were drawing a maze that they wanted to solve together. Finn enjoyed adding secret corners, but Iris traced their planned route and stopped at a wall. Finn erased a decorative corner and made an opening. Their route now reached the center. The pair then set up a beanbag game they hoped to finish together by landing a beanbag in every hoop from a marked line. Iris liked long throws and placed the last hoop far from the line. Finn aimed twice, but both beanbags landed just short of the hoop.",
+    "reference_assessment_question": "What could Iris change about the course, and why?",
+    "difficulty_explanation": {
+      "situation_complexity": "The shared course, the throwing line, Iris’s preferred long throws and Finn’s attempts interact.",
+      "social_cues": "The two short throws indirectly indicate a mismatch between the hoop layout and the shared course goal.",
+      "educational_guidance": "Finn makes the route usable through action with no explicit social lesson.",
+      "transfer_of_learning": "The new context is a physical game governed by a boundary rather than a drawn maze.",
+      "reasoning_requirements": "Connect the throwing line and unsuccessful throws to a change that helps both complete the course."
+    }
+  },
+  {
+    "skill_id": "SK2",
+    "component_id": "C1",
+    "difficulty_level": "Intermediate",
+    "label": "New (proposed)",
+    "reference_story": "Ava and Sam were designing a picture puzzle. Ava liked using pale colors, but Sam held two pieces together and could barely see where the lines met. Ava darkened the lines, keeping the soft colors inside each shape. They could now fit the pieces together. Later, they started making a word game for themselves. Sam liked writing tiny letters so that more words would fit on each card. Ava held a sample card close to her face, then moved it back. They still had blank cards for the game.",
+    "reference_assessment_question": "What could Sam do when making the remaining cards, and why?",
+    "difficulty_explanation": {
+      "situation_complexity": "Readability, preferred design and the shared game interact.",
+      "social_cues": "Ava's movements signal that the small letters are difficult to read.",
+      "educational_guidance": "Ava adapts her puzzle design with little explanation and keeps part of her preference.",
+      "transfer_of_learning": "A word game requires transferring the principle from visual puzzle lines to lettering.",
+      "reasoning_requirements": "Connect the reading clue with a practical design change and the shared use of the cards."
+    }
+  },
+  {
+    "skill_id": "SK2",
+    "component_id": "C1",
+    "difficulty_level": "Intermediate",
+    "label": "New (proposed)",
+    "reference_story": "Jude and Layla were making a small marble maze from cardboard. Jude liked tall walls that made the maze look like a castle. Layla rolled a marble into a narrow turn, where it stopped. Jude moved a wall a little farther away. The marble reached the finish, and they added castle shapes outside the path. Once the maze was finished, they began recording sounds for a game where they would guess both sounds in each clip. Layla enjoyed making loud drumbeats. Jude played back a sample with a soft bell sound under the drum, but the bell could hardly be heard.",
+    "reference_assessment_question": "What could Layla do with the sounds, and why?",
+    "difficulty_explanation": {
+      "situation_complexity": "The recording combines sound balance, a preferred sound and the goal of identifying both sounds.",
+      "social_cues": "The faint bell reveals a functional problem without anyone stating the solution.",
+      "educational_guidance": "Jude makes a practical adjustment and preserves the decorative idea elsewhere.",
+      "transfer_of_learning": "An audio guessing game transfers the principle from physical space to sound.",
+      "reasoning_requirements": "Connect the overlapping sounds to a usable guessing game and propose an adjustment."
+    }
+  },
+  {
+    "skill_id": "SK2",
+    "component_id": "C1",
+    "difficulty_level": "Intermediate",
+    "label": "New (proposed)",
+    "reference_story": "Tara and Rami wanted to read a short comic aloud together, taking turns at each page. Tara loved using funny voices, but Rami kept losing his place when she added extra lines. Tara kept the voices and followed the printed words. They read through to the ending. That afternoon, they planned to finish a two-person picture hunt before snack time. Rami liked stopping to study each drawing in the book. Tara had found most of their listed pictures. She tapped the two empty boxes on their list as Rami turned back to his favorite page.",
+    "reference_assessment_question": "What could Rami do next, and why?",
+    "difficulty_explanation": {
+      "situation_complexity": "The shared hunt, remaining pictures, time available and Rami’s interest in one page interact.",
+      "social_cues": "Tara’s gesture at the empty boxes indirectly draws attention to their unfinished goal.",
+      "educational_guidance": "Tara adjusts a personal preference while maintaining the shared reading activity.",
+      "transfer_of_learning": "The picture hunt requires applying the same goal-focused principle to time and attention rather than extra dialogue.",
+      "reasoning_requirements": "Connect the list, timing and personal interest to an action that supports finishing the hunt."
+    }
+  },
+  {
+    "skill_id": "SK2",
+    "component_id": "C1",
+    "difficulty_level": "Advanced",
+    "label": "New (proposed)",
+    "reference_story": "Nina and Theo were arranging a small display of their shell collection. Nina set her favorite large shell in the middle. Theo held up their narrow title card, then turned it sideways beside the crowded space. Nina moved the shell to one edge and slid the title into view. Their display had a clear title and room for the shell. For their next project, they planned a two-person puppet show. Theo loved a bright cardboard sun that filled most of their little stage. Nina tried moving her puppet past it and stopped halfway through the scene.",
+    "reference_assessment_question": "How could Theo prepare the stage, and why?",
+    "difficulty_explanation": {
+      "situation_complexity": "The challenge balances a cherished decoration with the functioning of a shared performance.",
+      "social_cues": "The blocked puppet movement and Theo's attachment must be interpreted together.",
+      "educational_guidance": "Nina rearranges the display without explicitly explaining the social principle.",
+      "transfer_of_learning": "A performance stage requires independent application beyond arranging a collection.",
+      "reasoning_requirements": "Infer the staging constraint, preserve the shared performance goal and justify a suitable adaptation."
+    }
+  },
+  {
+    "skill_id": "SK2",
+    "component_id": "C1",
+    "difficulty_level": "Advanced",
+    "label": "New (proposed)",
+    "reference_story": "Aria and Max were making a kite-shaped wall hanging. Aria liked a long paper tail, but Max held the hanging against their small display board and the tail folded under. Aria looped the paper into shorter curls along the sides. The shape fit, and its colorful tail still showed. Later, they worked on a two-person rhythm piece. Max had practiced a long drum solo and smiled whenever he reached its last beat. Aria tapped the table during a pause, then stopped when the drum started again. Their piece was meant to include both instruments.",
+    "reference_assessment_question": "What could Max do with his drum part, and why?",
+    "difficulty_explanation": {
+      "situation_complexity": "Personal effort and pride interact with limited room for both musical contributions.",
+      "social_cues": "Aria's interrupted tapping suggests the drum part leaves little space for her instrument.",
+      "educational_guidance": "Aria models a flexible adjustment without an explicit explanation.",
+      "transfer_of_learning": "The new musical collaboration is independent of the earlier visual design.",
+      "reasoning_requirements": "Interpret both motives and the shared musical goal, then explain an appropriate change."
+    }
+  },
+  {
+    "skill_id": "SK2",
+    "component_id": "C1",
+    "difficulty_level": "Advanced",
+    "label": "New (proposed)",
+    "reference_story": "Leila and Kai were making a twenty-second recording of their instruments together. Kai liked his long drum opening. Leila held her bell ready, then lowered it when their time ran out. Kai shortened his opening and recorded it again. The bell could now be heard at the end. On another day, they planned to make a short photo story together. Leila had spent ages setting up her favorite toy scene. Kai laid their plan for three scenes beside her and looked at the clock. Only the first photo was ready.",
+    "reference_assessment_question": "What could Leila do next, and why?",
+    "difficulty_explanation": {
+      "situation_complexity": "Leila’s investment in a scene, the planned sequence and the limited time create a subtle priority choice.",
+      "social_cues": "Kai’s glance, the plan and the single finished photo indirectly indicate that the shared story is at risk of remaining incomplete.",
+      "educational_guidance": "Kai changes the length of his valued contribution through action rather than explaining a rule.",
+      "transfer_of_learning": "A photo story requires transferring the shared-goal principle from recording length to managing creative time.",
+      "reasoning_requirements": "Interpret the competing priorities and justify a proportionate action supporting completion of the shared photo story."
+    }
+  },
+  {
+    "skill_id": "SK2",
+    "component_id": "C1",
+    "difficulty_level": "Advanced",
+    "label": "New (proposed)",
+    "reference_story": "Rosa and Dani were building a cardboard train station. Rosa had made a wide ticket booth with neat little stripes. Dani placed their two toy trains beside it, but one train could not reach the platform. Rosa folded the booth's sides inward. The booth stayed in the station, and both tracks remained open. The following afternoon, they planned a guessing game with drawings. Dani loved adding tiny details to each picture and had spent most of their practice time on one drawing. Rosa set the unused blank cards beside the finished one. Their game needed several different pictures.",
+    "reference_assessment_question": "What could Dani do next, and why?",
+    "difficulty_explanation": {
+      "situation_complexity": "Quality preferences, available practice time and the need for several usable cards interact.",
+      "social_cues": "The contrast between one detailed card and the unused cards conveys the problem.",
+      "educational_guidance": "Rosa demonstrates adapting a valued feature through action alone.",
+      "transfer_of_learning": "A time-based drawing game requires a new application beyond physical layout.",
+      "reasoning_requirements": "Interpret the tradeoff between detail and enough playable cards, then justify a group-focused action."
+    }
+  },
+  {
+    "skill_id": "SK2",
+    "component_id": "C2",
+    "difficulty_level": "True Beginner",
+    "label": "New (proposed)",
+    "reference_story": "Mia and Jack were making a poster about garden birds. Mia's job was to draw the birds, and Jack's job was to write their names. Jack felt like doodling in his notebook instead. “If I leave my job, our poster won't have any names,” he said. He wrote the labels while Mia finished the drawings. Later, they started a poster about trees. Jack's job was to draw the trees, and Mia's job was to write the names. Mia finished a small doodle, but her tree labels were still unwritten.",
+    "reference_assessment_question": "What should Mia do about her job on the tree poster?",
+    "difficulty_explanation": {
+      "situation_complexity": "One obvious unfinished assigned task.",
+      "social_cues": "Both roles and the unfinished labels are explicitly stated.",
+      "educational_guidance": "Jack explains the effect of leaving his own job and completes it.",
+      "transfer_of_learning": "A second labeled poster swaps the children's roles.",
+      "reasoning_requirements": "Directly apply responsibility for one's assigned work."
+    }
+  },
+  {
+    "skill_id": "SK2",
+    "component_id": "C2",
+    "difficulty_level": "True Beginner",
+    "label": "New (proposed)",
+    "reference_story": "Owen and Lily were getting ready for a game of catch. Owen had agreed to bring the soft ball, and Lily had agreed to mark the throwing line. Lily wanted to start throwing right away. “The line is my part. We need it before we begin,” she said. She laid down the markers, and Owen brought the ball. After the game, they agreed to put everything away together. Lily collected the ball as planned. Owen's job was to collect the markers. He sat on the bench while the markers were still on the ground.",
+    "reference_assessment_question": "What should Owen do about his job?",
+    "difficulty_explanation": {
+      "situation_complexity": "One clearly assigned contribution remains unfinished after the game.",
+      "social_cues": "Both responsibilities and the markers left on the ground are directly stated.",
+      "educational_guidance": "Lily names her responsibility, explains its value and carries it out.",
+      "transfer_of_learning": "Putting the game away closely mirrors preparing it but involves a different responsibility.",
+      "reasoning_requirements": "Directly identify an appropriate action to fulfill Owen’s assigned responsibility."
+    }
+  },
+  {
+    "skill_id": "SK2",
+    "component_id": "C2",
+    "difficulty_level": "True Beginner",
+    "label": "New (proposed)",
+    "reference_story": "Nadia and Tom were putting their art supplies into two boxes after painting together. Nadia's job was to put away the brushes, and Tom's job was to pack the pencils. Nadia wanted to look through their pictures again. She picked up the brushes instead. “I need to do my part so we can finish tidying,” she said. Tom packed the pencils, and their table became clear. The next day, they finished a puzzle together. Nadia had put the puzzle pieces in their box. Tom's job was to pack the picture cards, which were still on the rug.",
+    "reference_assessment_question": "What should Tom do about his assigned job?",
+    "difficulty_explanation": {
+      "situation_complexity": "A single clear cleaning responsibility remains incomplete.",
+      "social_cues": "Both tasks and Tom's remaining work are explicit.",
+      "educational_guidance": "Nadia clearly explains and carries out her own part.",
+      "transfer_of_learning": "Tidying a puzzle closely resembles tidying art supplies but uses different objects.",
+      "reasoning_requirements": "Directly describe how Tom can fulfill his job."
+    }
+  },
+  {
+    "skill_id": "SK2",
+    "component_id": "C2",
+    "difficulty_level": "True Beginner",
+    "label": "New (proposed)",
+    "reference_story": "Evan and Rana were preparing a card game they had made. Evan's job was to draw shapes, and Rana's job was to cut out the cards. Rana had a few cards left to cut. “I'll finish my cutting so our game has all its cards,” she said. She cut them out while Evan completed his shapes. Their game was ready. Later, they made a number game. Rana drew all the squares they needed. Evan's job was to write a number inside each square. The squares were still blank when he put down his pencil.",
+    "reference_assessment_question": "What should Evan do with his part of the number game?",
+    "difficulty_explanation": {
+      "situation_complexity": "One clear assigned contribution is unfinished.",
+      "social_cues": "The jobs and blank squares are direct clues.",
+      "educational_guidance": "Rana explicitly connects finishing her part to readiness of the game.",
+      "transfer_of_learning": "A different homemade game requires the same responsibility skill.",
+      "reasoning_requirements": "Describe how Evan should complete his assigned task."
+    }
+  },
+  {
+    "skill_id": "SK2",
+    "component_id": "C2",
+    "difficulty_level": "Beginner",
+    "label": "New (proposed)",
+    "reference_story": "Isabel and Rayan were getting a snack table ready for themselves. Isabel had agreed to set out cups, and Rayan had agreed to bring two napkins. Rayan noticed he had brought only one. He fetched another while Isabel set down the cups. They sat down at their finished table. After their snack, Isabel agreed to carry the dishes to the counter while Rayan wiped the table. Rayan had already picked up the cloth. Isabel had carried one dish over, but the second dish was still beside her seat.",
+    "reference_assessment_question": "What should Isabel do next?",
+    "difficulty_explanation": {
+      "situation_complexity": "A simple responsibility includes one completed step and one remaining step.",
+      "social_cues": "The assigned roles and remaining dish are explicit; the partial completion is easy to interpret.",
+      "educational_guidance": "Rayan naturally completes his own missing contribution before they eat.",
+      "transfer_of_learning": "The new situation is clearing the table rather than preparing it and requires finishing a partly completed task.",
+      "reasoning_requirements": "Infer the next action from Isabel’s responsibility and the dish left behind."
+    }
+  },
+  {
+    "skill_id": "SK2",
+    "component_id": "C2",
+    "difficulty_level": "Beginner",
+    "label": "New (proposed)",
+    "reference_story": "Sami and Chloe were making a small picture dictionary. Sami had agreed to draw the pictures, and Chloe had agreed to write the words. Chloe noticed one word was missing. She checked the picture, wrote its name, and closed the finished book with Sami. Using their book for a new activity, they made a set of animal cards. Chloe had drawn the animals, and Sami was responsible for adding their names. He had written all but one. He could not remember how to spell the last name, but their picture dictionary lay open nearby.",
+    "reference_assessment_question": "What could Sami do about the last animal card?",
+    "difficulty_explanation": {
+      "situation_complexity": "An unfinished assigned task includes a manageable spelling difficulty.",
+      "social_cues": "The missing label and available dictionary are explicit clues.",
+      "educational_guidance": "Chloe completes her contribution through a natural action.",
+      "transfer_of_learning": "The card task includes a new obstacle that was absent from the dictionary task.",
+      "reasoning_requirements": "Infer how Sami can use available information or seek help while completing his own work."
+    }
+  },
+  {
+    "skill_id": "SK2",
+    "component_id": "C2",
+    "difficulty_level": "Beginner",
+    "label": "New (proposed)",
+    "reference_story": "Yara and Felix were making bookmarks to keep in a shared reading box. Yara had agreed to cut the card, and Felix had agreed to draw the designs. Felix finished his last design before closing his marker. Yara placed their finished bookmarks into the box. Later, they made little page markers. Felix had drawn the shapes, and Yara was responsible for cutting them out. She had cut most of them when her scissors began to stick. A working pair lay beside the spare paper on their table.",
+    "reference_assessment_question": "What should Yara do about the page markers she still needs to cut?",
+    "difficulty_explanation": {
+      "situation_complexity": "A single responsibility has a simple tool problem.",
+      "social_cues": "The unfinished shapes and available replacement scissors are explicit.",
+      "educational_guidance": "Felix follows through with his work without explaining a general rule.",
+      "transfer_of_learning": "Cutting page markers requires handling an additional obstacle.",
+      "reasoning_requirements": "Apply individual responsibility by finding a suitable way to finish cutting."
+    }
+  },
+  {
+    "skill_id": "SK2",
+    "component_id": "C2",
+    "difficulty_level": "Beginner",
+    "label": "New (proposed)",
+    "reference_story": "Mina and Alex were planning a short nature walk together. Mina had agreed to bring their notebook, and Alex had agreed to choose three things to look for. Alex chose the last item before they set off, and Mina slipped the notebook into her bag. During the walk they made a new plan. Alex would look for interesting leaves, and Mina would record what they found. Alex pointed out a leaf with a zigzag edge. Mina had written down their first two finds, but she was busy looking at a bright stone.",
+    "reference_assessment_question": "What should Mina do now?",
+    "difficulty_explanation": {
+      "situation_complexity": "A straightforward assigned recording task includes an appealing distraction.",
+      "social_cues": "Alex’s discovery and Mina’s recording role are clear, while her attention has moved elsewhere.",
+      "educational_guidance": "Alex follows through on his planning responsibility in an ordinary interaction.",
+      "transfer_of_learning": "The new task requires keeping a record during the walk instead of preparing a list before it.",
+      "reasoning_requirements": "Infer the unfinished contribution from the agreed roles and the newly found leaf."
+    }
+  },
+  {
+    "skill_id": "SK2",
+    "component_id": "C2",
+    "difficulty_level": "Intermediate",
+    "label": "New (proposed)",
+    "reference_story": "Hugo and Nour were making a small maze game. Hugo had agreed to draw the paths, and Nour had agreed to mark the start and finish. Nour noticed the finish circle was missing. She drew it, and Hugo tried the route from beginning to end. That evening they put together a picture book. Nour finished the drawings, and Hugo was responsible for putting the pages in order. He placed a cover on top of the stack and reached for the tape. Nour turned to page one. The next drawing showed page three, while page two lay under the cover.",
+    "reference_assessment_question": "What should Hugo do before putting the book together?",
+    "difficulty_explanation": {
+      "situation_complexity": "The assigned ordering task, the cover and the visible page numbers must be considered together.",
+      "social_cues": "The sequence of pages one and three and the misplaced page two show that the task is not yet complete.",
+      "educational_guidance": "Nour checks and completes her own contribution without a general lecture.",
+      "transfer_of_learning": "Book assembly requires applying individual responsibility in a new activity.",
+      "reasoning_requirements": "Connect the page-number clues with Hugo’s assigned contribution and describe an appropriate completion action."
+    }
+  },
+  {
+    "skill_id": "SK2",
+    "component_id": "C2",
+    "difficulty_level": "Intermediate",
+    "label": "New (proposed)",
+    "reference_story": "Amina and Miles were preparing a two-person puppet show. Amina had agreed to make the stage, and Miles had agreed to prepare the puppets. Miles noticed that one puppet had no handle. He attached a card strip and held up both puppets. Amina opened the stage curtains, and they practiced their scene. Later, they began making a sound story together. Miles had recorded the sound effects, and Amina had agreed to put the sound clips in order. When she pressed play, the ending sound came before the opening one.",
+    "reference_assessment_question": "What should Amina do with the sound clips?",
+    "difficulty_explanation": {
+      "situation_complexity": "An assigned sequence task requires interpreting an incorrect playback order.",
+      "social_cues": "The sounds playing out of order indirectly reveal incomplete work.",
+      "educational_guidance": "Miles checks and repairs his own contribution with no explicit rule.",
+      "transfer_of_learning": "Digital sound arrangement is a different context from making puppets.",
+      "reasoning_requirements": "Connect the playback problem to Amina's responsibility and propose a correction."
+    }
+  },
+  {
+    "skill_id": "SK2",
+    "component_id": "C2",
+    "difficulty_level": "Intermediate",
+    "label": "New (proposed)",
+    "reference_story": "Elena and Omar were creating a cardboard village. Elena had agreed to make the roofs, and Omar had agreed to make the walls. Omar set a finished wall beside the other pieces, noticed one gap, and made another panel. Elena fitted her roofs over their joined walls. Later, they were preparing a matching-card game. Omar had drawn the pictures, and Elena was responsible for checking that every picture had a pair. She spread the cards across the rug. Two cards showed a leaf, but the lone card showing a moon sat by itself.",
+    "reference_assessment_question": "What should Elena do before their card game begins?",
+    "difficulty_explanation": {
+      "situation_complexity": "Several card details must be connected to an assigned checking task.",
+      "social_cues": "The single moon card indicates the missing pair without naming the required response.",
+      "educational_guidance": "Omar identifies a gap and fulfills his own work through action.",
+      "transfer_of_learning": "A card-checking task transfers the responsibility principle beyond model building.",
+      "reasoning_requirements": "Recognize the incomplete pair-checking job and describe a suitable way to finish it."
+    }
+  },
+  {
+    "skill_id": "SK2",
+    "component_id": "C2",
+    "difficulty_level": "Intermediate",
+    "label": "New (proposed)",
+    "reference_story": "Tessa and Bilal were putting together a small display of paper flowers. Tessa had agreed to make the flowers, and Bilal had agreed to attach their labels. Bilal noticed one label still on the table and fixed it below the matching flower. Tessa stood the display upright. On another day, they made a trail map for a toy adventure. Bilal had drawn the trail, and Tessa had agreed to mark its stopping points. Tessa traced the route on their sample list. Her finger passed the pond on the map, but the pond had no marker.",
+    "reference_assessment_question": "What should Tessa do before their adventure starts?",
+    "difficulty_explanation": {
+      "situation_complexity": "The map, sample list and missing marker form interconnected details.",
+      "social_cues": "Tessa's tracing and the unmarked pond indirectly signal unfinished work.",
+      "educational_guidance": "Bilal completes the missed label in a natural sequence.",
+      "transfer_of_learning": "Checking a route's markers requires a new application beyond labeling flowers.",
+      "reasoning_requirements": "Link the unmarked stopping point to Tessa's assigned job and describe a correction."
+    }
+  },
+  {
+    "skill_id": "SK2",
+    "component_id": "C2",
+    "difficulty_level": "Advanced",
+    "label": "New (proposed)",
+    "reference_story": "Dalia and Mason were making a mini magazine. Dalia had agreed to arrange the pictures, and Mason had agreed to check the page numbers. Mason started admiring the cover, then noticed a repeated number. He checked his pages and handed the finished stack back to Dalia. The next day, they prepared a two-person puppet show. Dalia had agreed to put both puppets away after practice, while Mason would fold the stage. When practice ended, Dalia packed her favorite puppet and reached for their next game. Mason stood with the folded stage beside the other puppet, which was still on the table.",
+    "reference_assessment_question": "What should Dalia do next?",
+    "difficulty_explanation": {
+      "situation_complexity": "Dalia may view her own puppet as the end of her job, although her agreed contribution includes both puppets and Mason has a separate role.",
+      "social_cues": "The packed favorite puppet, the next game and Mason’s folded stage reveal the difference between perceived completion and the agreed responsibility.",
+      "educational_guidance": "Mason follows through on his own checking responsibility without explaining a social rule.",
+      "transfer_of_learning": "The challenge transfers responsibility from reviewing a magazine to following through after a performance.",
+      "reasoning_requirements": "Independently interpret the difference between partial completion and the full agreed task, without assuming Mason should take it over."
+    }
+  },
+  {
+    "skill_id": "SK2",
+    "component_id": "C2",
+    "difficulty_level": "Advanced",
+    "label": "New (proposed)",
+    "reference_story": "Zain and Ruby were preparing a short story to read together. Ruby had agreed to mark the places where they would switch readers. She liked drawing on the cover, but went back and finished marking the pages before Zain began reading. They reached the last page together. At the park, Zain agreed to record how many beanbags landed in the hoop each round while Ruby collected them. Two landed inside in the final round. Zain helped Ruby pack the equipment as well. Pleased with their tidy space, he reached for his bag. Ruby held out the tally card with the last round still blank.",
+    "reference_assessment_question": "What could Zain do now?",
+    "difficulty_explanation": {
+      "situation_complexity": "Zain has contributed extra practical help and seems ready to leave, but his original recording responsibility remains incomplete.",
+      "social_cues": "The packed equipment, Zain’s readiness to leave and Ruby’s gesture with the unfinished tally indicate the difference between extra help and completing an agreed role.",
+      "educational_guidance": "Ruby returns to her agreed reading preparation through action alone.",
+      "transfer_of_learning": "Recording game results requires independent transfer from preparing a reading activity to following through after a game.",
+      "reasoning_requirements": "Interpret the unfinished record and distinguish additional helpful actions from fulfilling the contribution Zain accepted."
+    }
+  },
+  {
+    "skill_id": "SK2",
+    "component_id": "C2",
+    "difficulty_level": "Advanced",
+    "label": "New (proposed)",
+    "reference_story": "Anya and Kareem were setting out a breakfast table for themselves. Kareem had agreed to fill both cups, and Anya had agreed to put out the plates. Kareem filled his cup, then returned to fill Anya’s before sitting down. Anya placed the plates beside them. After breakfast, they made a nature notebook together. Kareem would sketch their finds, and Anya would write a short note beside each picture. She enjoyed writing the first note and closed the notebook when Kareem finished his last sketch. Kareem opened the notebook to two pictures beside blank lines and slid it back toward her.",
+    "reference_assessment_question": "What could Anya do about the notebook?",
+    "difficulty_explanation": {
+      "situation_complexity": "Anya’s sense of having finished differs from the full agreed writing role; Kareem’s completed sketches create a clear counterpart.",
+      "social_cues": "Closing the notebook and Kareem’s quiet gesture toward the blank lines reveal an unfinished contribution without stating what to do.",
+      "educational_guidance": "Kareem completes both parts of his own agreed job through action without a direct explanation.",
+      "transfer_of_learning": "The notebook introduces a different shared activity and a responsibility that extends across several items.",
+      "reasoning_requirements": "Infer the scope of Anya’s original commitment and propose an action that fulfills it, rather than assuming Kareem must finish it."
+    }
+  },
+  {
+    "skill_id": "SK2",
+    "component_id": "C2",
+    "difficulty_level": "Advanced",
+    "label": "New (proposed)",
+    "reference_story": "Nico and Salma were preparing a music game together. Nico had agreed to choose the sounds, and Salma had agreed to label the cards. Salma finished the last label while Nico waited beside their sound cards. They started the game when both parts were ready. The following morning, they set up an adventure hunt. Nico agreed to read each clue aloud while Salma marked their finds on a map. After the first clue, Salma found a toy shell and marked it. She held out the next card. Nico was already searching near the rug. He looked up at Salma and waited.",
+    "reference_assessment_question": "What should Nico do next?",
+    "difficulty_explanation": {
+      "situation_complexity": "Nico’s eagerness to search changes his expectations of Salma, although their agreed roles remain in place.",
+      "social_cues": "Salma’s gesture with the next card and Nico’s early search indicate different expectations about who will read the next clue.",
+      "educational_guidance": "Salma completes her agreed labeling role without explaining a social rule.",
+      "transfer_of_learning": "The adventure hunt transfers the responsibility principle from preparing a game to keeping an agreed role throughout an activity.",
+      "reasoning_requirements": "Interpret the differing expectations and describe how Nico can follow through on his agreed reading role."
+    }
+  },
+  {
+    "skill_id": "SK2",
+    "component_id": "C3",
+    "difficulty_level": "True Beginner",
+    "label": "New (proposed)",
+    "reference_story": "Lara and Dylan were making a paper castle together. Lara was folding the towers, but she could not make the paper stand up. Dylan was making the gate. “I can show you a fold that will help,” he said. He showed her on a spare piece of paper and let her try. Lara folded her towers, and they joined the castle parts. Later, they started making paper houses. Dylan was folding his roof, but its two sides kept coming apart. “I can't get this fold to stay,” he told Lara.",
+    "reference_assessment_question": "How could Lara help Dylan with his roof?",
+    "difficulty_explanation": {
+      "situation_complexity": "One obvious difficulty with a teammate's part of a shared craft.",
+      "social_cues": "Dylan directly states what he finds difficult.",
+      "educational_guidance": "Dylan explicitly offers and demonstrates a helpful technique while Lara completes her own work.",
+      "transfer_of_learning": "The roof introduces a closely related folding difficulty with the roles reversed.",
+      "reasoning_requirements": "Directly describe appropriate support for Dylan's difficulty."
+    }
+  },
+  {
+    "skill_id": "SK2",
+    "component_id": "C3",
+    "difficulty_level": "True Beginner",
+    "label": "New (proposed)",
+    "reference_story": "Ali and Eva were making a guessing game together. Ali was drawing the pictures, and Eva was writing a clue for each one. Eva crossed out a clue and wanted to stop. “You got the first one done. You can try another,” Ali said. Eva tried again and finished her clue. They played their game together. The next afternoon, they were making a word riddle game. Eva chose the words, and Ali wrote the riddles. “I can’t think of my last riddle,” Ali said. He wanted to finish but had put down his pencil.",
+    "reference_assessment_question": "How could Eva help or encourage Ali?",
+    "difficulty_explanation": {
+      "situation_complexity": "One explicit difficulty affects a teammate’s contribution to a shared game.",
+      "social_cues": "Ali directly states his difficulty and the text states his wish to finish.",
+      "educational_guidance": "Ali explicitly encourages Eva to try again, without writing the clue for her.",
+      "transfer_of_learning": "Writing a word riddle closely mirrors writing a picture clue but uses a different game.",
+      "reasoning_requirements": "Describe a suitable form of encouragement or assistance for the stated difficulty."
+    }
+  },
+  {
+    "skill_id": "SK2",
+    "component_id": "C3",
+    "difficulty_level": "True Beginner",
+    "label": "New (proposed)",
+    "reference_story": "Ivy and Yusuf were making a pair of signs for their toy shop. Yusuf was writing the words, and Ivy was drawing pictures. Yusuf's marker ran dry before he could finish. “You can use my spare marker,” Ivy said. Yusuf took it and finished the words. They placed their signs beside the toy shelves. For their next pretend game, they started making tickets for a pretend train ride. Ivy was drawing the ticket numbers, but her pencil point broke. She told Yusuf she had no other pencil. Yusuf had two sharpened pencils beside his hand.",
+    "reference_assessment_question": "How could Yusuf support Ivy with her tickets?",
+    "difficulty_explanation": {
+      "situation_complexity": "One clear resource problem prevents a teammate from continuing.",
+      "social_cues": "Ivy states the need, and the spare pencils are visible.",
+      "educational_guidance": "Ivy directly offers a useful resource and lets Yusuf complete his own work.",
+      "transfer_of_learning": "The ticket task closely resembles the sign task with a different tool.",
+      "reasoning_requirements": "Describe a suitable resource-sharing action."
+    }
+  },
+  {
+    "skill_id": "SK2",
+    "component_id": "C3",
+    "difficulty_level": "True Beginner",
+    "label": "New (proposed)",
+    "reference_story": "Mira and Cole were practicing a short dance together. Cole knew his steps, but Mira kept mixing up hers. “It's okay to try again,” Cole said. “I'll count slowly while you practice.” He counted, and Mira tried her steps until she remembered them. They practiced the dance together. Later, they began learning a short clapping pattern. Cole could not remember his last two claps. “I keep getting this part wrong,” he told Mira. He looked ready to stop even though they still had time to practice.",
+    "reference_assessment_question": "How could Mira help or encourage Cole?",
+    "difficulty_explanation": {
+      "situation_complexity": "One straightforward practice difficulty creates a need for support.",
+      "social_cues": "Cole directly describes his problem and has time to try again.",
+      "educational_guidance": "Cole explicitly encourages Mira and provides practice support.",
+      "transfer_of_learning": "Clapping introduces a closely related but fresh practice challenge.",
+      "reasoning_requirements": "Describe a suitable way to support or encourage a struggling teammate."
+    }
+  },
+  {
+    "skill_id": "SK2",
+    "component_id": "C3",
+    "difficulty_level": "Beginner",
+    "label": "New (proposed)",
+    "reference_story": "Holly and Tariq were getting a board game ready to play. Tariq was sorting the playing pieces, and Holly was laying out the board. Tariq kept putting pieces in the wrong piles. Holly moved the picture guide closer, and Tariq finished sorting them. They began their game. Afterward, they started planning a short treasure hunt for two. Tariq had drawn their map, and Holly was reading the clue cards aloud. She stumbled over a long word and stopped. Tariq could read the word, and there was still time to practice the clues.",
+    "reference_assessment_question": "What could Tariq do to support Holly with the clues?",
+    "difficulty_explanation": {
+      "situation_complexity": "A simple reading difficulty includes a teammate who knows the word and time to practice.",
+      "social_cues": "Holly’s hesitation is visible and Tariq’s ability to help is clear.",
+      "educational_guidance": "Holly makes a useful reference available naturally while Tariq completes his own task.",
+      "transfer_of_learning": "The treasure hunt requires a different kind of support from sorting game pieces.",
+      "reasoning_requirements": "Infer a suitable response such as helping with the word or encouraging another attempt."
+    }
+  },
+  {
+    "skill_id": "SK2",
+    "component_id": "C3",
+    "difficulty_level": "Beginner",
+    "label": "New (proposed)",
+    "reference_story": "Jana and Oscar were preparing a short puppet scene. Jana was practicing her lines, and Oscar was practicing the puppet movements. Jana lost her place twice. Oscar pointed to the next line, and Jana tried the scene again. They reached the ending together. For their next performance, they began practicing a two-person song. Oscar could remember the tune but kept missing the start of his verse. Jana knew the song, and the words were written on a card beside her. They still had a few minutes to practice.",
+    "reference_assessment_question": "What could Jana do to support Oscar during practice?",
+    "difficulty_explanation": {
+      "situation_complexity": "A simple practice problem includes an available cue and time to try again.",
+      "social_cues": "Oscar's missed entrance and the word card are clear clues.",
+      "educational_guidance": "Oscar provides a natural prompt instead of taking over Jana's lines.",
+      "transfer_of_learning": "The new song requires a different type of practice cue.",
+      "reasoning_requirements": "Infer a helpful way to support Oscar without singing his part for him."
+    }
+  },
+  {
+    "skill_id": "SK2",
+    "component_id": "C3",
+    "difficulty_level": "Beginner",
+    "label": "New (proposed)",
+    "reference_story": "Reem and Lucas were making a set of picture cards together. Lucas was drawing the pictures, and Reem was writing the names. Lucas found it hard to draw a round shape. Reem placed a spare round lid near his paper and showed how it could be traced. Lucas drew his own shape, and they finished the cards. Later, they started making a toy town map. Reem was drawing straight streets, but her lines kept bending. Lucas had a ruler beside his finished picture of a park.",
+    "reference_assessment_question": "How could Lucas help Reem with her map?",
+    "difficulty_explanation": {
+      "situation_complexity": "A manageable drawing difficulty includes a useful available tool.",
+      "social_cues": "The bending lines and ruler are mostly explicit cues.",
+      "educational_guidance": "Reem models an appropriate tool use and leaves Lucas to complete his drawing.",
+      "transfer_of_learning": "The map requires a different tool and drawing skill.",
+      "reasoning_requirements": "Infer a suitable form of guidance or resource sharing."
+    }
+  },
+  {
+    "skill_id": "SK2",
+    "component_id": "C3",
+    "difficulty_level": "Beginner",
+    "label": "New (proposed)",
+    "reference_story": "Esme and Hassan were preparing a small music game together. Esme was making sounds, and Hassan was writing their names on cards. Hassan could not remember the name of one sound. Esme played it again and waited while he listened. Hassan recognized it and finished the card. For their next game, they made a picture matching game. Esme was checking which pictures belonged together. Two shapes looked almost the same, and she kept mixing them up. Hassan had finished sorting his own cards and could see a small difference between the shapes.",
+    "reference_assessment_question": "How could Hassan help Esme with the matching game?",
+    "difficulty_explanation": {
+      "situation_complexity": "One confusion has an additional useful clue available to the teammate.",
+      "social_cues": "The mix-up and Hassan's observation are clear.",
+      "educational_guidance": "Esme gives another opportunity to identify a sound rather than providing the answer.",
+      "transfer_of_learning": "The new picture task requires guidance through a visual difference instead of replaying audio.",
+      "reasoning_requirements": "Infer how Hassan could provide an appropriate clue or other useful help."
+    }
+  },
+  {
+    "skill_id": "SK2",
+    "component_id": "C3",
+    "difficulty_level": "Intermediate",
+    "label": "New (proposed)",
+    "reference_story": "Pia and Jamal were making a paper animal book. Pia drew the animals, and Jamal wrote their names. Jamal paused at one name and rubbed out the same letters twice. Pia opened their picture dictionary to the matching page and slid it nearer. Jamal checked the word and wrote it. On another day, they were building a toy garden. Jamal arranged the paths, and Pia made the flowers. Pia kept pressing her folded flower flat, then looked at a finished sample beside Jamal. The center of her flower would not stay raised.",
+    "reference_assessment_question": "What could Jamal do to support Pia with her flowers?",
+    "difficulty_explanation": {
+      "situation_complexity": "The teammate's repeated attempts and available example must be interpreted together.",
+      "social_cues": "Pia's actions and glance indirectly signal a need for guidance.",
+      "educational_guidance": "Pia makes a useful reference available without explaining a general helping rule.",
+      "transfer_of_learning": "A construction problem requires transfer from spelling support to practical guidance.",
+      "reasoning_requirements": "Connect the folding difficulty and sample to an appropriate supportive response."
+    }
+  },
+  {
+    "skill_id": "SK2",
+    "component_id": "C3",
+    "difficulty_level": "Intermediate",
+    "label": "New (proposed)",
+    "reference_story": "Luca and Amal were making a two-person rhythm piece. Luca played the drum, and Amal played the bell. Amal missed her first beat and stared at her hands. Luca tapped the opening rhythm more slowly, and Amal joined in. They played the piece together. Later, they were practicing a toy car obstacle game. Luca was trying his part of the route, but his car kept leaving a narrow curve. He put it back at the start without speaking. Amal had already tried the curve at a slower speed.",
+    "reference_assessment_question": "What could Amal do to support Luca during practice?",
+    "difficulty_explanation": {
+      "situation_complexity": "The route difficulty, repeated attempt and teammate's experience are interconnected.",
+      "social_cues": "Luca's silent restarts suggest he may benefit from support.",
+      "educational_guidance": "Luca naturally adjusts the rhythm to enable Amal's participation.",
+      "transfer_of_learning": "A toy car route transfers the principle from rhythm practice to a different skill.",
+      "reasoning_requirements": "Connect Luca's difficulty with Amal's experience and propose useful assistance or encouragement."
+    }
+  },
+  {
+    "skill_id": "SK2",
+    "component_id": "C3",
+    "difficulty_level": "Intermediate",
+    "label": "New (proposed)",
+    "reference_story": "Mona and Jasper were making a small recording of a poem using two voices. Jasper reached a line and paused each time he tried it. Mona pointed to the first word on their copy and waited while he read the line. Their recording reached the end. For their next activity, they planned a two-person movement routine. Jasper had learned the opening moves, and Mona was learning the second part. She practiced the turn three times, each time stopping before the final step. Jasper had practiced a similar turn while preparing his own moves.",
+    "reference_assessment_question": "How could Jasper support Mona with the routine?",
+    "difficulty_explanation": {
+      "situation_complexity": "The repeated attempts, unfinished move and Jasper’s related practice experience need to be considered together.",
+      "social_cues": "Mona’s repeated stops suggest difficulty even though she does not explicitly request help.",
+      "educational_guidance": "Mona provides a small cue and waits, without a direct explanation of the helping principle.",
+      "transfer_of_learning": "Movement practice requires applying supportive behavior in a different context from reading a poem.",
+      "reasoning_requirements": "Connect Mona’s difficulty with Jasper’s experience and describe suitable assistance or encouragement."
+    }
+  },
+  {
+    "skill_id": "SK2",
+    "component_id": "C3",
+    "difficulty_level": "Intermediate",
+    "label": "New (proposed)",
+    "reference_story": "Sana and Elliot were recording a short story together. Sana had written her lines, and Elliot was recording his sound effects. Elliot played the same clip twice and frowned at the loud tapping. Sana moved a soft cloth under the tapping block. Elliot tried again, and the sound became gentler. For their next project, they began making a small puppet show. Elliot had finished his puppet, and Sana was practicing moving hers behind the screen. The puppet's handle kept catching on the edge. Sana shifted her hand several times, then stopped at the same spot.",
+    "reference_assessment_question": "How could Elliot help Sana practice her puppet movements?",
+    "difficulty_explanation": {
+      "situation_complexity": "Repeated failed movement and the screen edge provide interconnected clues.",
+      "social_cues": "Sana's adjustments indirectly show where her difficulty lies.",
+      "educational_guidance": "Sana offers a practical change without a direct explanation of helping.",
+      "transfer_of_learning": "Puppet movement is a different context from sound recording.",
+      "reasoning_requirements": "Connect the caught handle to guidance, adjustment or another appropriate form of support."
+    }
+  },
+  {
+    "skill_id": "SK2",
+    "component_id": "C3",
+    "difficulty_level": "Advanced",
+    "label": "New (proposed)",
+    "reference_story": "Lena and Isaac were designing a picture puzzle. Isaac tried drawing a matching edge, erased it, and covered the paper with his hand. Lena placed a spare puzzle piece nearby and continued drawing her own pieces. Isaac looked at the sample and tried the edge again. Later, they were building a model town together. Lena had chosen to make the tiny doors herself. She smiled at the painted walls, but the door she held was wider than its opening. She put it beside two other bent doors and reached for another piece of card.",
+    "reference_assessment_question": "How could Isaac support Lena with the doors?",
+    "difficulty_explanation": {
+      "situation_complexity": "Lena's wish to make her own contribution and her repeated fitting problem interact.",
+      "social_cues": "The rejected doors and fresh card imply a difficulty she has not directly stated.",
+      "educational_guidance": "Lena offers a discreet reference without taking over or stating a lesson.",
+      "transfer_of_learning": "The model town calls for independent application beyond drawing puzzle edges.",
+      "reasoning_requirements": "Interpret Lena's wish to keep trying and suggest support suited to the fit problem."
+    }
+  },
+  {
+    "skill_id": "SK2",
+    "component_id": "C3",
+    "difficulty_level": "Advanced",
+    "label": "New (proposed)",
+    "reference_story": "Nabil and Sofia were practicing a two-person scene for a puppet show. Sofia wanted to remember her lines without reading them. When she paused, Nabil quietly spoke the first word and waited. Sofia finished the line herself, and they continued the scene. For their next activity, they were making a small paper maze together. Nabil was proud of designing his winding path alone. Sofia tested her own path, then noticed Nabil's pencil resting beside three rubbed-out corners. He traced one of them with his finger and glanced at a finished maze on the table.",
+    "reference_assessment_question": "What could Sofia do to support Nabil as he works on his maze?",
+    "difficulty_explanation": {
+      "situation_complexity": "A teammate values independence but appears to be struggling with his design.",
+      "social_cues": "The erased corners, paused pencil and glance suggest he may welcome guidance.",
+      "educational_guidance": "Nabil provides minimal support and leaves Sofia room to succeed independently.",
+      "transfer_of_learning": "Maze design requires transferring supportive help from remembering lines to problem solving.",
+      "reasoning_requirements": "Interpret the signs of difficulty and balance helpful guidance with Nabil's wish to work independently."
+    }
+  },
+  {
+    "skill_id": "SK2",
+    "component_id": "C3",
+    "difficulty_level": "Advanced",
+    "label": "New (proposed)",
+    "reference_story": "Rina and Mateo were making a pair of animal masks. Mateo had spent time drawing a fox face, but the eye openings were uneven. Rina set a blank mask beside him and pointed to its two matching circles. Mateo compared the shapes and adjusted his own mask. Later, they practiced a short dance together. Rina had invented a turning step and wanted to keep it in her part. She reached the next beat late three times. Mateo finished his own steps and noticed Rina looking at the floor marks beside her feet.",
+    "reference_assessment_question": "How could Mateo support Rina with her dance steps?",
+    "difficulty_explanation": {
+      "situation_complexity": "A personally valued move, timing difficulty and visible floor markers interact.",
+      "social_cues": "The missed beats and glance at the marks indirectly signal a possible need for support.",
+      "educational_guidance": "Rina offers a comparison that lets Mateo revise his own design.",
+      "transfer_of_learning": "A dance practice challenge transfers the skill from visual craft to timing and movement.",
+      "reasoning_requirements": "Infer the timing difficulty and describe helpful practice support that respects Rina's contribution."
+    }
+  },
+  {
+    "skill_id": "SK2",
+    "component_id": "C3",
+    "difficulty_level": "Advanced",
+    "label": "New (proposed)",
+    "reference_story": "Aya and Toby were writing a short comic together. Toby had chosen to write the ending himself. He rubbed out the last line twice. Aya set an earlier page beside him and returned to her drawings. Toby looked at the page and wrote a new line. During their next activity, they practiced a two-person ball routine. Aya had invented a bounce pattern and wanted to keep it. She lost the rhythm several times and moved to the edge of their practice space. Toby had finished his own pattern and noticed her watching his slower bounces.",
+    "reference_assessment_question": "What could Toby do to support Aya?",
+    "difficulty_explanation": {
+      "situation_complexity": "Aya values her own creative contribution, but repeated difficulty and a change in her participation suggest she may need support.",
+      "social_cues": "The lost rhythm, movement to the edge and attention to Toby’s slower bounces are indirect clues.",
+      "educational_guidance": "Aya offers a discreet reference while allowing Toby to retain ownership of his writing.",
+      "transfer_of_learning": "The ball routine transfers the helping principle from writing support to movement practice.",
+      "reasoning_requirements": "Interpret the signs of difficulty and suggest proportionate support or encouragement that respects Aya’s contribution."
+    }
+  }
+]

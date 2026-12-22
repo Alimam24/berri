@@ -1,0 +1,67 @@
+{
+  "source": "STORY_AND_QUESTION_GENERATION_SPECIFICATION_FINAL_V1.1 (1).md (Appendix A, Section 4); 02_RUBRIC_DESIGN_METHODOLOGY.md (Section 3)",
+  "skill_id": "SK1",
+  "skill_definition": "The ability to recognize that individuals may hold different opinions, ideas, preferences, and perspectives, while remaining open to these differences and treating others respectfully, even when disagreement occurs.",
+  "components": {
+    "C1": {
+      "component_requirements": "Component scope: Understanding that people can see or think about the same thing differently and why.\nDo not confuse this component with: Agreeing with the other person, accepting differences, or responding politely.\n“Everyone is different” on its own is not a meaningful source-of-difference explanation. Recognition without an explanation is 1; recognition plus a plausible cause (experiences, knowledge, attention, etc.) is 2.",
+      "observable_indicator": "The child's answer demonstrates recognition that two people can have different thoughts, opinions, or interpretations about the same thing and provides a plausible explanation for why these differences may exist.",
+      "rubric_score_0": "No Recognition: The child does not demonstrate recognition that two people can have different perspectives about the same thing.",
+      "rubric_score_1": "Basic Recognition: The child recognizes that two people can think differently about the same thing but provides no meaningful explanation for why.",
+      "rubric_score_2": "Recognition with Explanation: The child recognizes that two people can think differently about the same thing and provides a simple, plausible reason why.",
+      "rubric_decision_rules": "R1: Evaluate the answer using the scenario and question together.\nR2: Check recognition before evaluating the explanation.\nR3: Accept short, plausible explanations appropriate for children aged 9–12.\nR4: An explanation must identify a possible reason for the difference, not simply repeat that people think differently.\nR5: Accept plausible explanations consistent with the story. Do not require unknown information.",
+      "learning_objective": "Identify that people may have different opinions, ideas, and preferences, and understand why these differences may exist.",
+      "assessment_objective": "Can the child recognize that two people may have different thoughts or opinions about the same thing and explain why these differences may exist?"
+    },
+    "C2": {
+      "component_requirements": "Component scope: Allowing harmless preferences/opinions to differ without forcing agreement.\nDo not confuse this component with: Simply noticing a difference; polite words alone.\nClear acceptance without a meaningful explanation is 1, not 2. This is intentional: the label reflects both acceptance and a demonstrated justification. It should not be described as a pure measure of tolerance or as a validated attitude scale. Do not score friendship, cooperation, or popularity instead of acceptance. Use harmless differences; tolerating disagreement does not mean approving harm.",
+      "observable_indicator": "The child's answer demonstrates acceptance that others can hold different opinions, ideas, or preferences, and may provide a meaningful explanation supporting this acceptance.",
+      "rubric_score_0": "Rejection: The child clearly rejects another person's different opinion.",
+      "rubric_score_1": "Partial Acceptance: The child shows limited acceptance, or accepts the different opinion without providing a meaningful explanation.",
+      "rubric_score_2": "Acceptance with Explanation: The child clearly accepts another person's different opinion and provides a simple, meaningful explanation supporting this acceptance.",
+      "rubric_decision_rules": "R1: Evaluate the answer using the scenario and assessment question together.\nR2: Determine whether the child rejects, partially accepts, or clearly accepts the different opinion before evaluating the explanation.\nR3: Accept simple, meaningful explanations appropriate for ages 9–12.\nR4: An explanation must support acceptance of the different opinion, not simply repeat that people have different opinions.\nR5: Accept plausible explanations consistent with the story without requiring unknown information.",
+      "learning_objective": "Accept that others may hold different opinions, ideas, and preferences without expecting them to change or agree with one's own.",
+      "assessment_objective": "Can the child accept that other people may hold different opinions, ideas, or preferences, even when these differ from their own?"
+    },
+    "C3": {
+      "component_requirements": "Component scope: Describing respectful, constructive disagreement.\nDo not confuse this component with: Mere agreement; measuring observable active-listening behaviour from written answers.\nRespectful, constructive criticism of an idea can score 2; direct disagreement is not automatically disrespectful. Dismissive criticism without insulting a person scores 1. Personal insults, mockery, or attacks score 0. Do not require agreement or score active listening as a separate written-response skill.",
+      "observable_indicator": "The child's answer demonstrates the ability to express disagreement respectfully, without insulting, mocking, or dismissing the other person or their opinion.",
+      "rubric_score_0": "Disrespectful Disagreement: The child expresses disagreement through insults, mockery, or personal attacks.",
+      "rubric_score_1": "Basic Disagreement: The child disagrees without directly insulting the person but uses dismissive or negative language toward their idea.",
+      "rubric_score_2": "Constructive Respectful Disagreement: The child expresses disagreement respectfully while acknowledging the other viewpoint or presenting an alternative constructively.",
+      "rubric_decision_rules": "R1: Evaluate the child's answer using the scenario and question together.\nR2: First check for insults, mockery, or personal attacks. Then determine whether the disagreement is dismissive or constructive.\nR3: Accept simple, natural expressions suitable for children aged 9–12.\nR4: Distinguish criticism of an idea from personal attacks. Constructive criticism is not automatically disrespectful.\nR5: Consider the meaning and context of the child's response. Do not assume hostile intent without evidence.",
+      "learning_objective": "Develop active listening skills and learn to express disagreement respectfully without insulting or dismissing others.",
+      "assessment_objective": "Can the child identify or describe an appropriate and respectful way to respond to someone who expresses a different opinion?"
+    }
+  },
+  "difficulty_levels": {
+    "True Beginner": {
+      "situation_complexity": "One straightforward, obvious social issue",
+      "social_cues": "Explicit and direct",
+      "educational_guidance": "Clear explicit demonstration",
+      "transfer_of_learning": "New challenge closely resembles example, without giving solution",
+      "reasoning_requirements": "Direct application"
+    },
+    "Beginner": {
+      "situation_complexity": "Simple issue with one additional relevant detail",
+      "social_cues": "Mostly explicit, minimal inference",
+      "educational_guidance": "Clear natural interaction",
+      "transfer_of_learning": "Similar with meaningful differences",
+      "reasoning_requirements": "Simple inference"
+    },
+    "Intermediate": {
+      "situation_complexity": "Interconnected social details",
+      "social_cues": "Partly indirect",
+      "educational_guidance": "Limited explanation",
+      "transfer_of_learning": "Different situation, same skill",
+      "reasoning_requirements": "Connect relevant details"
+    },
+    "Advanced": {
+      "situation_complexity": "Subtle issue with differing motives, expectations or perspectives",
+      "social_cues": "Indirect but understandable from text",
+      "educational_guidance": "Natural demonstration without direct explanation",
+      "transfer_of_learning": "New context requiring independent application",
+      "reasoning_requirements": "Independent interpretation and deeper social reasoning"
+    }
+  }
+}

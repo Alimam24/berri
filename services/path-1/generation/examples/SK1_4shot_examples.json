@@ -1,0 +1,774 @@
+{
+  "source_file": "SK1_Difficulty_Example_Bank_4Shot.md",
+  "source_sha256": "24b6387f3dce4a402cec4c724bcc3caf4a231f86bdfcda51fc86c0881c4774c6",
+  "examples": [
+    {
+      "example_id": "E01",
+      "skill_id": "SK1",
+      "component_id": "C1",
+      "difficulty_level": "True Beginner",
+      "label": "Original (preserved)",
+      "reference_story": "At a puppet show, Nora and Ben watched a silly puppet fall off a chair. Nora thought the scene was funny because she liked silly jokes. Ben thought it was worrying because he did not like seeing anyone fall. “We watched the same scene, but we felt differently for different reasons,” Nora said. Later, they saw a picture of a giant kite. Nora called it exciting and said she loved flying kites. Ben called it scary and said he was afraid of strong winds.",
+      "reference_assessment_question": "How do Nora and Ben see the giant kite differently, and what might explain that difference?",
+      "difficulty_explanation": {
+        "situation_complexity": "One obvious difference in how two children see an object.",
+        "social_cues": "Both views and their reasons are explicit.",
+        "educational_guidance": "Nora directly explains the idea of different perspectives.",
+        "transfer_of_learning": "A second simple example mirrors the first without interpreting it for the child.",
+        "reasoning_requirements": "Identify the two views and connect them to the stated reasons."
+      }
+    },
+    {
+      "example_id": "E01-B",
+      "skill_id": "SK1",
+      "component_id": "C1",
+      "difficulty_level": "True Beginner",
+      "label": "New draft",
+      "reference_story": "At a small aquarium, Nabil and Iris watched a fish hide behind a rock. Nabil thought it was playing because he liked hiding games. Iris thought it wanted some quiet because she liked resting in peaceful places. “We can see the same thing differently because of what we enjoy,” Nabil said. Later, they watched a little crab move sideways. Nabil called the movement funny because he liked silly walks. Iris called it interesting because she loved learning how animals move.",
+      "reference_assessment_question": "How do Nabil and Iris see the crab's movement differently, and what might explain that difference?",
+      "difficulty_explanation": {
+        "situation_complexity": "One obvious difference in interpreting an animal's movement.",
+        "social_cues": "Both views and reasons are stated directly.",
+        "educational_guidance": "Nabil explicitly links interpretations to personal interests.",
+        "transfer_of_learning": "The second animal observation mirrors the first without interpreting it for the learner.",
+        "reasoning_requirements": "Identify each view and its stated reason."
+      }
+    },
+    {
+      "example_id": "E01-C",
+      "skill_id": "SK1",
+      "component_id": "C1",
+      "difficulty_level": "True Beginner",
+      "label": "New draft",
+      "reference_story": "At a craft fair, Dalia and Felix looked at a bright striped bag. Dalia thought it was beautiful because she loved colorful patterns. Felix thought it was too bright because he preferred plain colors. “We see the same bag differently because we like different things,” Dalia said. Later, they found a notebook with a shiny silver cover. Dalia called it exciting because she liked shiny objects. Felix called it distracting because he enjoyed simple designs. Both kept looking at the notebook.",
+      "reference_assessment_question": "How do Dalia and Felix see the silver notebook differently, and what might explain that difference?",
+      "difficulty_explanation": {
+        "situation_complexity": "One clear difference in evaluating an object.",
+        "social_cues": "Preferences and reasons are explicit.",
+        "educational_guidance": "Dalia directly explains why views differ.",
+        "transfer_of_learning": "A new object presents an analogous difference.",
+        "reasoning_requirements": "Connect each opinion with its stated preference."
+      }
+    },
+    {
+      "example_id": "E01-D",
+      "skill_id": "SK1",
+      "component_id": "C1",
+      "difficulty_level": "True Beginner",
+      "label": "New draft",
+      "reference_story": "During a music activity, Rina and Theo heard a fast drum recording. Rina thought it sounded exciting because she liked dancing. Theo thought it sounded too busy because he enjoyed slow music. “The same sound can seem different to us because we enjoy different kinds of music,” Theo said. Later, they listened to a recording of a flute. Rina called it too slow because she liked quick rhythms. Theo called it relaxing because he liked gentle sounds. They listened until the recording ended.",
+      "reference_assessment_question": "How do Rina and Theo see the flute recording differently, and what might explain that difference?",
+      "difficulty_explanation": {
+        "situation_complexity": "One straightforward difference in interpreting music.",
+        "social_cues": "Both reactions and their causes are direct.",
+        "educational_guidance": "Theo explicitly explains how preferences shape views.",
+        "transfer_of_learning": "The flute recording parallels the earlier drum recording.",
+        "reasoning_requirements": "Identify the contrasting reactions and stated causes."
+      }
+    },
+    {
+      "example_id": "E02",
+      "skill_id": "SK1",
+      "component_id": "C1",
+      "difficulty_level": "Beginner",
+      "label": "Original (preserved)",
+      "reference_story": "At a toy shop, Sami and Ella watched a robot move slowly. Sami thought it was broken, while Ella thought it was being careful. Ella pointed to the tiny cups it carried. Sami remembered how quickly his toy robot moved. “We noticed different things, so we had different ideas,” he said. Later, they visited a garden with a patch of tall grass. Sami wanted the grass cut short so he would have space to play football. Ella pointed to a butterfly resting among the stems and said she liked the grass as it was.",
+      "reference_assessment_question": "How do Sami and Ella see the tall grass differently, and what might explain that difference?",
+      "difficulty_explanation": {
+        "situation_complexity": "A clear difference supported by a small number of contextual details.",
+        "social_cues": "The views are explicit; Sami’s plan to play football and Ella’s attention to the butterfly clarify their different reasons.",
+        "educational_guidance": "A brief explanation follows the first demonstration.",
+        "transfer_of_learning": "Move from interpreting a robot to viewing a garden differently.",
+        "reasoning_requirements": "Connect Sami’s intended activity and Ella’s observation of the butterfly to their different views."
+      }
+    },
+    {
+      "example_id": "E02-B",
+      "skill_id": "SK1",
+      "component_id": "C1",
+      "difficulty_level": "Beginner",
+      "label": "New draft",
+      "reference_story": "At an art display, Leila thought a painting of waves looked wild. Marcus called it graceful and traced the curved lines with his finger. Leila remembered the rough waves she had seen on a windy day. “Our experiences can make us notice different things,” she said. Later, they watched a short video of a waterfall. Leila remembered how loud rushing water had sounded on a trip and called the waterfall fierce. Marcus, who liked drawing smooth shapes, pointed to its long white curves and called it elegant.",
+      "reference_assessment_question": "How do Leila and Marcus see the waterfall differently, and what might explain that difference?",
+      "difficulty_explanation": {
+        "situation_complexity": "A simple interpretive difference includes relevant past experience.",
+        "social_cues": "Views are stated and personal clues are easy to connect.",
+        "educational_guidance": "Leila gives a brief natural explanation of differing attention.",
+        "transfer_of_learning": "Transfer from a painting to moving footage.",
+        "reasoning_requirements": "Link each child's experience or interest to the new interpretation."
+      }
+    },
+    {
+      "example_id": "E02-C",
+      "skill_id": "SK1",
+      "component_id": "C1",
+      "difficulty_level": "Beginner",
+      "label": "New draft",
+      "reference_story": "At a model exhibition, Zain thought a small train looked old, while Freya said it looked special. Freya noticed the carefully painted windows. Zain remembered the sleek trains in his favorite book. “Different details can change what we think,” Zain said. Later, they stopped beside a stone fountain. Zain, who enjoyed new inventions, wished it had modern lights. Freya ran her finger along the drawing of the original fountain on its information board and said she liked its traditional look.",
+      "reference_assessment_question": "How do Zain and Freya see the fountain differently, and what might explain that difference?",
+      "difficulty_explanation": {
+        "situation_complexity": "A clear difference has one salient contextual clue for each view.",
+        "social_cues": "Opinions are explicit; the clues require minimal inference.",
+        "educational_guidance": "Zain briefly connects observations with interpretations.",
+        "transfer_of_learning": "Transfer from a model train to a public design.",
+        "reasoning_requirements": "Connect interests and attention to the fountain preferences."
+      }
+    },
+    {
+      "example_id": "E02-D",
+      "skill_id": "SK1",
+      "component_id": "C1",
+      "difficulty_level": "Beginner",
+      "label": "New draft",
+      "reference_story": "At a reading corner, Anya thought a comic cover looked cheerful, while Bilal thought it looked mysterious. Anya pointed at the bright yellow sky. Bilal noticed a tiny shadow behind a door. “We noticed different parts of the same picture,” Anya said. Later, they examined a photograph of an empty playground. Anya smiled at the colorful slide and said the playground looked welcoming. Bilal, who enjoyed detective stories, studied the long shadows beneath the swings and said it looked like the start of a mystery.",
+      "reference_assessment_question": "How do Anya and Bilal see the playground photograph differently, and what might explain that difference?",
+      "difficulty_explanation": {
+        "situation_complexity": "One interpretation difference is enriched by visual details.",
+        "social_cues": "Both views are stated, with accessible evidence for each.",
+        "educational_guidance": "Anya naturally identifies the source of differing views.",
+        "transfer_of_learning": "Transfer from illustrated fiction to a photograph.",
+        "reasoning_requirements": "Infer why each child attends to different visual details."
+      }
+    },
+    {
+      "example_id": "E03",
+      "skill_id": "SK1",
+      "component_id": "C1",
+      "difficulty_level": "Intermediate",
+      "label": "Original (preserved)",
+      "reference_story": "At the library, Mei liked a seat beside the door, but Yusuf chose a corner. Mei noticed she could greet friends easily. Yusuf pointed to the quiet shelves and opened his book. “We need different things from this room,” Mei said. That afternoon, rain began just before their outdoor club met. Mei watched the puddles grow and took her new rain boots from her bag. Yusuf checked the paper model he had spent the morning building. Mei grinned at the window, while Yusuf moved his model away from it.",
+      "reference_assessment_question": "How do Mei and Yusuf see the rain differently, and what might explain that difference?",
+      "difficulty_explanation": {
+        "situation_complexity": "The weather connects to each child’s different plans and belongings.",
+        "social_cues": "The second pair of views is implied by actions and expressions.",
+        "educational_guidance": "A short observation models the concept without a full lesson.",
+        "transfer_of_learning": "Transfer from choosing a reading space to interpreting a change in weather.",
+        "reasoning_requirements": "Infer two plausible views and link them to separate contextual clues."
+      }
+    },
+    {
+      "example_id": "E03-B",
+      "skill_id": "SK1",
+      "component_id": "C1",
+      "difficulty_level": "Intermediate",
+      "label": "New draft",
+      "reference_story": "In a garden, Eva liked a bench near the flowers, while Tariq moved toward the shade. Eva opened her drawing pad; Tariq took off his warm jacket. “This garden has different things for each of us,” Eva said. Later, a display at a science center showed a miniature city with many tall buildings. Eva had been collecting pictures of unusual rooftops for her drawings. Tariq had spent the morning finding places where birds could nest. Eva leaned closer to the tallest tower; Tariq looked carefully at the tiny spaces between the buildings.",
+      "reference_assessment_question": "How do Eva and Tariq see the miniature city differently, and what might explain that difference?",
+      "difficulty_explanation": {
+        "situation_complexity": "The city connects visual interests with concern for nesting spaces.",
+        "social_cues": "The new views are implied through attention and actions.",
+        "educational_guidance": "Eva gives a limited observation about differing needs.",
+        "transfer_of_learning": "Transfer from choosing a garden seat to interpreting a model city.",
+        "reasoning_requirements": "Connect each earlier interest with the details each notices."
+      }
+    },
+    {
+      "example_id": "E03-C",
+      "skill_id": "SK1",
+      "component_id": "C1",
+      "difficulty_level": "Intermediate",
+      "label": "New draft",
+      "reference_story": "During a puzzle game, Hugo liked trying new pieces, while Saba studied the picture on the box. Hugo grinned when a piece fit unexpectedly; Saba tapped the picture to check a corner. “We look for different things,” Hugo said. Later, they saw a poster announcing an open art workshop. Hugo had brought a bag of leftover craft supplies with no project in mind. Saba had sketched a bird she hoped to finish before the weekend. Hugo lingered over the words “try anything”; Saba searched the poster for a list of materials.",
+      "reference_assessment_question": "How do Hugo and Saba see the open art workshop differently, and what might explain that difference?",
+      "difficulty_explanation": {
+        "situation_complexity": "A shared workshop relates to two different working approaches and plans.",
+        "social_cues": "Actions and selected poster details imply views.",
+        "educational_guidance": "Hugo makes a brief observation rather than explaining the full principle.",
+        "transfer_of_learning": "Transfer from solving puzzles to interpreting an opportunity.",
+        "reasoning_requirements": "Connect preparation and goals to each reaction to the workshop."
+      }
+    },
+    {
+      "example_id": "E03-D",
+      "skill_id": "SK1",
+      "component_id": "C1",
+      "difficulty_level": "Intermediate",
+      "label": "New draft",
+      "reference_story": "At a sports display, Mira admired a pair of light running shoes, while Jonas examined the thick soles of another pair. Mira pointed to the racing track on a photograph; Jonas showed her a picture of a rocky path. “We'd use them differently,” Mira said. Later, they saw a new play area with a long climbing frame and a small covered platform. Mira had been practicing climbing at her club. Jonas had packed a sketchbook to draw the park. Mira reached toward the first ladder; Jonas walked over to the covered platform.",
+      "reference_assessment_question": "How do Mira and Jonas see the new play area differently, and what might explain that difference?",
+      "difficulty_explanation": {
+        "situation_complexity": "A shared space connects to different planned activities and features.",
+        "social_cues": "The new perspectives emerge through movement and belongings.",
+        "educational_guidance": "The brief first observation recognizes differing uses.",
+        "transfer_of_learning": "Transfer from evaluating equipment to interpreting a public space.",
+        "reasoning_requirements": "Relate each child's plans to the features that attract attention."
+      }
+    },
+    {
+      "example_id": "E04",
+      "skill_id": "SK1",
+      "component_id": "C1",
+      "difficulty_level": "Advanced",
+      "label": "Original (preserved)",
+      "reference_story": "At a nature club, Hana paused at a muddy trail and checked her plant guide. Lucas glanced at the time and pointed toward the hill. When Hana found a rare leaf, Lucas stopped to look. Hana then checked how far they still had to walk. On Saturday, their town added an extra performance to a festival. Hana had loved the songs that afternoon and hoped to hear the band play again. Lucas had promised to help his brother pack at the time the festival was meant to end. As the extra show was announced, Hana leaned toward the stage, while Lucas checked his watch and unfolded his schedule.",
+      "reference_assessment_question": "How might Hana and Lucas see the extra performance differently, and what might explain that difference?",
+      "difficulty_explanation": {
+        "situation_complexity": "A shared schedule change interacts with Hana’s wish to hear more music and Lucas’s commitment to his brother.",
+        "social_cues": "The children’s views of the extra performance are implied by their goals, timing and contrasting reactions.",
+        "educational_guidance": "The first scene models attention to what matters to each person through actions.",
+        "transfer_of_learning": "Move from a nature-club route to an unexpected community event.",
+        "reasoning_requirements": "Connect Hana’s enjoyment of the music and Lucas’s prior commitment with the schedule change and their reactions to infer plausible perspectives."
+      }
+    },
+    {
+      "example_id": "E04-B",
+      "skill_id": "SK1",
+      "component_id": "C1",
+      "difficulty_level": "Advanced",
+      "label": "New draft",
+      "reference_story": "At a design club, Soraya admired a model house with huge windows. Milan studied the roof over its entrance and pointed to where rain could collect. “You were thinking about the rain,” Soraya said, examining his roof before turning back to the windows. Later, a notice announced that their outdoor exhibition would move indoors. Soraya had spent days making a paper sculpture that could bend in the wind. Milan had brought a model village with loose, delicate pieces and had been watching the cloudy sky. Soraya folded her sketch of the outdoor display. Milan carefully opened his model box.",
+      "reference_assessment_question": "How might Soraya and Milan see the move indoors differently, and what might explain that difference?",
+      "difficulty_explanation": {
+        "situation_complexity": "A schedule and location change affects different design goals and material constraints.",
+        "social_cues": "Reactions and prior work imply contrasting perspectives.",
+        "educational_guidance": "Soraya naturally considers Milan's concern through action.",
+        "transfer_of_learning": "Transfer from evaluating a model to interpreting a change in exhibition venue.",
+        "reasoning_requirements": "Integrate the function of each project, weather and reactions to infer views."
+      }
+    },
+    {
+      "example_id": "E04-C",
+      "skill_id": "SK1",
+      "component_id": "C1",
+      "difficulty_level": "Advanced",
+      "label": "New draft",
+      "reference_story": "In a small library, Owen admired a comic's bright cover, while Amal kept turning to its large clear letters. “The picture caught my eye; you found the words first,” Owen said, turning the book so she could read the title. Later, a new club notice announced that meetings would include short recorded stories instead of printed ones. Owen had been making drawings of his favorite characters to compare with the illustrations. Amal often listened to stories while working on clay models and had brought one to finish. Owen closed his folder of sketches; Amal took her clay from her bag.",
+      "reference_assessment_question": "How might Owen and Amal see the change to recorded stories differently, and what might explain that difference?",
+      "difficulty_explanation": {
+        "situation_complexity": "A format change interacts with different ways of enjoying stories and personal projects.",
+        "social_cues": "The response is inferred from preparation and contrasting actions.",
+        "educational_guidance": "Owen's action shows attention to a different reading priority.",
+        "transfer_of_learning": "Transfer from noticing book features to interpreting a club format change.",
+        "reasoning_requirements": "Combine the format change, established habits and reactions to infer plausible motives."
+      }
+    },
+    {
+      "example_id": "E04-D",
+      "skill_id": "SK1",
+      "component_id": "C1",
+      "difficulty_level": "Advanced",
+      "label": "New draft",
+      "reference_story": "At a park, Celia studied a map for places to photograph flowers. Sami pointed at the shaded path and rubbed his warm forehead. “You’re looking for shade,” Celia said, marking a shady bend near the flower beds on the map. Later, a poster announced that their photo display would be judged by a single theme, movement. Celia had prepared close-up pictures of still flowers, while Sami had spent the week trying to capture birds in flight. Celia looked through her carefully arranged flower folder. Sami pulled out the photographs he had almost left at home.",
+      "reference_assessment_question": "How might Celia and Sami see the new exhibition theme differently, and what might explain that difference?",
+      "difficulty_explanation": {
+        "situation_complexity": "A shared rule change intersects with preparation and different artistic interests.",
+        "social_cues": "The views are implied through project history and actions.",
+        "educational_guidance": "Celia naturally considers Sami's distinct concern in the first scene.",
+        "transfer_of_learning": "Transfer from choosing a route to interpreting an exhibition requirement.",
+        "reasoning_requirements": "Integrate the new theme with each child's prior effort and available work."
+      }
+    },
+    {
+      "example_id": "E05",
+      "skill_id": "SK1",
+      "component_id": "C2",
+      "difficulty_level": "True Beginner",
+      "label": "Original (preserved)",
+      "reference_story": "During a picnic, Omar chose a pear and Zoe chose grapes. “I like pears, but it is fine if you like grapes,” Omar said. “You do not have to change your choice just because mine is different.” Zoe smiled, and they put their fruit into separate lunch boxes. Later, they stopped at a little drink stand with their families. Omar asked for orange juice. Zoe said she liked apple juice better. There was enough of both drinks, and the seller waited for their orders.",
+      "reference_assessment_question": "Do Omar and Zoe need to agree on which juice is better, and why?",
+      "difficulty_explanation": {
+        "situation_complexity": "One straightforward difference in harmless preferences.",
+        "social_cues": "Both preferences and the availability of both drinks are stated.",
+        "educational_guidance": "The demonstration explicitly models acceptance without forced agreement.",
+        "transfer_of_learning": "A closely related food-and-drink choice is left unresolved.",
+        "reasoning_requirements": "Apply the acceptance principle directly and give a simple reason."
+      }
+    },
+    {
+      "example_id": "E05-B",
+      "skill_id": "SK1",
+      "component_id": "C2",
+      "difficulty_level": "True Beginner",
+      "label": "New draft",
+      "reference_story": "At a drawing table, Ada chose a green pencil and Kian chose a blue one. Ada said, “Green is my favorite, but you can like blue best. You don't need to change your choice for me.” They each colored a picture with their own pencil. Later, they picked paper for their own little signs. Ada wanted yellow paper. Kian said he liked purple paper better. Both colors were on the table, and each child could take one sheet.",
+      "reference_assessment_question": "Do Ada and Kian need to agree on which paper color is better, and why?",
+      "difficulty_explanation": {
+        "situation_complexity": "One obvious difference in harmless color preferences.",
+        "social_cues": "Both preferences and independent choices are explicit.",
+        "educational_guidance": "Ada directly models acceptance without pressure to agree.",
+        "transfer_of_learning": "A closely related color choice remains unresolved.",
+        "reasoning_requirements": "Apply the acceptance principle and supply a simple reason."
+      }
+    },
+    {
+      "example_id": "E05-C",
+      "skill_id": "SK1",
+      "component_id": "C2",
+      "difficulty_level": "True Beginner",
+      "label": "New draft",
+      "reference_story": "During a reading break, Mateo chose a funny story, while Hiba picked a story about animals. Mateo said, “I like funny stories, but it's fine if you prefer animal stories. We don't have to agree.” They opened their own books. Later, they looked through a box of comics they could each borrow from. Mateo liked the comic about a silly robot. Hiba said the comic about a lost puppy was her favorite. There were enough comics for both children.",
+      "reference_assessment_question": "Do Mateo and Hiba need to agree on which comic is better, and why?",
+      "difficulty_explanation": {
+        "situation_complexity": "A straightforward difference in reading preferences.",
+        "social_cues": "The two choices and availability are explicit.",
+        "educational_guidance": "Mateo states that different preferences are acceptable.",
+        "transfer_of_learning": "Choosing comics closely resembles choosing stories.",
+        "reasoning_requirements": "Apply the principle to the new choices and explain why."
+      }
+    },
+    {
+      "example_id": "E05-D",
+      "skill_id": "SK1",
+      "component_id": "C2",
+      "difficulty_level": "True Beginner",
+      "label": "New draft",
+      "reference_story": "At a quiet play corner, Julia picked a wooden puzzle, while Nasim chose a set of blocks. Julia said, “Puzzles are my favorite, but you can enjoy blocks more. We don't have to like the same thing.” They played beside each other with their own toys. Later, they opened a box of indoor games. Julia wanted to try a matching game. Nasim said a maze game looked more fun. Both games could be played separately, and the boxes were ready to open.",
+      "reference_assessment_question": "Do Julia and Nasim need to agree on which game is better, and why?",
+      "difficulty_explanation": {
+        "situation_complexity": "One direct difference in favorite activities.",
+        "social_cues": "Preferences and independent options are clearly stated.",
+        "educational_guidance": "Julia explicitly accepts Nasim's different preference.",
+        "transfer_of_learning": "A similar choice of games provides a new application.",
+        "reasoning_requirements": "Directly apply acceptance without agreement and give a reason."
+      }
+    },
+    {
+      "example_id": "E06",
+      "skill_id": "SK1",
+      "component_id": "C2",
+      "difficulty_level": "Beginner",
+      "label": "Original (preserved)",
+      "reference_story": "At a craft table, Imani made a bookmark with stars, while Adam drew little boats. Imani liked her stars best. “You can keep your boats even if I would choose stars,” she told Adam. They placed both bookmarks on the drying rack. Later, they visited a library where each child could borrow one book. Imani picked a story about space. Adam held a book about sailing and asked whether Imani thought he should choose the space story instead. The librarian had copies of both books ready.",
+      "reference_assessment_question": "Do Imani and Adam need to agree on which book is better, and why?",
+      "difficulty_explanation": {
+        "situation_complexity": "A clear preference difference with mild pressure to change a choice.",
+        "social_cues": "The choices and Adam’s question are explicit; his uncertainty is a simple cue.",
+        "educational_guidance": "The first scene offers a short, concrete acceptance model.",
+        "transfer_of_learning": "Transfer from making a personal craft to choosing reading material.",
+        "reasoning_requirements": "Use the available independent choices to justify acceptance."
+      }
+    },
+    {
+      "example_id": "E06-B",
+      "skill_id": "SK1",
+      "component_id": "C2",
+      "difficulty_level": "Beginner",
+      "label": "New draft",
+      "reference_story": "At an art table, Ilyas drew a mountain, while Rosa painted a beach. “I'll keep my mountain, and you can keep your beach,” Ilyas said when Rosa showed him her picture. Later, they chose pictures for their own postcards. Ilyas picked a picture of a castle. Rosa held a picture of a river and asked whether she should use a castle picture so their postcards would match. There were two empty postcards on the table, one for each of them.",
+      "reference_assessment_question": "Do Ilyas and Rosa need to agree on which postcard picture is better, and why?",
+      "difficulty_explanation": {
+        "situation_complexity": "A simple preference difference includes a wish for matching designs.",
+        "social_cues": "Choices and Rosa's uncertainty are explicit.",
+        "educational_guidance": "Ilyas naturally models keeping both preferences.",
+        "transfer_of_learning": "Transfer from artwork to personal postcards with a matching expectation.",
+        "reasoning_requirements": "Infer that separate postcards do not require matching opinions."
+      }
+    },
+    {
+      "example_id": "E06-C",
+      "skill_id": "SK1",
+      "component_id": "C2",
+      "difficulty_level": "Beginner",
+      "label": "New draft",
+      "reference_story": "At a music corner, Lian chose a slow song to hear through her headphones, while Oskar chose a lively one. “You can keep your song,” Lian said, selecting her own. Later, they made lists of games for their free time. Lian wrote down a word puzzle. Oskar preferred a drawing game. He noticed that their lists were different and wondered aloud if he should cross out his game and write hers instead. Each of them had a separate list to complete.",
+      "reference_assessment_question": "Do Lian and Oskar need to agree on which game is better, and why?",
+      "difficulty_explanation": {
+        "situation_complexity": "A clear preference difference includes concern about matching lists.",
+        "social_cues": "Both views and the concern are stated.",
+        "educational_guidance": "A brief interaction models acceptance of separate choices.",
+        "transfer_of_learning": "Transfer from music selections to activity planning.",
+        "reasoning_requirements": "Use the separate lists to justify keeping different preferences."
+      }
+    },
+    {
+      "example_id": "E06-D",
+      "skill_id": "SK1",
+      "component_id": "C2",
+      "difficulty_level": "Beginner",
+      "label": "New draft",
+      "reference_story": "At a garden club, Nadia liked the yellow flowers, while Erik preferred the white ones. “I'll choose yellow for my drawing; you can choose white for yours,” Nadia said. Later, they made small labels for their own plant pots. Nadia wanted a leaf pattern. Erik liked a pattern with tiny birds but said he thought their labels might look nicer if they were the same. Both patterns were available, and Erik held the bird pattern beside Nadia's leaf design.",
+      "reference_assessment_question": "Do Nadia and Erik need to agree on which label pattern is better, and why?",
+      "difficulty_explanation": {
+        "situation_complexity": "A simple preference difference gains a matching-design expectation.",
+        "social_cues": "Opinions are explicit and the extra detail is easy to interpret.",
+        "educational_guidance": "Nadia models acceptance in a short natural reply.",
+        "transfer_of_learning": "Transfer from flower preferences to personal label designs.",
+        "reasoning_requirements": "Use independent choices to explain why matching opinions is unnecessary."
+      }
+    },
+    {
+      "example_id": "E07",
+      "skill_id": "SK1",
+      "component_id": "C2",
+      "difficulty_level": "Intermediate",
+      "label": "Original (preserved)",
+      "reference_story": "At a weekend club, Rami liked making paper animals, while Alice preferred building towers. Rami moved his paper closer to his own chair. “I'll keep making mine,” he said, leaving Alice room for her tower. Later, they joined a photo walk in the park. Each child could submit one picture, and both hoped to fill a shared album. Rami took a photo of a pond. Alice spent a long time beside an old tree. Rami noticed that the first two pages already showed ponds and looked at Alice's camera.",
+      "reference_assessment_question": "Do Rami and Alice need to agree on which photo is better, and why?",
+      "difficulty_explanation": {
+        "situation_complexity": "Separate preferences interact with a shared album and existing pictures.",
+        "social_cues": "The camera behavior and album contents provide contextual clues.",
+        "educational_guidance": "Acceptance is modeled through making space, with limited verbal guidance.",
+        "transfer_of_learning": "Transfer from individual craft choices to contributions to a shared collection.",
+        "reasoning_requirements": "Distinguish a shared goal from the need for identical preferences; use the story to justify acceptance."
+      }
+    },
+    {
+      "example_id": "E07-B",
+      "skill_id": "SK1",
+      "component_id": "C2",
+      "difficulty_level": "Intermediate",
+      "label": "New draft",
+      "reference_story": "At a sketching club, Omar drew mountains, while Klara drew the sea. Omar slid her drawing beside his in their folder. “Mine can stay here too,” he said. Later, they prepared a small display of favorite places. Each had room for one picture, and the display already had several mountain scenes. Omar brought a photograph from his favorite hill. Klara spread out pictures from a beach trip and kept returning to a photograph of shells. Omar looked from his hill photograph to the spaces on the display.",
+      "reference_assessment_question": "Do Omar and Klara need to agree on which place is more interesting, and why?",
+      "difficulty_explanation": {
+        "situation_complexity": "The preferences interact with a shared display, existing content and individual spaces.",
+        "social_cues": "Klara's choice is suggested by her attention to the shell photograph.",
+        "educational_guidance": "Acceptance is modeled with space for both drawings and little explanation.",
+        "transfer_of_learning": "Transfer from personal sketches to shared exhibition contributions.",
+        "reasoning_requirements": "Connect the shared goal and separate choices without making agreement necessary."
+      }
+    },
+    {
+      "example_id": "E07-C",
+      "skill_id": "SK1",
+      "component_id": "C2",
+      "difficulty_level": "Intermediate",
+      "label": "New draft",
+      "reference_story": "In a craft corner, Yara made a paper bird, while Anton built a paper house. Yara put both on a shelf, saying, “I'll leave mine here too.” Later, they prepared a box of recommended activities for a club. Each could add one card, and the box already held several outdoor games. Yara wrote about a running game she loved. Anton had brought a page of riddles from his favorite puzzle book. He kept testing the riddles and placed a blank card next to Yara's.",
+      "reference_assessment_question": "Do Yara and Anton need to agree on which activity is better, and why?",
+      "difficulty_explanation": {
+        "situation_complexity": "Individual interests relate to a shared activity collection and its existing contents.",
+        "social_cues": "Anton's materials and actions imply his preference.",
+        "educational_guidance": "The shelf interaction models acceptance without an extended lesson.",
+        "transfer_of_learning": "Transfer from displaying crafts to suggesting club activities.",
+        "reasoning_requirements": "Connect the separate contributions and different interests to justify acceptance."
+      }
+    },
+    {
+      "example_id": "E07-D",
+      "skill_id": "SK1",
+      "component_id": "C2",
+      "difficulty_level": "Intermediate",
+      "label": "New draft",
+      "reference_story": "At a book corner, Celeste preferred a mystery, while Idris liked a comic. She kept her own book and moved his comic to the open half of their display stand. “There's a place for mine here,” she said. Later, they made a small map of favorite park spots. Both had room to add one marker, and their map already showed several walking paths. Celeste traced her favorite trail. Idris took out his drawings of ducks and studied the pond on the map. He reached for his marker.",
+      "reference_assessment_question": "Do Celeste and Idris need to agree on which park spot is better, and why?",
+      "difficulty_explanation": {
+        "situation_complexity": "Different interests interact with the shared map and separate contributions.",
+        "social_cues": "The drawing and attention imply Idris's preferred spot.",
+        "educational_guidance": "Actions model acceptance, with limited verbal guidance.",
+        "transfer_of_learning": "Transfer from individual reading preferences to building a shared map.",
+        "reasoning_requirements": "Connect the map's purpose, the markers and different interests to justify acceptance."
+      }
+    },
+    {
+      "example_id": "E08",
+      "skill_id": "SK1",
+      "component_id": "C2",
+      "difficulty_level": "Advanced",
+      "label": "Original (preserved)",
+      "reference_story": "At a robot club, Farah chose a wheeled robot, while Noah built one with legs. Farah placed both models on their display table, keeping her own in the middle. At the library, they helped make a reading list for younger children. Farah favored adventure books because her sister enjoyed them. Noah spent time with a quiet animal story, remembering how his cousin liked reading before bed. Their teacher asked for two titles and left two blank spaces. Farah held her favorite book beside Noah's as they prepared their suggestions.",
+      "reference_assessment_question": "Do Farah and Noah need to agree on which type of book is better, and why?",
+      "difficulty_explanation": {
+        "situation_complexity": "Different personal experiences and a shared responsibility shape two preferences.",
+        "social_cues": "No explicit acceptance statement is given; actions and the available slots supply cues.",
+        "educational_guidance": "The demonstration shows acceptance by displaying both designs without changing either.",
+        "transfer_of_learning": "Transfer from displaying individual builds to recommending books for others.",
+        "reasoning_requirements": "Integrate different readers’ interests, the shared purpose and the two available slots to justify acceptance without forcing agreement."
+      }
+    },
+    {
+      "example_id": "E08-B",
+      "skill_id": "SK1",
+      "component_id": "C2",
+      "difficulty_level": "Advanced",
+      "label": "New draft",
+      "reference_story": "At a hobby club, Noemi placed her clay animal beside Rafi's model car on their shelf, leaving each design as it was. Later, they were preparing suggestions for a quiet indoor activity. Noemi remembered how much she enjoyed sketching when she needed a break and brought a pad of paper. Rafi had spent rainy afternoons solving number puzzles and opened his favorite puzzle booklet. The activity board had two empty spaces for suggestions that visitors could choose between. Noemi paused with her pen above one space as Rafi laid his booklet nearby.",
+      "reference_assessment_question": "Do Noemi and Rafi need to agree on which indoor activity is better, and why?",
+      "difficulty_explanation": {
+        "situation_complexity": "Different experiences and a shared responsibility shape separate recommendations.",
+        "social_cues": "Materials and preparation imply the preferences and the board permits options.",
+        "educational_guidance": "Acceptance is shown through keeping both designs unchanged.",
+        "transfer_of_learning": "Transfer from displaying work to recommending activities for others.",
+        "reasoning_requirements": "Integrate personal experiences, shared purpose and available choices to justify acceptance."
+      }
+    },
+    {
+      "example_id": "E08-C",
+      "skill_id": "SK1",
+      "component_id": "C2",
+      "difficulty_level": "Advanced",
+      "label": "New draft",
+      "reference_story": "At a model club, Ezra kept his model ship beside Salma's model airplane, adjusting the shelf so both could be seen. Later, they prepared suggestions for an exhibition about local nature. Ezra had spent weekends observing insects and collected drawings of beetles. Salma had been learning to identify trees and brought sketches of leaf shapes. The exhibition plan allowed two sections, but its title was still blank. Ezra started writing a title about insects. Salma spread her carefully labeled leaves beside the empty space on the plan.",
+      "reference_assessment_question": "Do Ezra and Salma need to agree on which nature topic is more interesting, and why?",
+      "difficulty_explanation": {
+        "situation_complexity": "A shared exhibition and an emerging title interact with different experiences and interests.",
+        "social_cues": "Preparations, the draft title and leaf sketches imply contrasting priorities.",
+        "educational_guidance": "Ezra's actions preserve both model choices without explaining a rule.",
+        "transfer_of_learning": "Transfer from displaying personal models to planning a shared exhibition.",
+        "reasoning_requirements": "Separate the need for a shared title from the freedom to value different topics."
+      }
+    },
+    {
+      "example_id": "E08-D",
+      "skill_id": "SK1",
+      "component_id": "C2",
+      "difficulty_level": "Advanced",
+      "label": "New draft",
+      "reference_story": "During a poster activity, Hanan admired her bright design, while Louis worked with soft colors. Hanan pinned his design beside hers without changing either one. Later, they were making suggestions for a club's end of term display. Hanan had kept photographs of lively group games because those afternoons meant a lot to her. Louis opened a folder of his carefully finished drawings from quieter sessions. The display plan allowed two collections, with one heading for the whole club. Hanan sorted her photographs as Louis arranged his drawings beside the plan.",
+      "reference_assessment_question": "Do Hanan and Louis need to agree on which club activity was better, and why?",
+      "difficulty_explanation": {
+        "situation_complexity": "A shared display intersects with different meaningful memories and forms of participation.",
+        "social_cues": "Preferences emerge from selected materials and preparation rather than direct declarations.",
+        "educational_guidance": "The first action accepts another design without verbal explanation.",
+        "transfer_of_learning": "Transfer from individual design choices to representing different experiences in a shared display.",
+        "reasoning_requirements": "Integrate personal significance, the display's purpose and separate collections to justify acceptance."
+      }
+    },
+    {
+      "example_id": "E09",
+      "skill_id": "SK1",
+      "component_id": "C3",
+      "difficulty_level": "True Beginner",
+      "label": "Original (preserved)",
+      "reference_story": "At home, Alex wanted to play a racing game, but Mira wanted a puzzle. Alex said, “I understand why you like puzzles, but I would rather play a racing game today.” He told Mira that he could disagree without calling her idea bad or saying anything mean. Later, they sat at a craft table. Alex wanted to make a paper boat, while Mira wanted to make a paper bird. Mira asked Alex what he thought of her idea and waited for his reply.",
+      "reference_assessment_question": "How could Alex disagree with Mira’s idea about the paper bird without being unkind?",
+      "difficulty_explanation": {
+        "situation_complexity": "One obvious disagreement between two harmless preferences.",
+        "social_cues": "Both opinions and the request for a reply are direct.",
+        "educational_guidance": "The first scene explicitly models respectful disagreement.",
+        "transfer_of_learning": "A similar choice in a new activity is left open for the child.",
+        "reasoning_requirements": "Use the demonstrated communication pattern to express a different opinion respectfully."
+      }
+    },
+    {
+      "example_id": "E09-B",
+      "skill_id": "SK1",
+      "component_id": "C3",
+      "difficulty_level": "True Beginner",
+      "label": "New draft",
+      "reference_story": "At an indoor play area, Rami wanted to play a matching game, while Elena suggested a maze. Rami listened until Elena finished describing the maze. “That sounds fun, but I would rather play the matching game,” he said. “I can explain my choice without saying your idea is bad.” Later, they looked at two books to read together. Rami wanted the funny story. Elena suggested the adventure story. She held it out to Rami and waited for his reply.",
+      "reference_assessment_question": "How could Rami disagree with Elena's idea about the adventure story without being unkind?",
+      "difficulty_explanation": {
+        "situation_complexity": "One clear disagreement between harmless choices.",
+        "social_cues": "Both preferences and the invitation to respond are direct.",
+        "educational_guidance": "Rami explicitly models listening and constructive disagreement.",
+        "transfer_of_learning": "A new book choice closely resembles the game choice.",
+        "reasoning_requirements": "Apply the respectful response pattern directly."
+      }
+    },
+    {
+      "example_id": "E09-C",
+      "skill_id": "SK1",
+      "component_id": "C3",
+      "difficulty_level": "True Beginner",
+      "label": "New draft",
+      "reference_story": "At a park, Amal wanted to visit the swings, while Finn suggested the slide. Amal listened to Finn and said, “The slide sounds fun, but I'd like to start with the swings. I don't need to call your idea silly.” Later, they chose a picture to draw together. Amal wanted to draw a rabbit, while Finn suggested a turtle. Finn showed her a picture of a turtle and asked what she thought of his idea. Amal looked at the picture.",
+      "reference_assessment_question": "How could Amal disagree with Finn's idea about the turtle without being unkind?",
+      "difficulty_explanation": {
+        "situation_complexity": "A straightforward difference over an everyday choice.",
+        "social_cues": "The two opinions and requested reply are explicit.",
+        "educational_guidance": "Amal directly models respectful listening and disagreement.",
+        "transfer_of_learning": "A similar choice transfers from play to drawing.",
+        "reasoning_requirements": "Use the modeled pattern to express a different preference respectfully."
+      }
+    },
+    {
+      "example_id": "E09-D",
+      "skill_id": "SK1",
+      "component_id": "C3",
+      "difficulty_level": "True Beginner",
+      "label": "New draft",
+      "reference_story": "At a reading table, Ivo suggested a comic, while Mariam wanted a short mystery story. Mariam listened as Ivo described the comic. “I like your idea, but I would choose the mystery today,” she said. “We can disagree without making fun of each other's choices.” Later, they were choosing a game for their break. Mariam wanted to play a word game. Ivo suggested a picture puzzle. He set the puzzle beside her and waited to hear what she thought.",
+      "reference_assessment_question": "How could Mariam disagree with Ivo's idea about the picture puzzle without being unkind?",
+      "difficulty_explanation": {
+        "situation_complexity": "One obvious difference between two harmless activity preferences.",
+        "social_cues": "Both choices and the cue to respond are explicit.",
+        "educational_guidance": "Mariam explicitly demonstrates listening and respectful disagreement.",
+        "transfer_of_learning": "The later game choice parallels the book choice.",
+        "reasoning_requirements": "Formulate a direct respectful disagreement without insults."
+      }
+    },
+    {
+      "example_id": "E10",
+      "skill_id": "SK1",
+      "component_id": "C3",
+      "difficulty_level": "Beginner",
+      "label": "Original (preserved)",
+      "reference_story": "At a museum, Layla wanted to visit the dinosaur room first. Hugo wanted to see the planets. Layla said, “The planets sound interesting, but I would like to start with dinosaurs.” Hugo smiled and looked at the map with her. Later, they joined a team activity where they had to draw one flag together. Layla wanted a picture of a fox, while Hugo suggested an eagle. Hugo pointed to an eagle on his notebook and looked pleased. He turned to Layla and asked what she thought.",
+      "reference_assessment_question": "How could Layla respond to Hugo’s idea about the eagle if she still prefers the fox, without being dismissive or insulting?",
+      "difficulty_explanation": {
+        "situation_complexity": "A simple disagreement includes a shared design decision.",
+        "social_cues": "Opinions are clear; Hugo’s expression adds a simple social cue.",
+        "educational_guidance": "A brief dialogue demonstrates acknowledgment and respectful disagreement.",
+        "transfer_of_learning": "Move from deciding where to visit to choosing a team symbol.",
+        "reasoning_requirements": "Form a respectful reply that recognizes Hugo’s idea while preserving Layla’s preference."
+      }
+    },
+    {
+      "example_id": "E10-B",
+      "skill_id": "SK1",
+      "component_id": "C3",
+      "difficulty_level": "Beginner",
+      "label": "New draft",
+      "reference_story": "At a park, Tessa suggested drawing flowers, while Nader wanted to draw birds. Tessa listened to Nader describe a bird he had seen. “That bird sounds interesting, but I'd like to draw the flowers,” she said. Later, they designed one bookmark together. Tessa wanted a moon picture, while Nader suggested a sun. He had brought a little sketch of a smiling sun and showed it to her proudly. Tessa still liked the moon design. Nader put the two sketches side by side and asked for her thoughts.",
+      "reference_assessment_question": "How could Tessa respond to Nader's sun idea if she still prefers the moon, without being dismissive or insulting?",
+      "difficulty_explanation": {
+        "situation_complexity": "A simple difference includes a shared design and a prepared sketch.",
+        "social_cues": "Preferences are explicit; pride in the sketch is easy to recognize.",
+        "educational_guidance": "Tessa naturally listens and acknowledges the other idea before disagreeing.",
+        "transfer_of_learning": "Transfer from drawing preferences to designing one bookmark.",
+        "reasoning_requirements": "Use the simple cue about Nader's effort in a respectful response."
+      }
+    },
+    {
+      "example_id": "E10-C",
+      "skill_id": "SK1",
+      "component_id": "C3",
+      "difficulty_level": "Beginner",
+      "label": "New draft",
+      "reference_story": "At a game table, Sana wanted to start with a word game. Emil suggested a puzzle and explained that he liked searching for pieces. “That sounds enjoyable, but I'd prefer the word game first,” Sana replied after he finished. Later, they chose a title for a short comic they were making. Sana suggested The Lost Key, while Emil liked The Secret Door. He had already written his title neatly on a piece of paper and smiled as he showed it. Sana looked at both titles.",
+      "reference_assessment_question": "How could Sana respond to Emil's title idea if she still prefers her own, without being dismissive or insulting?",
+      "difficulty_explanation": {
+        "situation_complexity": "A simple disagreement is enriched by one child's preparation.",
+        "social_cues": "Both views are direct, and the smile provides a simple cue.",
+        "educational_guidance": "The earlier reply models listening and constructive disagreement naturally.",
+        "transfer_of_learning": "Transfer from choosing a game to choosing a shared title.",
+        "reasoning_requirements": "Recognize Emil's effort while expressing a different preference respectfully."
+      }
+    },
+    {
+      "example_id": "E10-D",
+      "skill_id": "SK1",
+      "component_id": "C3",
+      "difficulty_level": "Beginner",
+      "label": "New draft",
+      "reference_story": "During a craft session, Nico suggested using thick cardboard for a model, while Aya preferred paper. Nico showed how the cardboard could stand upright. Aya listened and said, “That's useful, but I think paper would be easier for my design.” Later, they planned a short music activity together. Aya preferred a quiet song, while Nico suggested a lively rhythm. He tapped a pattern he had practiced and asked if they could use it. Aya still wanted the quieter song and listened to the end of his rhythm.",
+      "reference_assessment_question": "How could Aya respond to Nico's rhythm idea if she still prefers a quiet song, without being dismissive or insulting?",
+      "difficulty_explanation": {
+        "situation_complexity": "A simple shared choice includes a practiced rhythm.",
+        "social_cues": "Views are explicit and the practice is a clear additional cue.",
+        "educational_guidance": "Aya acknowledges a useful idea before stating her alternative.",
+        "transfer_of_learning": "Transfer from choosing materials to planning music.",
+        "reasoning_requirements": "Use the practice cue to frame a constructive reply."
+      }
+    },
+    {
+      "example_id": "E11",
+      "skill_id": "SK1",
+      "component_id": "C3",
+      "difficulty_level": "Intermediate",
+      "label": "Original (preserved)",
+      "reference_story": "On a bike ride, Talia suggested a path through the woods. Karim pointed to a longer path by the river. Talia said, “The river sounds nice, especially on a hot day. I'd prefer the woods because we have only half an hour.” Karim put the map between them. Later, they wrote an announcement for their school club. Talia drafted a short message with the time and place. Karim drew a colorful border and added jokes. He had spent his lunch break on it and slid the page toward Talia.",
+      "reference_assessment_question": "How could Talia respond to Karim’s announcement if she still wants a short message, without dismissing or insulting his idea?",
+      "difficulty_explanation": {
+        "situation_complexity": "The second disagreement involves a shared task, clarity and Karim’s effort.",
+        "social_cues": "The time spent and the way Karim offers the page suggest investment in his work.",
+        "educational_guidance": "The first dialogue models acknowledging a reason and explaining a different preference.",
+        "transfer_of_learning": "Transfer from a travel decision to giving feedback on shared writing.",
+        "reasoning_requirements": "Use contextual evidence to recognize effort while expressing a constructive preference."
+      }
+    },
+    {
+      "example_id": "E11-B",
+      "skill_id": "SK1",
+      "component_id": "C3",
+      "difficulty_level": "Intermediate",
+      "label": "New draft",
+      "reference_story": "At a club, Lina wanted to put their model on a high shelf. Jasper explained that shorter visitors might not see it. Lina listened and said, “That makes sense. I'd still use the high shelf for the taller model, with the small one below.” Later, they planned a sign for their display. Lina had drafted a short title that could be read from across the room. Jasper had filled a page with drawings and detailed descriptions during his break. He placed the page over Lina's draft and began pointing out its details.",
+      "reference_assessment_question": "How could Lina respond to Jasper's sign idea if she still prefers a short title, without dismissing or insulting him?",
+      "difficulty_explanation": {
+        "situation_complexity": "A shared display involves readability, effort and competing design priorities.",
+        "social_cues": "The detailed page and time spent imply investment in Jasper's idea.",
+        "educational_guidance": "A brief contextual reply models listening and constructive disagreement.",
+        "transfer_of_learning": "Transfer from placing models to giving feedback on a sign.",
+        "reasoning_requirements": "Connect the purpose of the sign and Jasper's effort in a respectful response."
+      }
+    },
+    {
+      "example_id": "E11-C",
+      "skill_id": "SK1",
+      "component_id": "C3",
+      "difficulty_level": "Intermediate",
+      "label": "New draft",
+      "reference_story": "At a map table, Noura suggested a long route through the park. Emil explained that the shorter path had more shade. Noura listened, checked the map and said, “The shade would help, but I'd like to take the longer path while we have time.” Later, they planned a small reading event. Noura had chosen a short story so they could leave time for drawing. Emil brought a longer comic he had marked with his favorite scenes. He opened it to a funny page and pushed his plan toward her.",
+      "reference_assessment_question": "How could Noura respond to Emil's comic idea if she still wants a short story, without dismissing or insulting him?",
+      "difficulty_explanation": {
+        "situation_complexity": "The shared event combines time, activity goals and the other child's preparation.",
+        "social_cues": "The marked scenes and presentation imply interest and effort.",
+        "educational_guidance": "The initial reply acknowledges a relevant reason without a full lesson.",
+        "transfer_of_learning": "Transfer from route planning to planning a reading activity.",
+        "reasoning_requirements": "Connect the schedule goal and Emil's interest while expressing a different view."
+      }
+    },
+    {
+      "example_id": "E11-D",
+      "skill_id": "SK1",
+      "component_id": "C3",
+      "difficulty_level": "Intermediate",
+      "label": "New draft",
+      "reference_story": "At a model workshop, Sara wanted to make a wide path for toy cars. Pavel explained that a narrow path would leave room for trees. Sara listened, looked at his sketch and said, “I like the trees, but I'd keep more space for the cars.” Later, they designed a page for their club booklet. Sara prepared a large map that would be easy to follow. Pavel had drawn several little landmarks, hoping they would help readers recognize the route. He spent time placing them around the map and showed Sara his page.",
+      "reference_assessment_question": "How could Sara respond to Pavel's page design if she still prefers a large map, without dismissing or insulting his idea?",
+      "difficulty_explanation": {
+        "situation_complexity": "A shared layout includes usability, available space and the other child's work.",
+        "social_cues": "The drawings and their arrangement imply Pavel's purpose and effort.",
+        "educational_guidance": "The demonstration models a short reasoned disagreement.",
+        "transfer_of_learning": "Transfer from model construction to shared publication design.",
+        "reasoning_requirements": "Connect map readability and the value of landmarks in a respectful response."
+      }
+    },
+    {
+      "example_id": "E12",
+      "skill_id": "SK1",
+      "component_id": "C3",
+      "difficulty_level": "Advanced",
+      "label": "Original (preserved)",
+      "reference_story": "At a building club, Aisha favored a wide model bridge, while Daniel wanted a tall one. Daniel showed her how toy boats could pass underneath. Aisha tried his idea, then pointed to the narrow space left for cars. “Could we make the road wider?” she asked. Later, they helped plan a community event. Aisha drafted a quiet welcome activity for new visitors. Daniel had practiced a lively team game with his younger cousins and brought his game cards. He set them beside Aisha's plan, ready to explain how the game worked.",
+      "reference_assessment_question": "How could Aisha respond to Daniel’s game idea if she still prefers a quiet welcome activity, while disagreeing respectfully without dismissing or mocking him?",
+      "difficulty_explanation": {
+        "situation_complexity": "A joint decision involves different ideas, preparation and the needs of new visitors.",
+        "social_cues": "Daniel’s practice and game cards suggest effort; the goals of both proposals must be considered.",
+        "educational_guidance": "The first scene models testing a viewpoint and offering a constructive alternative naturally.",
+        "transfer_of_learning": "Transfer from a physical design problem to planning a social event.",
+        "reasoning_requirements": "Combine the other person’s effort, the group purpose and one’s own preference into a respectful response or constructive alternative."
+      }
+    },
+    {
+      "example_id": "E12-B",
+      "skill_id": "SK1",
+      "component_id": "C3",
+      "difficulty_level": "Advanced",
+      "label": "New draft",
+      "reference_story": "At a craft club, Arman wanted a tall model tower, while Lucia showed him a wider base. Arman waited while she demonstrated its balance, then tried a tall section on the base. “Could we leave a little more height here?” he asked. Later, they planned an activity for new club members. Arman had prepared simple picture cards that needed no instructions. Lucia had spent the week adapting a puzzle game for children working in pairs. She set her game beside his cards and opened the first puzzle, ready to explain her plan.",
+      "reference_assessment_question": "How could Arman respond to Lucia's puzzle game idea if he still prefers the picture cards, while disagreeing respectfully without dismissing or mocking her?",
+      "difficulty_explanation": {
+        "situation_complexity": "A shared welcome activity combines accessibility, cooperation and prior preparation.",
+        "social_cues": "Lucia's materials and preparation indicate her investment and purpose.",
+        "educational_guidance": "Arman models testing the other view and offering an alternative through action and dialogue.",
+        "transfer_of_learning": "Transfer from a structural model problem to planning an inclusive activity.",
+        "reasoning_requirements": "Integrate the newcomers' needs, Lucia's effort and Arman's own preference in a constructive response."
+      }
+    },
+    {
+      "example_id": "E12-C",
+      "skill_id": "SK1",
+      "component_id": "C3",
+      "difficulty_level": "Advanced",
+      "label": "New draft",
+      "reference_story": "At a drawing club, Ruba wanted a large picture on their poster. Leon showed how his short labels helped explain the smaller pictures. Ruba studied the labels and moved one under her drawing. “Could we keep this picture a little larger?” she asked. Later, they planned a park display for a club walk. Ruba prepared a simple map to help visitors find the paths. Leon had spent several visits sketching hidden flowers and made detailed cards to help visitors spot them. He placed his cards beside her map, leaving the center open for the display plan.",
+      "reference_assessment_question": "How could Ruba respond to Leon's flower card idea if she still prefers a simple map, while disagreeing respectfully without dismissing or mocking him?",
+      "difficulty_explanation": {
+        "situation_complexity": "A joint display involves navigation, discovery and investment in different proposals.",
+        "social_cues": "Leon’s repeated visits and prepared cards convey his motives indirectly.",
+        "educational_guidance": "Ruba models considering another proposal and suggesting a constructive adjustment.",
+        "transfer_of_learning": "Transfer from a poster design to planning an outdoor information display.",
+        "reasoning_requirements": "Weigh the visitors' needs and both children's preparations in a respectful disagreement."
+      }
+    },
+    {
+      "example_id": "E12-D",
+      "skill_id": "SK1",
+      "component_id": "C3",
+      "difficulty_level": "Advanced",
+      "label": "New draft",
+      "reference_story": "At a science club, Diego proposed a large model of a planet. Hala showed him how a smaller one would fit beside the labels. Diego waited for her demonstration, tried the smaller model and asked whether there was room for a larger picture. Later, they planned the final activity of a short club meeting. Diego prepared a quick experiment that would leave time to tidy the room. Hala had practiced a demonstration with moving paper shapes and brought the materials arranged in order. She placed her tray beside his equipment and unfolded her plan.",
+      "reference_assessment_question": "How could Diego respond to Hala's demonstration idea if he still prefers the quick experiment, while disagreeing respectfully without dismissing or mocking her?",
+      "difficulty_explanation": {
+        "situation_complexity": "A shared meeting has competing activity goals, time constraints and meaningful preparation.",
+        "social_cues": "Hala's arranged materials and plan suggest effort without a direct declaration.",
+        "educational_guidance": "Diego naturally listens, tests the suggestion and offers a constructive alternative.",
+        "transfer_of_learning": "Transfer from model layout to managing a shared meeting activity.",
+        "reasoning_requirements": "Integrate time, preparation and each proposal's value into an independent respectful reply."
+      }
+    }
+  ]
+}
