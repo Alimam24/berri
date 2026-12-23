@@ -16,7 +16,7 @@ import yaml
 from fastapi.testclient import TestClient
 from jsonschema import Draft202012Validator
 
-from app import ROOT, create_app, read_catalog
+from app import ROOT, assessment_objective, create_app, read_catalog
 from drawings import render_strokes
 from store import Store
 
@@ -42,17 +42,26 @@ class FixtureModel:
 
 
 class ContractTest(unittest.TestCase):
+    skill_objective = "skill.problem_solving_fixture"
+
     def setUp(self):
         self.scratch = tempfile.TemporaryDirectory()
         self.addCleanup(self.scratch.cleanup)
         self.filename = Path(self.scratch.name) / "service.sqlite3"
         self.token = uid()
+        registry = Path(self.scratch.name) / "test-skill-registry.json"
+        registry.write_text(json.dumps({"version": "test-only", "skills": [{
+            "id": "fixture", "catalogue_id": "fixture", "display_name": "Test fixture",
+            "source_objectives": [self.skill_objective],
+        }]}))
         environment = patch.dict(os.environ, {
             "BERRI_ENVIRONMENT": "test",
             "BERRI_SERVICE_TOKEN": self.token,
             "BERRI_PATH2_DB": str(self.filename),
             "BERRI_PATH2_RETENTION_DAYS": "0",
             "BERRI_PATH2_SCENES": str(ROOT / "scenes"),
+            "BERRI_PATH2_SKILL_OBJECTIVE": self.skill_objective,
+            "BERRI_PATH2_SKILL_REGISTRY_FILE": str(registry),
         })
         environment.start()
         self.addCleanup(environment.stop)
@@ -195,6 +204,102 @@ class ContractTest(unittest.TestCase):
         self.model.release.set()
         self.assertEqual(self.client.get("/v1/executions/" + execution["execution_id"]).status_code, 404)
         self.assertEqual(self.query().json()["result"]["tries"], 0)
+
+    def finish_challenges(self, labels):
+        for index, (challenge, label) in enumerate(zip(read_catalog(), labels, strict=True), 1):
+            if label is not None:
+                self.model.label = label
+                drawing = self.post(self.drawing(challenge["id"]))
+                self.assertEqual(drawing.status_code, 202)
+                self.assertEqual(self.poll(drawing.json()["execution_id"])["status"], "completed")
+            completion = self.complete(challenge["id"])
+            response = self.post(completion)
+            self.assertEqual(response.status_code, 200, response.text)
+            progress = response.json()["result"]["progress"]
+            self.assertEqual(progress[0], {
+                "objective": "metric.problem_solving.challenge_completion", "level": None,
+                "score": 20 * index, "details": {"done": index, "total": 5, "unit": "percent"},
+            })
+            self.assertEqual(len(progress), 1 if index < 5 else 2)
+        return completion, response.json()
+
+    def test_assessment_scoring(self):
+        for labels, score, counts, stars in (
+            (["Correct"] * 5, 100, (5, 0, 0), 15),
+            (["Partially Correct"] * 5, 50, (0, 5, 0), 10),
+            (["Incorrect"] * 5, 0, (0, 0, 5), 5),
+            (["Correct"] * 2 + ["Partially Correct"] * 2 + ["Incorrect"], 60, (2, 2, 1), 11),
+        ):
+            with self.subTest(score=score):
+                self.child = uid()
+                _, final = self.finish_challenges(labels)
+                observation = final["result"]["progress"][1]
+                self.assertEqual(observation["objective"], self.skill_objective)
+                self.assertEqual(observation["score"], score)
+                details = observation["details"]
+                self.assertEqual(tuple(details[f"{outcome}_count"] for outcome in
+                                       ("correct", "partially_correct", "incorrect")), counts)
+                self.assertEqual(details["earned_stars"], stars)
+                self.assertEqual(details["maximum_stars"], 15)
+                self.assertEqual(details["completed_challenges"], 5)
+                self.assertEqual(details["total_challenges"], 5)
+                self.assertEqual(details["completion_percentage"], 100)
+                self.assertEqual(details["source"], "path_2")
+                self.assertEqual(details["scoring_version"], "1.0")
+                self.assertEqual(details["attempt_policy"], "last_attempt")
+
+    def test_assessment_objective_requires_registry_mapping(self):
+        with patch.dict(os.environ, {"BERRI_PATH2_SKILL_OBJECTIVE": ""}):
+            self.assertIsNone(assessment_objective())
+        with patch.dict(os.environ, {"BERRI_PATH2_SKILL_OBJECTIVE": "skill.unmapped_fixture"}):
+            with self.assertRaisesRegex(RuntimeError, "appear exactly once"):
+                assessment_objective()
+
+    def test_assessment_skips_missing_historical_attempt(self):
+        for index, challenge in enumerate(read_catalog()):
+            challenge_id = challenge["id"]
+            drawing = self.post(self.drawing(challenge_id)).json()
+            self.assertEqual(self.poll(drawing["execution_id"])["status"], "completed")
+            if index == 4:
+                with closing(sqlite3.connect(self.filename)) as db, db:
+                    db.execute("DELETE FROM executions WHERE child=? AND challenge='PS-101' AND strokes IS NOT NULL",
+                               (self.child,))
+            completion = self.post(self.complete(challenge_id)).json()
+            self.assertEqual(len(completion["result"]["progress"]), 1)
+        self.assertEqual(completion["result"]["progress"][0]["score"], 100)
+
+    def test_assessment_last_successful_attempt_and_restart(self):
+        for label in ("Correct", "Incorrect", "Partially Correct"):
+            self.model.label = label
+            drawing = self.post(self.drawing()).json()
+            self.assertEqual(self.poll(drawing["execution_id"])["status"], "completed")
+        self.model.label = "invalid"
+        self.model.release.clear()
+        try:
+            pending = self.post(self.drawing()).json()
+            refused = self.post(self.complete())
+            self.assertEqual(refused.status_code, 409)
+            self.assertEqual(refused.json()["error"]["message"], "Wait for the drawing result first.")
+        finally:
+            self.model.release.set()
+        self.assertEqual(self.poll(pending["execution_id"])["status"], "failed")
+        completion, final = self.finish_challenges([None] + ["Correct"] * 4)
+        assessment = final["result"]["progress"][1]
+        self.assertEqual(assessment["score"], 90)
+        self.assertEqual(assessment["details"]["challenge.PS-101.outcome"], "partially_correct")
+        self.assertEqual(assessment["details"]["challenge.PS-101.stars"], 2)
+        self.assertEqual(self.post(completion).json(), final)
+        self.assertEqual(self.post({**completion, "request_id": uid()}).status_code, 409)
+        self.stack.close()
+        with TestClient(create_app(lambda: self.model), headers=self.headers) as restarted:
+            self.assertEqual(restarted.post("/v1/executions", json=completion).json(), final)
+            self.assertEqual(restarted.get(f"/v1/executions/{final['execution_id']}").json(), final)
+        with closing(sqlite3.connect(self.filename)) as db:
+            self.assertEqual(db.execute("SELECT count(*) FROM completions").fetchone()[0], 5)
+            self.assertEqual(db.execute(
+                "SELECT count(*) FROM executions WHERE json_extract(result, '$.progress[1].objective') = ?",
+                (self.skill_objective,),
+            ).fetchone()[0], 1)
 
     def test_worker_unavailable_and_database_lock(self):
         with self.assertRaisesRegex(RuntimeError, "Another Path 2 process"):

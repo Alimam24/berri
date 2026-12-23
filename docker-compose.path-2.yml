@@ -27,9 +27,17 @@ services:
       BERRI_PATH2_PLACEMENT: cpu-offload
       BERRI_PATH2_GPU_MEMORY_MIB: "2400"
       BERRI_PATH2_RETENTION_DAYS: ${BERRI_PATH2_RETENTION_DAYS:-0}
+      BERRI_PATH2_SKILL_OBJECTIVE: ${BERRI_PATH2_SKILL_OBJECTIVE:-}
+      BERRI_PATH2_SKILL_REGISTRY_FILE: /central-contracts/skill-registry.json
       HF_HUB_OFFLINE: "1"
     volumes:
       - path2-data:/data
+      - type: bind
+        source: ${CENTRAL_BACKEND_DIR:-./services/central}/contracts
+        target: /central-contracts
+        read_only: true
+        bind:
+          create_host_path: false
       - type: bind
         source: ${PATH_2_MODEL_DIR:-./.models/89644892e4d85e24eaac8bacfd4f463576704203}
         target: /models/89644892e4d85e24eaac8bacfd4f463576704203

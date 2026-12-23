@@ -14,6 +14,11 @@ export const colors = {
   inkMuted: '#6B4A5A', // Ink 600: secondary text
   ink400: '#9C7486', // input borders, upcoming steps (not text)
   disabled: '#C59AAB',
+  gold: '#E8A416',
+  starEmpty: '#D8D5DA',
+  completedTint: '#DBF3EA',
+  completedBorder: '#9CCFBB',
+  completedDark: '#205E49',
   scrim: 'rgba(46,18,32,0.5)',
   drawingInk: '#000000', // the child's strokes only, never UI
 };

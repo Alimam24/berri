@@ -1,14 +1,13 @@
-// Lets the Progress screen tell the challenge flow "go to the next challenge"
-// when the child taps Next Challenge there and returns.
-const pending = {};
+// Pass the selected level back when the map opened from the drawing flow.
+const pending = new Map();
 
 export const nextSignal = {
-  request: (childId) => {
-    pending[String(childId)] = true;
+  request: (childId, challengeId) => {
+    pending.set(String(childId), challengeId);
   },
   take: (childId) => {
-    const had = !!pending[String(childId)];
-    delete pending[String(childId)];
-    return had;
+    const challengeId = pending.get(String(childId));
+    pending.delete(String(childId));
+    return challengeId;
   },
 };
