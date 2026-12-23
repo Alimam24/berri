@@ -55,6 +55,26 @@ def read_catalog():
     return sorted(items, key=lambda item: item["sort_order"])
 
 
+def assessment_objective():
+    objective = os.environ.get("BERRI_PATH2_SKILL_OBJECTIVE", "").strip()
+    if not objective:
+        return None
+    if not re.fullmatch(r"skill\.[a-z][a-z0-9_]{0,93}", objective):
+        raise RuntimeError("Invalid BERRI_PATH2_SKILL_OBJECTIVE")
+    registry = Path(os.environ.get("BERRI_PATH2_SKILL_REGISTRY_FILE", "contracts/skill-registry.json"))
+    try:
+        skills = json.loads(registry.read_bytes())["skills"]
+        objective_lists = [skill["source_objectives"] for skill in skills]
+        if any(not isinstance(objectives, list) for objectives in objective_lists):
+            raise ValueError("Invalid source_objectives list")
+        matches = sum(objectives.count(objective) for objectives in objective_lists)
+    except (OSError, ValueError, TypeError, KeyError) as error:
+        raise RuntimeError("Path 2 requires the approved skill registry when scoring is enabled") from error
+    if matches != 1:
+        raise RuntimeError("The Path 2 skill objective must appear exactly once in the approved skill registry")
+    return objective
+
+
 def inference_worker(store, model, stop, wake, retention_days):
     challenges = {entry["id"]: entry for entry in store.catalog}
     next_cleanup = 0
@@ -222,7 +242,7 @@ def create_app(model_loader=load_model):
 
     async def start_service(api, filename, promote_after, retention_days, loader):
         catalogue = read_catalog()
-        api.state.store = Store(filename, catalogue, promote_after)
+        api.state.store = Store(filename, catalogue, promote_after, assessment_objective())
         model = None
         try:
             for entry in catalogue:

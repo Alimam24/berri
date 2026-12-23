@@ -1,7 +1,7 @@
 // Talks to the Berri Central Backend (/api/v1). The address comes from mobile/.env (written by 2-start.bat).
 // The app never calls a Path service directly: activity steps go through Central sessions and executions,
 // and read-only screens use Central's Path queries.
-import { createDrawingExecutions } from './problem/execution.js';
+import { createDrawingExecutions, isDrawingOutcome } from './problem/execution.js';
 import { createPath1Executions } from './path1/executions.js';
 
 export const API_URL = (process.env.EXPO_PUBLIC_API_URL || 'http://127.0.0.1:8100').replace(/\/+$/, '');
@@ -241,4 +241,20 @@ export const api = {
   pendingDrawing: (childId) => drawingExecutions.pending(childId),
   runDrawing: (childId, options) => drawingExecutions.run(childId, options),
   challengeProgress: (childId) => query(childId, 'path_2', 'progress'),
+  challengeOutcomes: async (childId) => {
+    const outcomes = Object.create(null);
+    let offset = 0;
+    let total;
+    do {
+      const page = await get(`/children/${childId}/results?path=path_2&limit=100&offset=${offset}`);
+      for (const { summary } of page.items) {
+        if (summary.activity === 'drawing_challenge' && isDrawingOutcome(summary.outcome)) {
+          outcomes[summary.challenge_id] ??= summary.outcome;
+        }
+      }
+      offset += page.items.length;
+      total = page.items.length ? page.total : offset;
+    } while (offset < total);
+    return outcomes;
+  },
 };

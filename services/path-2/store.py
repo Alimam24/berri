@@ -11,9 +11,10 @@ class PathError(Exception):
 
 
 class Store:
-    def __init__(self, filename, catalog, promote_after=3):
+    def __init__(self, filename, catalog, promote_after=3, skill_objective=None):
         self.filename, self.catalog = filename, catalog
         self.promote_after = promote_after
+        self.skill_objective = skill_objective
         filename.parent.mkdir(parents=True, exist_ok=True)
         with self.connect(write=True) as db:
             db.execute("""
@@ -160,14 +161,59 @@ class Store:
         db.execute("INSERT INTO completions VALUES (?, ?, ?, ?)", (child, challenge, kind, strokes))
         progress = self.progress(db, child)
         outcome = json.loads(attempts[-1]["result"])["output"]["outcome"]
+        updates = [{"objective": "metric.problem_solving.challenge_completion", "level": None,
+                    "score": 100 * progress["done"] / progress["total"],
+                    "details": {"unit": "percent", "done": progress["done"], "total": progress["total"]}}]
+        assessment = self.assessment(db, child, progress["items"])
+        if assessment is not None:
+            updates.append(assessment)
         return {
             "kind": "activity_summary",
             "summary": {"activity": "drawing_challenge", "challenge_id": challenge, "completion": kind,
                         "outcome": outcome},
-            "progress": [{"objective": "metric.problem_solving.challenge_completion", "level": None,
-                          "score": 100 * progress["done"] / progress["total"],
-                          "details": {"unit": "percent", "done": progress["done"], "total": progress["total"]}}],
+            "progress": updates,
             "output": {"kind": kind, "strokes": json.loads(strokes), "next": self.current(db, child)},
+        }
+
+    def assessment(self, db, child, items):
+        if not self.skill_objective or len(items) != 5 or any(item["status"] != "done" for item in items):
+            return None
+        counts = {"correct": 0, "partially_correct": 0, "incorrect": 0}
+        stars_by_outcome = {"correct": 3, "partially_correct": 2, "incorrect": 1}
+        challenge_details = {}
+        earned_stars = 0
+        for item in items:
+            challenge = item["id"]
+            attempts = self.attempts(db, child, challenge)
+            if not attempts:
+                return None
+            outcome = json.loads(attempts[-1]["result"])["output"].get("outcome")
+            if outcome not in counts:
+                return None
+            counts[outcome] += 1
+            stars = stars_by_outcome[outcome]
+            earned_stars += stars
+            challenge_details[f"challenge.{challenge}.outcome"] = outcome
+            challenge_details[f"challenge.{challenge}.stars"] = stars
+        completed = sum(counts.values())
+        return {
+            "objective": self.skill_objective,
+            "level": None,
+            "score": 100 * (counts["correct"] + 0.5 * counts["partially_correct"]) / completed,
+            "details": {
+                "correct_count": counts["correct"],
+                "partially_correct_count": counts["partially_correct"],
+                "incorrect_count": counts["incorrect"],
+                "completed_challenges": completed,
+                "total_challenges": len(items),
+                "completion_percentage": 100 * completed / len(items),
+                "earned_stars": earned_stars,
+                "maximum_stars": 3 * len(items),
+                **challenge_details,
+                "attempt_policy": "last_attempt",
+                "source": "path_2",
+                "scoring_version": "1.0",
+            },
         }
 
     def claim(self):

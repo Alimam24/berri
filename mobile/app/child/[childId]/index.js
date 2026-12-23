@@ -85,7 +85,7 @@ export default function ChildProfile() {
           icon="edit-3"
           title="Problem solving"
           line={ps ? `${ps.done} of ${ps.total} drawing challenges done` : 'Progress unavailable right now'}
-          onPress={() => router.push(`/problem/${childId}`)}
+          onPress={() => router.push(`/problem/${childId}/progress`)}
         />
       </View>
 

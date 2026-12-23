@@ -8,7 +8,7 @@ from sqlalchemy import select
 
 from app.core.exceptions import PathServiceUnavailable
 from app.core.security import utcnow
-from app.database.models import Deletion, Event, ProgressRecord
+from app.database.models import Challenge, Deletion, Event, ProgressRecord
 from app.schemas.execution import (
     PathExecutionResponse,
     PathQueryResponse,
@@ -127,6 +127,73 @@ async def test_profile_and_reconciliation(make_api, tmp_path, monkeypatch):
     assert (await parent.get(rec)).json()["status"] == "ok"
     activity["targeted_skills"] = ["beta"]
     assert (await parent.get(rec)).status_code == 502
+
+
+async def test_path_2_completion_records_assessment_once(make_api, tmp_path, monkeypatch):
+    objective = "skill.problem_solving_fixture"
+    metric = "metric.problem_solving.challenge_completion"
+    registry = tmp_path / "test-skill-registry.json"
+    registry.write_text(json.dumps({"version": "test-only", "skills": [{
+        "id": "fixture", "catalogue_id": "fixture", "display_name": "Test fixture",
+        "source_objectives": [objective],
+    }]}))
+    api = await make_api(skill_registry_file=str(registry))
+    state = api.app.state
+    async with state.sessionmaker() as db:
+        challenge = await db.get(Challenge, "p2.river")
+        challenge.path_metadata = {**challenge.path_metadata, "challenge_id": "PS-112"}
+        await db.commit()
+    parent = await api.register()
+    child = (await parent.add_child())["id"]
+    progress_url = f"/api/v1/children/{child}/progress"
+    profile_before = (await parent.get(progress_url)).json()["skill_profile"]["skills"]
+    assert profile_before[0]["status"] == "unassessed"
+    session = (await parent.start_session(child, "path_2"))["id"]
+    url = f"/api/v1/sessions/{session}/executions"
+    details = {
+        "source": "path_2", "scoring_version": "1.0", "attempt_policy": "last_attempt",
+        "completed_challenges": 5, "total_challenges": 5, "completion_percentage": 100,
+        "correct_count": 2, "partially_correct_count": 2, "incorrect_count": 1,
+        "earned_stars": 11, "maximum_stars": 15,
+        "challenge.PS-112.outcome": "incorrect", "challenge.PS-112.stars": 1,
+    }
+    payload = {
+        "kind": "activity_summary",
+        "summary": {"activity": "drawing_challenge", "challenge_id": "PS-112", "completion": "effort",
+                    "outcome": "incorrect"},
+        "progress": [
+            {"objective": metric, "score": 100, "details": {"unit": "percent", "done": 5, "total": 5}},
+            {"objective": objective, "score": 60, "details": details},
+        ],
+        "output": {"kind": "effort", "strokes": [[[1, 2], [3, 4]]], "next": {"finished": True}},
+    }
+
+    async def execute(req, _correlation):
+        return await read("path-2-final", req.request_id, _correlation)
+
+    async def read(execution_id, request_id, _correlation):
+        return PathExecutionResponse(
+            request_id=request_id, execution_id=execution_id, status="completed", result=payload,
+        )
+
+    client = state.paths.get("path_2")
+    monkeypatch.setattr(client, "execute", execute)
+    monkeypatch.setattr(client, "get_execution", read)
+    body = {"request_id": str(uuid.uuid4()), "challenge_id": "p2.river",
+            "input": {"action": "complete_challenge", "challenge_id": "PS-112"}}
+    first = await parent.post(url, json=body)
+    replay = await parent.post(url, json=body)
+    assert (first.status_code, replay.status_code) == (201, 200), (first.text, replay.text)
+    assert first.json()["id"] == replay.json()["id"]
+    async with state.sessionmaker() as db:
+        rows = (await db.scalars(select(ProgressRecord).where(ProgressRecord.child_id == uuid.UUID(child)))).all()
+        assert len(rows) == 2
+        records = {row.objective: row for row in rows}
+        assert records[metric].score == 100
+        assert records[objective].score == 60 and records[objective].details == details
+        assert records[objective].result_id == uuid.UUID(first.json()["result_id"])
+    skill = (await parent.get(progress_url)).json()["skill_profile"]["skills"][0]
+    assert (skill["status"], skill["score"], skill["objective"]) == ("assessed", 60, objective)
 
 
 async def test_pending(api, monkeypatch):

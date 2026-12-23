@@ -89,6 +89,14 @@ $job | ConvertTo-Json -Depth 10
 
 Configure `PATH_2_BASE_URL` to the service URL as seen from Central, and match `PATH_2_SERVICE_TOKEN` to `BERRI_SERVICE_TOKEN`. The service supports `submit_drawing`, `complete_challenge`, `current`, `progress`, polling, session acknowledgements and child erasure. The metric `metric.problem_solving.challenge_completion` reports catalog completion as a percentage from 0 to 100.
 
+### Problem Solving rubric
+
+Rubric version `1.0` is a project-defined measure of performance on the five Path 2 drawing challenges. It has no psychological validation. Each completed challenge contributes its last successfully evaluated attempt. Correct contributes `1.0`, Partially Correct `0.5`, and Incorrect `0.0`. After the fifth completion, the score is `100 × (correct_count + 0.5 × partially_correct_count) / completed_challenges`. Until there are five completions with usable evidence, Path 2 sends only the existing completion metric.
+
+Path 2 adds the skill observation to the final completion execution. Central stores it in `progress_records`. The details contain outcome counts, challenge coverage, total stars, and scalar fields such as `challenge.PS-101.outcome` and `challenge.PS-101.stars`. Stars follow the existing 1/2/3 display mapping and are descriptive metadata. Replaying a completion returns the original result, including after a restart.
+
+The canonical Problem Solving registry mapping is pending. After the registry is approved, supply it as `services/central/contracts/skill-registry.json` and set `BERRI_PATH2_SKILL_OBJECTIVE` to the approved entry’s `source_objectives` value. Compose mounts the contracts directory for Path 2. A standalone service can point `BERRI_PATH2_SKILL_REGISTRY_FILE` at the same registry. Path 2 checks that the configured objective appears exactly once. Leave the objective empty to keep publishing challenge completion alone. Enable it before a child’s fifth completion to capture the assessment. Existing completion records are preserved and this flow does not backfill them.
+
 The root Compose stack seeds Central from `contracts/path-2-challenges.json`. Use the same catalog to map each mobile scene to its PNG in `scenes/`. Those five PNGs are extracted from the original worksheets, fitted to 800 × 600 with white padding and no cropping. Display each full PNG in the 400 × 300 drawing canvas so its coordinates match the renderer. Use the worksheet PNGs as supplied, or set `BERRI_PATH2_SCENES` to a matching version. The versioned API description is `contracts/path-2.openapi.yaml`.
 
 ## Verify the backend and Kaggle parity

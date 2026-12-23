@@ -1,6 +1,5 @@
 // Child · Path 2 Problem Solving: the whole drawing-challenge flow on one route.
-// Screens: 1 Intro · 2 Assigned challenge · 3/4 Workspace + tools · 5 Processing ·
-// 6 Feedback · 7 Edit / Try Again · 8 Completion · "finished all" — plus edge cases.
+// Assigned challenge, drawing workspace, evaluation and completion.
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 import { router, useFocusEffect, useLocalSearchParams } from 'expo-router';
@@ -12,19 +11,13 @@ import { useLayout } from '../../../src/useLayout';
 import {
   AppText, Button, Card, Chip, Dialog, ErrorView, IconButton, LoadingView, Screen, Toast, TopBar,
 } from '../../../src/components';
-import { colors } from '../../../src/theme';
+import { colors, space } from '../../../src/theme';
+import ChallengeResultModal from '../../../src/problem/ChallengeResultModal';
 import DrawingCanvas, { DrawingPreview } from '../../../src/problem/DrawingCanvas';
 import Toolbar from '../../../src/problem/Toolbar';
 import { Confetti, Magnifier, PopBadge, PulsingDots } from '../../../src/problem/FlowParts';
 import { PICTURE_H, PICTURE_W, isNearlyBlank } from '../../../src/problem/strokes';
 import { worksheetId } from '../../../src/problem/execution';
-
-// Four outcomes → four encouraging screens. The outcome name itself is never shown.
-const FEEDBACK = {
-  correct: { title: 'Amazing!', message: 'You found a way to solve the problem!', icon: 'star-outline' },
-  partially_correct: { title: 'Great idea!', message: 'You’re almost there. Can you improve it?', icon: 'lightbulb-on-outline' },
-  incorrect: { title: 'That’s okay!', message: 'Every problem has different possibilities. Give it another try!', icon: 'refresh' },
-};
 
 const MIN_PROCESSING_MS = 1500;
 const SLOW_MS = 10000;
@@ -64,7 +57,6 @@ function DrawingFlow({ childId }) {
 
   // dialogs and toasts
   const [confirmClear, setConfirmClear] = useState(false);
-  const [confirmFresh, setConfirmFresh] = useState(false);
   const [toast, setToast] = useState(null); // {message, id, duration, icon}
 
   const strokesRef = useRef(strokes);
@@ -95,9 +87,9 @@ function DrawingFlow({ childId }) {
       }
       if (!worksheetId(now.challenge)) throw new Error('This worksheet is unavailable.');
       if (draft && draft.challengeId === now.challenge.id && draft.strokes && draft.strokes.length) {
-        setResumeDraft(draft); // "Continue your drawing?" shows before Screen 1 and 2
+        setResumeDraft(draft);
       }
-      setPhase('intro');
+      setPhase('challenge');
     } catch (e) {
       setLoadError(e);
       setPhase('error');
@@ -108,12 +100,16 @@ function DrawingFlow({ childId }) {
     load();
   }, [childId]);
 
-  // Back from the Progress screen after "Next Challenge" / "Back to home".
+  // The progress map signals when the child chooses the next challenge.
   const onFocusRef = useRef(null);
   onFocusRef.current = () => {
-    if (!nextSignal.take(childId)) return;
-    if (phase === 'complete') nextChallenge();
-    else if (phase === 'finished') router.back();
+    const selected = nextSignal.take(childId);
+    if (selected === undefined) return;
+    if (phase === 'complete' && selected === completion?.next?.challenge?.id) {
+      nextChallenge();
+    } else {
+      load();
+    }
   };
   useFocusEffect(
     useCallback(() => {
@@ -222,18 +218,12 @@ function DrawingFlow({ childId }) {
     }
   };
 
-  // ---------- after feedback ----------
-  const editDrawing = () => {
+  const recoverDrawing = () => {
     setWorksheetStatus('loading');
-    resetHistory(); // same lines, same picture; undo history restarts
+    resetHistory();
     setTool('pen');
     setPhase('workspace');
     showToast('Your drawing is back!', { duration: 2000, icon: 'check' });
-  };
-
-  const startFresh = () => {
-    setConfirmFresh(false);
-    openWorkspace({ keep: false });
   };
 
   const continueOn = () => runDrawing({ action: 'complete_challenge', current });
@@ -259,7 +249,7 @@ function DrawingFlow({ childId }) {
   };
 
   const exit = () => router.back();
-  const goProgress = () => router.push(`/problem/${childId}/progress`);
+  const goProgress = () => router.push({ pathname: '/problem/[childId]/progress', params: { childId, fromDrawing: '1' } });
 
   // ======================================================================
   if (phase === 'loading') return <Screen><LoadingView /></Screen>;
@@ -267,74 +257,7 @@ function DrawingFlow({ childId }) {
 
   const challenge = current && current.challenge;
 
-  // ---------- Screen 1 · Introduction ----------
-  if (phase === 'intro') {
-    const collageW = Math.min(isLandscape ? layout.width * 0.4 : layout.width - pagePadding * 2 - 40, isTablet ? 460 : 300);
-    const text = (
-      <View style={isLandscape ? { flex: 1 } : undefined}>
-        <AppText variant="display" center={!isLandscape} style={{ marginTop: isLandscape ? 0 : 16 }}>
-          Problem Solvers!
-        </AppText>
-        <AppText variant="body" center={!isLandscape} style={{ marginTop: 8 }}>
-          Look at the picture, think of an idea, and draw it to solve the problem!
-        </AppText>
-        <View style={styles.steps}>
-          {[['eye', 'Look'], ['edit-2', 'Draw'], ['send', 'Share']].map(([icon, label], i) => (
-            <View key={label} style={styles.step}>
-              <View style={styles.stepIcon}>
-                <Feather name={icon} size={24} color={colors.primaryDark} />
-              </View>
-              <AppText variant="caption" color={colors.inkMuted} style={{ marginTop: 4 }}>
-                {i + 1}
-              </AppText>
-              <AppText variant="label">{label}</AppText>
-            </View>
-          ))}
-        </View>
-        {isLandscape ? <Button title="Start" icon="arrow-right" onPress={() => setPhase('challenge')} style={{ marginTop: 20 }} /> : null}
-      </View>
-    );
-    return (
-      <Screen wide={isLandscape}>
-        <TopBar onExit={exit} />
-        <View style={[{ flex: 1, justifyContent: 'center' }, isLandscape && { flexDirection: 'row', alignItems: 'center', gap: 32 }]}>
-          <DrawingPreview scene={worksheetId(challenge)} width={collageW} />
-          {text}
-        </View>
-        {!isLandscape ? (
-          <View style={{ paddingBottom: 16 }}>
-            <Button title="Start" icon="arrow-right" onPress={() => setPhase('challenge')} />
-          </View>
-        ) : null}
-        <Dialog
-          visible={!!resumeDraft}
-          title="Continue your drawing?"
-          message={`You were working on “${challenge ? challenge.title : ''}”.`}
-          safeLabel="Continue drawing"
-          onSafe={() => {
-            const d = resumeDraft;
-            setResumeDraft(null);
-            setStrokes(d.strokes);
-            openWorkspace({ keep: true });
-          }}
-          otherLabel="Start fresh"
-          onOther={() => {
-            setResumeDraft(null);
-            drafts.clear(childId);
-            openWorkspace({ keep: false }); // same challenge, clean canvas
-          }}
-        >
-          {resumeDraft ? (
-            <View style={{ marginTop: 16, alignItems: 'center' }}>
-              <DrawingPreview scene={challenge.scene} strokes={resumeDraft.strokes} width={220} />
-            </View>
-          ) : null}
-        </Dialog>
-      </Screen>
-    );
-  }
-
-  // ---------- Screen 2 · Assigned challenge (the system chose it; no list, no skip) ----------
+  // ---------- Screen 2 · Assigned challenge ----------
   if (phase === 'challenge') {
     const picW = isLandscape ? Math.min(layout.width * 0.5, (layout.height - 140) * (PICTURE_W / PICTURE_H)) : layout.width - pagePadding * 2;
     return (
@@ -359,6 +282,30 @@ function DrawingFlow({ childId }) {
             <Button title="Start Drawing" icon="edit-2" onPress={() => openWorkspace()} />
           </View>
         ) : null}
+        <Dialog
+          visible={!!resumeDraft}
+          title="Continue your drawing?"
+          message={`You were working on “${challenge.title}”.`}
+          safeLabel="Continue drawing"
+          onSafe={() => {
+            const d = resumeDraft;
+            setResumeDraft(null);
+            setStrokes(d.strokes);
+            openWorkspace({ keep: true });
+          }}
+          otherLabel="Start fresh"
+          onOther={() => {
+            setResumeDraft(null);
+            drafts.clear(childId);
+            openWorkspace({ keep: false }); // same challenge, clean canvas
+          }}
+        >
+          {resumeDraft ? (
+            <View style={{ marginTop: 16, alignItems: 'center' }}>
+              <DrawingPreview scene={challenge.scene} strokes={resumeDraft.strokes} width={220} />
+            </View>
+          ) : null}
+        </Dialog>
       </Screen>
     );
   }
@@ -501,7 +448,7 @@ function DrawingFlow({ childId }) {
           {!pending && operation === 'complete_challenge' && result
             ? <Button title="Back to feedback" onPress={() => setPhase('feedback')} />
             : !pending && sendError?.code !== 'unsupported_result'
-              ? <Button title="Back to my drawing" onPress={editDrawing} />
+              ? <Button title="Back to my drawing" onPress={recoverDrawing} />
               : null}
           <Button title={pending ? 'Check later' : 'Go back'} variant="secondary" onPress={exit} />
         </View>
@@ -509,78 +456,27 @@ function DrawingFlow({ childId }) {
     );
   }
 
-  // ---------- Screens 6 + 7 · Feedback, Edit / Try Again ----------
+  // ---------- Evaluation ----------
   if (phase === 'feedback' && result) {
-    const fb = FEEDBACK[result.outcome];
-    const solved = result.outcome === 'correct';
-    const promote = result.promote_continue;
-    const drawW = isLandscape ? Math.min(layout.width * 0.45, (layout.height - 120) * (PICTURE_W / PICTURE_H)) : Math.min(layout.width - pagePadding * 2, 520);
-    const actions = solved ? (
-      <>
-        <Button title="Continue" icon="arrow-right" onPress={continueOn} />
-        <Button title="Edit My Drawing" variant="secondary" icon="edit-2" onPress={editDrawing} />
-        <Button title="Try Again" variant="text" onPress={() => setConfirmFresh(true)} />
-      </>
-    ) : (
-      <>
-        <Button title="Edit My Drawing" icon="edit-2" onPress={editDrawing} />
-        <Button title="Try Again" variant="secondary" onPress={() => setConfirmFresh(true)} />
-        <Button title="Continue" variant={promote ? 'outline' : 'text'} onPress={continueOn} />
-      </>
-    );
-    const message = (
-      <View style={isLandscape ? { flex: 1 } : { alignItems: 'center' }}>
-        <PopBadge icon={fb.icon} size={isTablet ? 112 : 88} />
-        <AppText variant="title" center style={{ marginTop: 12 }}>
-          {fb.title}
-        </AppText>
-        <AppText variant="body" center style={{ marginTop: 4 }}>
-          {fb.message}
-        </AppText>
-        {promote ? (
-          <Card tone="blush" style={{ marginTop: 12, padding: 14 }}>
-            <AppText variant="small" center>
-              You’ve worked hard on this one! Keep trying, or move on and come back later.
-            </AppText>
-          </Card>
-        ) : null}
-        {isLandscape ? <View style={{ gap: 10, marginTop: 16, alignSelf: 'stretch' }}>{actions}</View> : null}
-      </View>
-    );
-    const drawing = (
-      <View style={{ marginTop: isLandscape ? 0 : 16, alignItems: 'center' }}>
-        <AppText variant="label" color={colors.inkMuted} style={{ alignSelf: 'flex-start', marginBottom: 6 }}>
-          Your idea
-        </AppText>
-        {/* not touchable: tapping the drawing does nothing, to avoid surprises */}
-        <DrawingPreview scene={challenge.scene} strokes={strokes} width={drawW} />
-      </View>
-    );
+    const aspect = PICTURE_W / PICTURE_H;
+    const drawW = isLandscape
+      ? Math.min(layout.width * 0.45, Math.max(100, layout.height - 120) * aspect)
+      : Math.min(layout.width - pagePadding * 2, 560);
     return (
-      <Screen scroll={!isLandscape} wide={isLandscape}>
-        {solved ? <Confetti width={layout.width} /> : null}
-        <TopBar onExit={exit} />
-        {isLandscape ? (
-          <View style={{ flex: 1, flexDirection: 'row', alignItems: 'center', gap: 28 }}>
-            {drawing}
-            {message}
-          </View>
-        ) : (
-          <>
-            {message}
-            {drawing}
-            <View style={{ gap: 10, marginTop: 20 }}>{actions}</View>
-          </>
-        )}
-        <Toast {...(toast || {})} message={toast && toast.message} onHide={() => setToast(null)} />
-        <Dialog
-          visible={confirmFresh}
-          title="Start with a clean page?"
-          message="Your lines will be removed. The picture stays the same."
-          safeLabel="Keep my drawing"
-          onSafe={() => setConfirmFresh(false)}
-          otherLabel="Yes, start fresh"
-          onOther={startFresh}
+      <Screen wide={isLandscape} padded={!isLandscape}>
+        <View
+          accessibilityElementsHidden
+          importantForAccessibility="no-hide-descendants"
+          style={{ flex: 1, alignItems: isLandscape ? 'flex-start' : 'center', justifyContent: isLandscape ? 'center' : 'flex-start', paddingVertical: space.l }}
+        >
+          <AppText variant="label" color={colors.inkMuted} style={{ marginBottom: space.s }}>Your idea</AppText>
+          <DrawingPreview scene={worksheetId(challenge)} strokes={strokes} width={drawW} />
+        </View>
+        <ChallengeResultModal
+          result={result}
+          onRetry={() => openWorkspace({ keep: false })}
+          onContinue={continueOn}
+          onExit={exit}
         />
       </Screen>
     );
@@ -603,7 +499,7 @@ function DrawingFlow({ childId }) {
         </AppText>
         <View style={{ gap: 10, marginTop: 20, alignSelf: 'stretch' }}>
           <Button title="Next Challenge" icon="arrow-right" onPress={nextChallenge} />
-          <Button title="See My Progress" variant="secondary" icon="grid" onPress={goProgress} />
+          <Button title="See My Progress" variant="secondary" icon="map" onPress={goProgress} />
         </View>
       </View>
     );
@@ -651,17 +547,14 @@ function DrawingFlow({ childId }) {
         </AppText>
       </View>
       <View style={{ gap: 10, paddingBottom: 16 }}>
-        <Button title="Back to home" icon="home" onPress={exit} />
-        <Button title="See My Progress" variant="secondary" icon="grid" onPress={goProgress} />
+        <Button title="Back to home" icon="home" onPress={() => router.dismissTo(`/child/${childId}`)} />
+        <Button title="See My Progress" variant="secondary" icon="map" onPress={goProgress} />
       </View>
     </Screen>
   );
 }
 
 const styles = StyleSheet.create({
-  steps: { flexDirection: 'row', justifyContent: 'center', gap: 28, marginTop: 20 },
-  step: { alignItems: 'center' },
-  stepIcon: { width: 56, height: 56, borderRadius: 28, backgroundColor: colors.secondary, alignItems: 'center', justifyContent: 'center' },
   banner: { flexDirection: 'row', alignItems: 'center', backgroundColor: colors.secondary, borderRadius: 18, paddingLeft: 14, paddingRight: 4, minHeight: 52 },
   hintCover: { ...StyleSheet.absoluteFillObject, alignItems: 'center', justifyContent: 'flex-end' },
   hint: { position: 'absolute', backgroundColor: colors.surface, borderRadius: 22, padding: 16, maxWidth: 340, borderWidth: 2, borderColor: colors.primary, elevation: 4 },

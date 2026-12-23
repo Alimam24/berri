@@ -66,20 +66,22 @@ export function PopBadge({ icon, size = 104 }) {
 }
 
 // Gentle confetti in brand colours. Plays once (about 1.5 s), then nothing moves.
-export function Confetti({ width }) {
+export function Confetti({ width, subtle = false }) {
   const pieces = useRef(
-    Array.from({ length: 22 }, (_, i) => ({
+    Array.from({ length: subtle ? 10 : 22 }, (_, i) => ({
       x: (i * 97) % Math.max(width, 1),
       delay: (i % 6) * 60,
-      color: [colors.primary, colors.blush200, colors.primaryDark, colors.secondary][i % 4],
+      color: [colors.primary, colors.blush200, subtle ? colors.gold : colors.primaryDark, colors.secondary][i % 4],
       v: new Animated.Value(0),
     }))
   ).current;
   useEffect(() => {
-    Animated.parallel(
+    const animation = Animated.parallel(
       pieces.map((p) => Animated.timing(p.v, { toValue: 1, duration: 1300, delay: p.delay, easing: Easing.out(Easing.quad), useNativeDriver: true }))
-    ).start();
-  }, []);
+    );
+    animation.start();
+    return () => animation.stop();
+  }, [pieces]);
   return (
     <View pointerEvents="none" style={StyleSheet.absoluteFill}>
       {pieces.map((p, i) => (
@@ -87,6 +89,7 @@ export function Confetti({ width }) {
           key={i}
           style={[
             styles.piece,
+            subtle && styles.smallPiece,
             {
               left: p.x,
               backgroundColor: p.color,
@@ -108,4 +111,5 @@ const styles = StyleSheet.create({
   dot: { width: 12, height: 12, borderRadius: 6, backgroundColor: colors.primary },
   badge: { backgroundColor: colors.secondary, alignItems: 'center', justifyContent: 'center', alignSelf: 'center' },
   piece: { position: 'absolute', top: 0, width: 10, height: 14, borderRadius: 3 },
+  smallPiece: { width: 5, height: 8 },
 });
