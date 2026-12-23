@@ -64,11 +64,11 @@ async def test_real_stack():
             assessment = await step("start_assessment", skill_id=skill)
             aid = assessment["id"]
             for q in assessment["questions"]:
-                await step("save_answer", assessment_id=aid, question_id=q["id"], text=fixture["answers"][q["id"]])
+                await step("save_answer", assessment_id=aid, question_id=q["id"], text=fixture["answers"][q["id"]], skipped=False)
             await step("submit_assessment", assessment_id=aid)
-            assert await query("path_1", "report", assessment_id=aid)
+            assert {s["id"] for s in (await query("path_1", "report"))["skills"]} == {"SK1", "SK2"}
             story = await step("new_story", skill_id=skill)
-            await step("story_progress", story_id=story["id"], scene=len(story["scenes"]))
+            await step("story_progress", story_id=story["id"])
             assert (await step("story_answer", story_id=story["id"], text=fixture["story_answer"]))[
                 "status"
             ] == "answered"

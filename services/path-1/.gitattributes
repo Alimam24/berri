@@ -1,0 +1,4 @@
+# Keep the exact bytes used by Junior's asset checks on Windows and Linux.
+*.json -text
+generation/prompts/*.txt -text
+research/rag/** -text

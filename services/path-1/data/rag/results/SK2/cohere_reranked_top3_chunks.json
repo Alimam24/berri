@@ -1,0 +1,1062 @@
+{
+  "experiment_id": "EXP-G12",
+  "skill_id": "SK2",
+  "source_experiment_id": "EXP-05",
+  "query_template": "concise_construct_v1",
+  "top_k": 3,
+  "test_cases": [
+    {
+      "test_case_id": "TC13",
+      "query": {
+        "test_scenario_id": "TC13",
+        "skill_id": "SK2",
+        "skill_name": "Cooperation",
+        "component_id": "C1",
+        "component_name": "Working Toward a Shared Goal",
+        "learning_objective_id": "LO1",
+        "learning_objective": "Explain why a group task needs everyone, and choose actions that help the whole group succeed.",
+        "assessment_objective": "Can the child recognize the importance of a shared group goal and identify an appropriate action that supports it when it differs from a personal preference?",
+        "difficulty_level": "True Beginner",
+        "query": "Target Age Group:\nChildren aged 9–12 years.\n\nRetrieval Objective:\nRetrieve relevant, scientifically grounded, and practically applicable research knowledge to support the generation of an age-appropriate educational story and assessment question aligned with the selected component, learning objective, assessment objective, and difficulty level.\n\nThe retrieved knowledge should support:\n\n- Age-appropriate cognitive and social development.\n- Effective teaching and learning strategies for the selected component.\n- Educational story and scenario design.\n- Assessment question design.\n- Appropriate scaffolding, social cues, and reasoning demands according to the assigned difficulty level.\n- Psychological and developmental considerations relevant to the target age group."
+      },
+      "dense_query": "Component: Working Toward a Shared Goal (positive interdependence in cooperative learning)\n\nLearning Objective: Explain why a group task needs everyone, and choose actions that help the whole group succeed.\n\nAssessment Objective: Can the child recognize the importance of a shared group goal and identify an appropriate action that supports it when it differs from a personal preference?\n\nDifficulty Level: True Beginner\n\nTarget Age Group:\nChildren aged 9–12 years.",
+      "retrieval_method": "GTE-base + Dense",
+      "top_k": 3,
+      "retrieved_chunks": [
+        {
+          "chunk_id": "SK2_P01_CH002",
+          "text": "Cooperation is a fundamental aspect of human social life and a core component of prosocial behaviour.\nIt refers to the coordination of actions among individuals working toward a shared goal, in which\nmutual benefit is acknowledged and pursued (Bratman, 1992; Eisenberg & Miller, 1987). From a\ndevelopmental standpoint, cooperative behaviour begins to emerge early in life, with signs of joint\nattention and shared intentionality observable in infancy, typically between 0 and 3 years of age\n(Warneken & Tomasello, 2007, 2009). However, the ability to understand the value of cooperation, to\nengage in it strategically and to sustain it across complex social interactions matures gradually throughout\nchildhood (Grueneisen & Warneken, 2022). Especially during middle childhood, cooperation becomes\nmore cognitively demanding and goal-oriented, as children acquire a deeper understanding of others'\nperspectives, social norms and long-term consequences of their actions (Gülseven et al., 2021; Laible\net al., 2014). Overall, cooperation requires the ability to balance one's own needs with those of others\n(Gülseven et al., 2023). As such, it lies at the core of functioning in any social environment, including\nthe classroom. In everyday classroom life, cooperation may take the form of students jointly solving\na math problem, co-constructing a poster for a history project or negotiating roles during a science\nexperiment. Even routine activities, such as taking turns during discussions or organising materials\nfor a group task, require children to align their behaviour with that of their peers, anticipate others'\nneeds and contribute toward a collective outcome. However, cooperation is not an automatic behaviour,\nparticularly in childhood. It involves a set of complex cognitive, emotional and social skills that do\nnot emerge spontaneously in group settings. Therefore, it is unrealistic to expect children to cooperate\neffectively merely by placing them together or assigning them shared goals. While (some) children\nclearly possess the capacity to cooperate and may do so spontaneously in certain contexts, research\nshows that in classroom group-work settings cooperative behaviour does not reliably emerge or sustain\nitself without intentional structuring and instructional support. Instead, cooperation must be taught,\npromoted organized and practised over time. Like any other developmental skill, it requires guided\nsupport, repeated opportunities for engagement and a structured environment in which cooperative",
+          "metadata": {
+            "document_id": "SK2_P01",
+            "document_name": "Brit J of Edu Psychol - 2026 - Zagni - Just put them in a group  Teaching cooperation in childhood  Behavioural effects of.pdf",
+            "skill_id": "SK2",
+            "component_ids": [
+              "C1"
+            ],
+            "section": "INTRODUCTION",
+            "page_start": 2,
+            "page_end": 2,
+            "token_count": 479
+          },
+          "rank": 1,
+          "original_rank": 2,
+          "rerank_score": 0.680539
+        },
+        {
+          "chunk_id": "SK2_P01_CH006",
+          "text": "Cooperation must be intentionally cultivated through evidence-based design principles. Decades of\nresearch, most notably by Johnson and Johnson (2009), have identified core elements essential to\neffective CL: positive interdependence, individual accountability, explicit teaching of social skills and\ngroup processing.\n\nThese structural components are critical to transforming group work into a cooperative experience.\nFor example, positive interdependence ensures that students perceive their success as linked to that of\ntheir peers, encouraging mutual support and joint responsibility. Individual accountability guarantees\nthat each student remains engaged and contributes meaningfully to the group's task. Group processing helps students reflect on both their academic performance and the quality of their collaboration\n(Johnson & Johnson, 2013; Zagni & Van Ryzin, 2024). Explicit teaching of social skills supports students' development of key interpersonal competencies, such as active listening, turn-taking or help seeking, since CL structures offer authentic, recurring opportunities to practise and refine these abilities\nwithin meaningful peer interactions (Zagni et al., 2025).\n\nThere is a great deal of research supporting the hypothesis that these design elements are critical to\nsupporting the development of cooperative behaviours. For example, a study by Gillies (2004) found\nthat students engaged in CL activities exhibited increased helping behaviours and more positive peer\ninteractions compared to those in traditional learning settings. Similarly, Johnson and Johnson (2009)\nreported that CL not only improves academic achievement but also promotes interpersonal skills and\nmutual support among students. A meta-analysis by Roseth et al. (2008) emphasized that the effects\nof CL are attenuated when fidelity of implementation is lower. These findings underscore the importance of implementing high-fidelity CL strategies to cultivate cooperative behaviours in educational\nenvironments.\n\nMore recent studies continue to support these findings. For example, a study by Gillies (2016) found\nthat CL strategies lead to improved student engagement and cooperation. Additionally, Van Ryzin and\nRoseth (2019) conducted a cluster-randomized trial involving 15 middle schools and found that CL not",
+          "metadata": {
+            "document_id": "SK2_P01",
+            "document_name": "Brit J of Edu Psychol - 2026 - Zagni - Just put them in a group  Teaching cooperation in childhood  Behavioural effects of.pdf",
+            "skill_id": "SK2",
+            "component_ids": [
+              "C1"
+            ],
+            "section": "Key design principles for effective cooperative learning",
+            "page_start": 3,
+            "page_end": 3,
+            "token_count": 413
+          },
+          "rank": 2,
+          "original_rank": 3,
+          "rerank_score": 0.62209207
+        },
+        {
+          "chunk_id": "SK2_P01_CH012",
+          "text": "To foster cooperative behaviour, each lesson in the intervention was structured using one of three\nevidence-based Cooperative Learning formats (group inquiry, group project and jigsaw), each of which\nincorporated all key design principles. These methodologies were selected for their effectiveness in\npromoting peer interaction, interdependence and collaborative engagement (Van Ryzin & Roseth, 2018).\n\nRegardless of the specific socio-emotional skill targeted in each module – whether active listening, turn-taking, help seeking/giving or conflict resolution – cooperation was a constant requirement embedded\nin the design of the learning environment.\n\nAll three CL structures emphasize positive interdependence and individual accountability, which\nare widely recognized as the foundational mechanisms of cooperation (Buchs et al., 2017; Johnson\n& Johnson, 2009). In group projects, students depended on one another to complete distinct but\ncomplementary components of a shared task (task-based interdependence). In group inquiry, each\nchild assumed a specific role that contributed to the group's problem-solving process (role-based interdependence). In the jigsaw format, each student was responsible for mastering and then teaching\na portion of the content to their peers, reinforcing mutual reliance and equal participation. In all\nformats, the successful completion of the task depended on the active contribution of every group\nmember.\n\nThis structure helped students understand, through direct experience, that achieving the lesson's objective required cooperation: not simply working side by side, but actively supporting one\nanother to reach a shared goal. Rather than being an abstract ideal, cooperation became a necessity\nembedded in the task's logic: “I can only succeed if you do too.” This aligns with theoretical perspectives\nthat define cooperation as coordinated action toward mutual benefit (Bratman, 1992; Gülseven\net al., 2023).",
+          "metadata": {
+            "document_id": "SK2_P01",
+            "document_name": "Brit J of Edu Psychol - 2026 - Zagni - Just put them in a group  Teaching cooperation in childhood  Behavioural effects of.pdf",
+            "skill_id": "SK2",
+            "component_ids": [
+              "C1"
+            ],
+            "section": "CL intervention and cooperative Behaviours",
+            "page_start": 6,
+            "page_end": 7,
+            "token_count": 377
+          },
+          "rank": 3,
+          "original_rank": 1,
+          "rerank_score": 0.5828235
+        }
+      ],
+      "original_chunk_ids": [
+        "SK2_P01_CH012",
+        "SK2_P01_CH002",
+        "SK2_P01_CH006",
+        "SK2_P01_CH007",
+        "SK2_P01_CH022"
+      ],
+      "original_top_k": 5,
+      "rerank_query": "Target Age Group:\nChildren aged 9–12 years.\n\nRetrieval Objective:\nRetrieve relevant, scientifically grounded, and practically applicable research knowledge to support the generation of an age-appropriate educational story and assessment question aligned with the selected component, learning objective, assessment objective, and difficulty level.\n\nThe retrieved knowledge should support:\n\n- Age-appropriate cognitive and social development.\n- Effective teaching and learning strategies for the selected component.\n- Educational story and scenario design.\n- Assessment question design.\n- Appropriate scaffolding, social cues, and reasoning demands according to the assigned difficulty level.\n- Psychological and developmental considerations relevant to the target age group.\nSkill: Cooperation\nComponent: Working Toward a Shared Goal\nLearning Objective: Explain why a group task needs everyone, and choose actions that help the whole group succeed.\nAssessment Objective: Can the child recognize the importance of a shared group goal and identify an appropriate action that supports it when it differs from a personal preference?\nDifficulty Level: True Beginner",
+      "reranker_model": "rerank-v4.0-fast"
+    },
+    {
+      "test_case_id": "TC14",
+      "query": {
+        "test_scenario_id": "TC14",
+        "skill_id": "SK2",
+        "skill_name": "Cooperation",
+        "component_id": "C1",
+        "component_name": "Working Toward a Shared Goal",
+        "learning_objective_id": "LO1",
+        "learning_objective": "Explain why a group task needs everyone, and choose actions that help the whole group succeed.",
+        "assessment_objective": "Can the child recognize the importance of a shared group goal and identify an appropriate action that supports it when it differs from a personal preference?",
+        "difficulty_level": "Beginner",
+        "query": "Target Age Group:\nChildren aged 9–12 years.\n\nRetrieval Objective:\nRetrieve relevant, scientifically grounded, and practically applicable research knowledge to support the generation of an age-appropriate educational story and assessment question aligned with the selected component, learning objective, assessment objective, and difficulty level.\n\nThe retrieved knowledge should support:\n\n- Age-appropriate cognitive and social development.\n- Effective teaching and learning strategies for the selected component.\n- Educational story and scenario design.\n- Assessment question design.\n- Appropriate scaffolding, social cues, and reasoning demands according to the assigned difficulty level.\n- Psychological and developmental considerations relevant to the target age group."
+      },
+      "dense_query": "Component: Working Toward a Shared Goal (positive interdependence in cooperative learning)\n\nLearning Objective: Explain why a group task needs everyone, and choose actions that help the whole group succeed.\n\nAssessment Objective: Can the child recognize the importance of a shared group goal and identify an appropriate action that supports it when it differs from a personal preference?\n\nDifficulty Level: Beginner\n\nTarget Age Group:\nChildren aged 9–12 years.",
+      "retrieval_method": "GTE-base + Dense",
+      "top_k": 3,
+      "retrieved_chunks": [
+        {
+          "chunk_id": "SK2_P01_CH002",
+          "text": "Cooperation is a fundamental aspect of human social life and a core component of prosocial behaviour.\nIt refers to the coordination of actions among individuals working toward a shared goal, in which\nmutual benefit is acknowledged and pursued (Bratman, 1992; Eisenberg & Miller, 1987). From a\ndevelopmental standpoint, cooperative behaviour begins to emerge early in life, with signs of joint\nattention and shared intentionality observable in infancy, typically between 0 and 3 years of age\n(Warneken & Tomasello, 2007, 2009). However, the ability to understand the value of cooperation, to\nengage in it strategically and to sustain it across complex social interactions matures gradually throughout\nchildhood (Grueneisen & Warneken, 2022). Especially during middle childhood, cooperation becomes\nmore cognitively demanding and goal-oriented, as children acquire a deeper understanding of others'\nperspectives, social norms and long-term consequences of their actions (Gülseven et al., 2021; Laible\net al., 2014). Overall, cooperation requires the ability to balance one's own needs with those of others\n(Gülseven et al., 2023). As such, it lies at the core of functioning in any social environment, including\nthe classroom. In everyday classroom life, cooperation may take the form of students jointly solving\na math problem, co-constructing a poster for a history project or negotiating roles during a science\nexperiment. Even routine activities, such as taking turns during discussions or organising materials\nfor a group task, require children to align their behaviour with that of their peers, anticipate others'\nneeds and contribute toward a collective outcome. However, cooperation is not an automatic behaviour,\nparticularly in childhood. It involves a set of complex cognitive, emotional and social skills that do\nnot emerge spontaneously in group settings. Therefore, it is unrealistic to expect children to cooperate\neffectively merely by placing them together or assigning them shared goals. While (some) children\nclearly possess the capacity to cooperate and may do so spontaneously in certain contexts, research\nshows that in classroom group-work settings cooperative behaviour does not reliably emerge or sustain\nitself without intentional structuring and instructional support. Instead, cooperation must be taught,\npromoted organized and practised over time. Like any other developmental skill, it requires guided\nsupport, repeated opportunities for engagement and a structured environment in which cooperative",
+          "metadata": {
+            "document_id": "SK2_P01",
+            "document_name": "Brit J of Edu Psychol - 2026 - Zagni - Just put them in a group  Teaching cooperation in childhood  Behavioural effects of.pdf",
+            "skill_id": "SK2",
+            "component_ids": [
+              "C1"
+            ],
+            "section": "INTRODUCTION",
+            "page_start": 2,
+            "page_end": 2,
+            "token_count": 479
+          },
+          "rank": 1,
+          "original_rank": 2,
+          "rerank_score": 0.6856128
+        },
+        {
+          "chunk_id": "SK2_P01_CH006",
+          "text": "Cooperation must be intentionally cultivated through evidence-based design principles. Decades of\nresearch, most notably by Johnson and Johnson (2009), have identified core elements essential to\neffective CL: positive interdependence, individual accountability, explicit teaching of social skills and\ngroup processing.\n\nThese structural components are critical to transforming group work into a cooperative experience.\nFor example, positive interdependence ensures that students perceive their success as linked to that of\ntheir peers, encouraging mutual support and joint responsibility. Individual accountability guarantees\nthat each student remains engaged and contributes meaningfully to the group's task. Group processing helps students reflect on both their academic performance and the quality of their collaboration\n(Johnson & Johnson, 2013; Zagni & Van Ryzin, 2024). Explicit teaching of social skills supports students' development of key interpersonal competencies, such as active listening, turn-taking or help seeking, since CL structures offer authentic, recurring opportunities to practise and refine these abilities\nwithin meaningful peer interactions (Zagni et al., 2025).\n\nThere is a great deal of research supporting the hypothesis that these design elements are critical to\nsupporting the development of cooperative behaviours. For example, a study by Gillies (2004) found\nthat students engaged in CL activities exhibited increased helping behaviours and more positive peer\ninteractions compared to those in traditional learning settings. Similarly, Johnson and Johnson (2009)\nreported that CL not only improves academic achievement but also promotes interpersonal skills and\nmutual support among students. A meta-analysis by Roseth et al. (2008) emphasized that the effects\nof CL are attenuated when fidelity of implementation is lower. These findings underscore the importance of implementing high-fidelity CL strategies to cultivate cooperative behaviours in educational\nenvironments.\n\nMore recent studies continue to support these findings. For example, a study by Gillies (2016) found\nthat CL strategies lead to improved student engagement and cooperation. Additionally, Van Ryzin and\nRoseth (2019) conducted a cluster-randomized trial involving 15 middle schools and found that CL not",
+          "metadata": {
+            "document_id": "SK2_P01",
+            "document_name": "Brit J of Edu Psychol - 2026 - Zagni - Just put them in a group  Teaching cooperation in childhood  Behavioural effects of.pdf",
+            "skill_id": "SK2",
+            "component_ids": [
+              "C1"
+            ],
+            "section": "Key design principles for effective cooperative learning",
+            "page_start": 3,
+            "page_end": 3,
+            "token_count": 413
+          },
+          "rank": 2,
+          "original_rank": 3,
+          "rerank_score": 0.63123065
+        },
+        {
+          "chunk_id": "SK2_P01_CH012",
+          "text": "To foster cooperative behaviour, each lesson in the intervention was structured using one of three\nevidence-based Cooperative Learning formats (group inquiry, group project and jigsaw), each of which\nincorporated all key design principles. These methodologies were selected for their effectiveness in\npromoting peer interaction, interdependence and collaborative engagement (Van Ryzin & Roseth, 2018).\n\nRegardless of the specific socio-emotional skill targeted in each module – whether active listening, turn-taking, help seeking/giving or conflict resolution – cooperation was a constant requirement embedded\nin the design of the learning environment.\n\nAll three CL structures emphasize positive interdependence and individual accountability, which\nare widely recognized as the foundational mechanisms of cooperation (Buchs et al., 2017; Johnson\n& Johnson, 2009). In group projects, students depended on one another to complete distinct but\ncomplementary components of a shared task (task-based interdependence). In group inquiry, each\nchild assumed a specific role that contributed to the group's problem-solving process (role-based interdependence). In the jigsaw format, each student was responsible for mastering and then teaching\na portion of the content to their peers, reinforcing mutual reliance and equal participation. In all\nformats, the successful completion of the task depended on the active contribution of every group\nmember.\n\nThis structure helped students understand, through direct experience, that achieving the lesson's objective required cooperation: not simply working side by side, but actively supporting one\nanother to reach a shared goal. Rather than being an abstract ideal, cooperation became a necessity\nembedded in the task's logic: “I can only succeed if you do too.” This aligns with theoretical perspectives\nthat define cooperation as coordinated action toward mutual benefit (Bratman, 1992; Gülseven\net al., 2023).",
+          "metadata": {
+            "document_id": "SK2_P01",
+            "document_name": "Brit J of Edu Psychol - 2026 - Zagni - Just put them in a group  Teaching cooperation in childhood  Behavioural effects of.pdf",
+            "skill_id": "SK2",
+            "component_ids": [
+              "C1"
+            ],
+            "section": "CL intervention and cooperative Behaviours",
+            "page_start": 6,
+            "page_end": 7,
+            "token_count": 377
+          },
+          "rank": 3,
+          "original_rank": 1,
+          "rerank_score": 0.58472174
+        }
+      ],
+      "original_chunk_ids": [
+        "SK2_P01_CH012",
+        "SK2_P01_CH002",
+        "SK2_P01_CH006",
+        "SK2_P01_CH007",
+        "SK2_P01_CH022"
+      ],
+      "original_top_k": 5,
+      "rerank_query": "Target Age Group:\nChildren aged 9–12 years.\n\nRetrieval Objective:\nRetrieve relevant, scientifically grounded, and practically applicable research knowledge to support the generation of an age-appropriate educational story and assessment question aligned with the selected component, learning objective, assessment objective, and difficulty level.\n\nThe retrieved knowledge should support:\n\n- Age-appropriate cognitive and social development.\n- Effective teaching and learning strategies for the selected component.\n- Educational story and scenario design.\n- Assessment question design.\n- Appropriate scaffolding, social cues, and reasoning demands according to the assigned difficulty level.\n- Psychological and developmental considerations relevant to the target age group.\nSkill: Cooperation\nComponent: Working Toward a Shared Goal\nLearning Objective: Explain why a group task needs everyone, and choose actions that help the whole group succeed.\nAssessment Objective: Can the child recognize the importance of a shared group goal and identify an appropriate action that supports it when it differs from a personal preference?\nDifficulty Level: Beginner",
+      "reranker_model": "rerank-v4.0-fast"
+    },
+    {
+      "test_case_id": "TC15",
+      "query": {
+        "test_scenario_id": "TC15",
+        "skill_id": "SK2",
+        "skill_name": "Cooperation",
+        "component_id": "C1",
+        "component_name": "Working Toward a Shared Goal",
+        "learning_objective_id": "LO1",
+        "learning_objective": "Explain why a group task needs everyone, and choose actions that help the whole group succeed.",
+        "assessment_objective": "Can the child recognize the importance of a shared group goal and identify an appropriate action that supports it when it differs from a personal preference?",
+        "difficulty_level": "Intermediate",
+        "query": "Target Age Group:\nChildren aged 9–12 years.\n\nRetrieval Objective:\nRetrieve relevant, scientifically grounded, and practically applicable research knowledge to support the generation of an age-appropriate educational story and assessment question aligned with the selected component, learning objective, assessment objective, and difficulty level.\n\nThe retrieved knowledge should support:\n\n- Age-appropriate cognitive and social development.\n- Effective teaching and learning strategies for the selected component.\n- Educational story and scenario design.\n- Assessment question design.\n- Appropriate scaffolding, social cues, and reasoning demands according to the assigned difficulty level.\n- Psychological and developmental considerations relevant to the target age group."
+      },
+      "dense_query": "Component: Working Toward a Shared Goal (positive interdependence in cooperative learning)\n\nLearning Objective: Explain why a group task needs everyone, and choose actions that help the whole group succeed.\n\nAssessment Objective: Can the child recognize the importance of a shared group goal and identify an appropriate action that supports it when it differs from a personal preference?\n\nDifficulty Level: Intermediate\n\nTarget Age Group:\nChildren aged 9–12 years.",
+      "retrieval_method": "GTE-base + Dense",
+      "top_k": 3,
+      "retrieved_chunks": [
+        {
+          "chunk_id": "SK2_P01_CH002",
+          "text": "Cooperation is a fundamental aspect of human social life and a core component of prosocial behaviour.\nIt refers to the coordination of actions among individuals working toward a shared goal, in which\nmutual benefit is acknowledged and pursued (Bratman, 1992; Eisenberg & Miller, 1987). From a\ndevelopmental standpoint, cooperative behaviour begins to emerge early in life, with signs of joint\nattention and shared intentionality observable in infancy, typically between 0 and 3 years of age\n(Warneken & Tomasello, 2007, 2009). However, the ability to understand the value of cooperation, to\nengage in it strategically and to sustain it across complex social interactions matures gradually throughout\nchildhood (Grueneisen & Warneken, 2022). Especially during middle childhood, cooperation becomes\nmore cognitively demanding and goal-oriented, as children acquire a deeper understanding of others'\nperspectives, social norms and long-term consequences of their actions (Gülseven et al., 2021; Laible\net al., 2014). Overall, cooperation requires the ability to balance one's own needs with those of others\n(Gülseven et al., 2023). As such, it lies at the core of functioning in any social environment, including\nthe classroom. In everyday classroom life, cooperation may take the form of students jointly solving\na math problem, co-constructing a poster for a history project or negotiating roles during a science\nexperiment. Even routine activities, such as taking turns during discussions or organising materials\nfor a group task, require children to align their behaviour with that of their peers, anticipate others'\nneeds and contribute toward a collective outcome. However, cooperation is not an automatic behaviour,\nparticularly in childhood. It involves a set of complex cognitive, emotional and social skills that do\nnot emerge spontaneously in group settings. Therefore, it is unrealistic to expect children to cooperate\neffectively merely by placing them together or assigning them shared goals. While (some) children\nclearly possess the capacity to cooperate and may do so spontaneously in certain contexts, research\nshows that in classroom group-work settings cooperative behaviour does not reliably emerge or sustain\nitself without intentional structuring and instructional support. Instead, cooperation must be taught,\npromoted organized and practised over time. Like any other developmental skill, it requires guided\nsupport, repeated opportunities for engagement and a structured environment in which cooperative",
+          "metadata": {
+            "document_id": "SK2_P01",
+            "document_name": "Brit J of Edu Psychol - 2026 - Zagni - Just put them in a group  Teaching cooperation in childhood  Behavioural effects of.pdf",
+            "skill_id": "SK2",
+            "component_ids": [
+              "C1"
+            ],
+            "section": "INTRODUCTION",
+            "page_start": 2,
+            "page_end": 2,
+            "token_count": 479
+          },
+          "rank": 1,
+          "original_rank": 2,
+          "rerank_score": 0.69562757
+        },
+        {
+          "chunk_id": "SK2_P01_CH006",
+          "text": "Cooperation must be intentionally cultivated through evidence-based design principles. Decades of\nresearch, most notably by Johnson and Johnson (2009), have identified core elements essential to\neffective CL: positive interdependence, individual accountability, explicit teaching of social skills and\ngroup processing.\n\nThese structural components are critical to transforming group work into a cooperative experience.\nFor example, positive interdependence ensures that students perceive their success as linked to that of\ntheir peers, encouraging mutual support and joint responsibility. Individual accountability guarantees\nthat each student remains engaged and contributes meaningfully to the group's task. Group processing helps students reflect on both their academic performance and the quality of their collaboration\n(Johnson & Johnson, 2013; Zagni & Van Ryzin, 2024). Explicit teaching of social skills supports students' development of key interpersonal competencies, such as active listening, turn-taking or help seeking, since CL structures offer authentic, recurring opportunities to practise and refine these abilities\nwithin meaningful peer interactions (Zagni et al., 2025).\n\nThere is a great deal of research supporting the hypothesis that these design elements are critical to\nsupporting the development of cooperative behaviours. For example, a study by Gillies (2004) found\nthat students engaged in CL activities exhibited increased helping behaviours and more positive peer\ninteractions compared to those in traditional learning settings. Similarly, Johnson and Johnson (2009)\nreported that CL not only improves academic achievement but also promotes interpersonal skills and\nmutual support among students. A meta-analysis by Roseth et al. (2008) emphasized that the effects\nof CL are attenuated when fidelity of implementation is lower. These findings underscore the importance of implementing high-fidelity CL strategies to cultivate cooperative behaviours in educational\nenvironments.\n\nMore recent studies continue to support these findings. For example, a study by Gillies (2016) found\nthat CL strategies lead to improved student engagement and cooperation. Additionally, Van Ryzin and\nRoseth (2019) conducted a cluster-randomized trial involving 15 middle schools and found that CL not",
+          "metadata": {
+            "document_id": "SK2_P01",
+            "document_name": "Brit J of Edu Psychol - 2026 - Zagni - Just put them in a group  Teaching cooperation in childhood  Behavioural effects of.pdf",
+            "skill_id": "SK2",
+            "component_ids": [
+              "C1"
+            ],
+            "section": "Key design principles for effective cooperative learning",
+            "page_start": 3,
+            "page_end": 3,
+            "token_count": 413
+          },
+          "rank": 2,
+          "original_rank": 3,
+          "rerank_score": 0.6402761
+        },
+        {
+          "chunk_id": "SK2_P01_CH012",
+          "text": "To foster cooperative behaviour, each lesson in the intervention was structured using one of three\nevidence-based Cooperative Learning formats (group inquiry, group project and jigsaw), each of which\nincorporated all key design principles. These methodologies were selected for their effectiveness in\npromoting peer interaction, interdependence and collaborative engagement (Van Ryzin & Roseth, 2018).\n\nRegardless of the specific socio-emotional skill targeted in each module – whether active listening, turn-taking, help seeking/giving or conflict resolution – cooperation was a constant requirement embedded\nin the design of the learning environment.\n\nAll three CL structures emphasize positive interdependence and individual accountability, which\nare widely recognized as the foundational mechanisms of cooperation (Buchs et al., 2017; Johnson\n& Johnson, 2009). In group projects, students depended on one another to complete distinct but\ncomplementary components of a shared task (task-based interdependence). In group inquiry, each\nchild assumed a specific role that contributed to the group's problem-solving process (role-based interdependence). In the jigsaw format, each student was responsible for mastering and then teaching\na portion of the content to their peers, reinforcing mutual reliance and equal participation. In all\nformats, the successful completion of the task depended on the active contribution of every group\nmember.\n\nThis structure helped students understand, through direct experience, that achieving the lesson's objective required cooperation: not simply working side by side, but actively supporting one\nanother to reach a shared goal. Rather than being an abstract ideal, cooperation became a necessity\nembedded in the task's logic: “I can only succeed if you do too.” This aligns with theoretical perspectives\nthat define cooperation as coordinated action toward mutual benefit (Bratman, 1992; Gülseven\net al., 2023).",
+          "metadata": {
+            "document_id": "SK2_P01",
+            "document_name": "Brit J of Edu Psychol - 2026 - Zagni - Just put them in a group  Teaching cooperation in childhood  Behavioural effects of.pdf",
+            "skill_id": "SK2",
+            "component_ids": [
+              "C1"
+            ],
+            "section": "CL intervention and cooperative Behaviours",
+            "page_start": 6,
+            "page_end": 7,
+            "token_count": 377
+          },
+          "rank": 3,
+          "original_rank": 1,
+          "rerank_score": 0.596057
+        }
+      ],
+      "original_chunk_ids": [
+        "SK2_P01_CH012",
+        "SK2_P01_CH002",
+        "SK2_P01_CH006",
+        "SK2_P01_CH007",
+        "SK2_P01_CH021"
+      ],
+      "original_top_k": 5,
+      "rerank_query": "Target Age Group:\nChildren aged 9–12 years.\n\nRetrieval Objective:\nRetrieve relevant, scientifically grounded, and practically applicable research knowledge to support the generation of an age-appropriate educational story and assessment question aligned with the selected component, learning objective, assessment objective, and difficulty level.\n\nThe retrieved knowledge should support:\n\n- Age-appropriate cognitive and social development.\n- Effective teaching and learning strategies for the selected component.\n- Educational story and scenario design.\n- Assessment question design.\n- Appropriate scaffolding, social cues, and reasoning demands according to the assigned difficulty level.\n- Psychological and developmental considerations relevant to the target age group.\nSkill: Cooperation\nComponent: Working Toward a Shared Goal\nLearning Objective: Explain why a group task needs everyone, and choose actions that help the whole group succeed.\nAssessment Objective: Can the child recognize the importance of a shared group goal and identify an appropriate action that supports it when it differs from a personal preference?\nDifficulty Level: Intermediate",
+      "reranker_model": "rerank-v4.0-fast"
+    },
+    {
+      "test_case_id": "TC16",
+      "query": {
+        "test_scenario_id": "TC16",
+        "skill_id": "SK2",
+        "skill_name": "Cooperation",
+        "component_id": "C1",
+        "component_name": "Working Toward a Shared Goal",
+        "learning_objective_id": "LO1",
+        "learning_objective": "Explain why a group task needs everyone, and choose actions that help the whole group succeed.",
+        "assessment_objective": "Can the child recognize the importance of a shared group goal and identify an appropriate action that supports it when it differs from a personal preference?",
+        "difficulty_level": "Advanced",
+        "query": "Target Age Group:\nChildren aged 9–12 years.\n\nRetrieval Objective:\nRetrieve relevant, scientifically grounded, and practically applicable research knowledge to support the generation of an age-appropriate educational story and assessment question aligned with the selected component, learning objective, assessment objective, and difficulty level.\n\nThe retrieved knowledge should support:\n\n- Age-appropriate cognitive and social development.\n- Effective teaching and learning strategies for the selected component.\n- Educational story and scenario design.\n- Assessment question design.\n- Appropriate scaffolding, social cues, and reasoning demands according to the assigned difficulty level.\n- Psychological and developmental considerations relevant to the target age group."
+      },
+      "dense_query": "Component: Working Toward a Shared Goal (positive interdependence in cooperative learning)\n\nLearning Objective: Explain why a group task needs everyone, and choose actions that help the whole group succeed.\n\nAssessment Objective: Can the child recognize the importance of a shared group goal and identify an appropriate action that supports it when it differs from a personal preference?\n\nDifficulty Level: Advanced\n\nTarget Age Group:\nChildren aged 9–12 years.",
+      "retrieval_method": "GTE-base + Dense",
+      "top_k": 3,
+      "retrieved_chunks": [
+        {
+          "chunk_id": "SK2_P01_CH002",
+          "text": "Cooperation is a fundamental aspect of human social life and a core component of prosocial behaviour.\nIt refers to the coordination of actions among individuals working toward a shared goal, in which\nmutual benefit is acknowledged and pursued (Bratman, 1992; Eisenberg & Miller, 1987). From a\ndevelopmental standpoint, cooperative behaviour begins to emerge early in life, with signs of joint\nattention and shared intentionality observable in infancy, typically between 0 and 3 years of age\n(Warneken & Tomasello, 2007, 2009). However, the ability to understand the value of cooperation, to\nengage in it strategically and to sustain it across complex social interactions matures gradually throughout\nchildhood (Grueneisen & Warneken, 2022). Especially during middle childhood, cooperation becomes\nmore cognitively demanding and goal-oriented, as children acquire a deeper understanding of others'\nperspectives, social norms and long-term consequences of their actions (Gülseven et al., 2021; Laible\net al., 2014). Overall, cooperation requires the ability to balance one's own needs with those of others\n(Gülseven et al., 2023). As such, it lies at the core of functioning in any social environment, including\nthe classroom. In everyday classroom life, cooperation may take the form of students jointly solving\na math problem, co-constructing a poster for a history project or negotiating roles during a science\nexperiment. Even routine activities, such as taking turns during discussions or organising materials\nfor a group task, require children to align their behaviour with that of their peers, anticipate others'\nneeds and contribute toward a collective outcome. However, cooperation is not an automatic behaviour,\nparticularly in childhood. It involves a set of complex cognitive, emotional and social skills that do\nnot emerge spontaneously in group settings. Therefore, it is unrealistic to expect children to cooperate\neffectively merely by placing them together or assigning them shared goals. While (some) children\nclearly possess the capacity to cooperate and may do so spontaneously in certain contexts, research\nshows that in classroom group-work settings cooperative behaviour does not reliably emerge or sustain\nitself without intentional structuring and instructional support. Instead, cooperation must be taught,\npromoted organized and practised over time. Like any other developmental skill, it requires guided\nsupport, repeated opportunities for engagement and a structured environment in which cooperative",
+          "metadata": {
+            "document_id": "SK2_P01",
+            "document_name": "Brit J of Edu Psychol - 2026 - Zagni - Just put them in a group  Teaching cooperation in childhood  Behavioural effects of.pdf",
+            "skill_id": "SK2",
+            "component_ids": [
+              "C1"
+            ],
+            "section": "INTRODUCTION",
+            "page_start": 2,
+            "page_end": 2,
+            "token_count": 479
+          },
+          "rank": 1,
+          "original_rank": 2,
+          "rerank_score": 0.69064254
+        },
+        {
+          "chunk_id": "SK2_P01_CH006",
+          "text": "Cooperation must be intentionally cultivated through evidence-based design principles. Decades of\nresearch, most notably by Johnson and Johnson (2009), have identified core elements essential to\neffective CL: positive interdependence, individual accountability, explicit teaching of social skills and\ngroup processing.\n\nThese structural components are critical to transforming group work into a cooperative experience.\nFor example, positive interdependence ensures that students perceive their success as linked to that of\ntheir peers, encouraging mutual support and joint responsibility. Individual accountability guarantees\nthat each student remains engaged and contributes meaningfully to the group's task. Group processing helps students reflect on both their academic performance and the quality of their collaboration\n(Johnson & Johnson, 2013; Zagni & Van Ryzin, 2024). Explicit teaching of social skills supports students' development of key interpersonal competencies, such as active listening, turn-taking or help seeking, since CL structures offer authentic, recurring opportunities to practise and refine these abilities\nwithin meaningful peer interactions (Zagni et al., 2025).\n\nThere is a great deal of research supporting the hypothesis that these design elements are critical to\nsupporting the development of cooperative behaviours. For example, a study by Gillies (2004) found\nthat students engaged in CL activities exhibited increased helping behaviours and more positive peer\ninteractions compared to those in traditional learning settings. Similarly, Johnson and Johnson (2009)\nreported that CL not only improves academic achievement but also promotes interpersonal skills and\nmutual support among students. A meta-analysis by Roseth et al. (2008) emphasized that the effects\nof CL are attenuated when fidelity of implementation is lower. These findings underscore the importance of implementing high-fidelity CL strategies to cultivate cooperative behaviours in educational\nenvironments.\n\nMore recent studies continue to support these findings. For example, a study by Gillies (2016) found\nthat CL strategies lead to improved student engagement and cooperation. Additionally, Van Ryzin and\nRoseth (2019) conducted a cluster-randomized trial involving 15 middle schools and found that CL not",
+          "metadata": {
+            "document_id": "SK2_P01",
+            "document_name": "Brit J of Edu Psychol - 2026 - Zagni - Just put them in a group  Teaching cooperation in childhood  Behavioural effects of.pdf",
+            "skill_id": "SK2",
+            "component_ids": [
+              "C1"
+            ],
+            "section": "Key design principles for effective cooperative learning",
+            "page_start": 3,
+            "page_end": 3,
+            "token_count": 413
+          },
+          "rank": 2,
+          "original_rank": 3,
+          "rerank_score": 0.63486034
+        },
+        {
+          "chunk_id": "SK2_P01_CH021",
+          "text": "More recent behavioural studies have adopted analogous assumptions, using interactive tasks to\ncapture cooperation as enacted joint action under conditions of interdependence (e.g., Mastromatteo\net al., 2024; Zagni et al., 2024). Across these approaches, cooperation is defined by the ability to align\none's actions with those of another individual in pursuit of a shared outcome, consistent with theoretical\naccounts of joint action and shared intentionality (Bratman, 1992; Tomasello et al., 2005). From this per-\nspective, although the specific task used in the present study differs in format, it relies on the same core\ntheoretical principles and behavioural contingencies underpinning widely used behavioural measures\nof cooperation. The consistency of our findings with this body of research supports the interpretation\nof the Marble Pull task as a valid indicator of cooperative behaviour, capturing the enactment of cooperation in interaction rather than reported attitudes or perceived competencies. Moreover, by using a\nreal-time interactive task, this study avoided common pitfalls of self-report or teacher-report measures,\nsuch as limited introspective accuracy or teacher-rated halo effects (Wentzel & Watkins, 2002). It also\nprovided a dynamic, situated view of cooperation as it unfolds in interaction, aligning with recent calls\nfor more ecologically valid assessments of social–emotional skills (Denham, 2015). Importantly, the\nbehavioural task captures cooperation as enacted coordination rather than as self-reported disposition.\nThis may reflect a more internalized form of cooperative competence, which is educationally meaningful because it indicates students' ability to translate cooperative norms into action during real classroom\ninteractions. The normalized cooperation index offered an additional methodological advancement, as\nit operationalizes not only success but also how success is achieved, with balanced, mutually contingent\naction resulting in a higher score. This allowed for a more precise capture of what distinguishes mere\ntask completion from genuine cooperative engagement.",
+          "metadata": {
+            "document_id": "SK2_P01",
+            "document_name": "Brit J of Edu Psychol - 2026 - Zagni - Just put them in a group  Teaching cooperation in childhood  Behavioural effects of.pdf",
+            "skill_id": "SK2",
+            "component_ids": [
+              "C1"
+            ],
+            "section": "DISCUSSION",
+            "page_start": 12,
+            "page_end": 12,
+            "token_count": 396
+          },
+          "rank": 3,
+          "original_rank": 5,
+          "rerank_score": 0.596057
+        }
+      ],
+      "original_chunk_ids": [
+        "SK2_P01_CH012",
+        "SK2_P01_CH002",
+        "SK2_P01_CH006",
+        "SK2_P01_CH007",
+        "SK2_P01_CH021"
+      ],
+      "original_top_k": 5,
+      "rerank_query": "Target Age Group:\nChildren aged 9–12 years.\n\nRetrieval Objective:\nRetrieve relevant, scientifically grounded, and practically applicable research knowledge to support the generation of an age-appropriate educational story and assessment question aligned with the selected component, learning objective, assessment objective, and difficulty level.\n\nThe retrieved knowledge should support:\n\n- Age-appropriate cognitive and social development.\n- Effective teaching and learning strategies for the selected component.\n- Educational story and scenario design.\n- Assessment question design.\n- Appropriate scaffolding, social cues, and reasoning demands according to the assigned difficulty level.\n- Psychological and developmental considerations relevant to the target age group.\nSkill: Cooperation\nComponent: Working Toward a Shared Goal\nLearning Objective: Explain why a group task needs everyone, and choose actions that help the whole group succeed.\nAssessment Objective: Can the child recognize the importance of a shared group goal and identify an appropriate action that supports it when it differs from a personal preference?\nDifficulty Level: Advanced",
+      "reranker_model": "rerank-v4.0-fast"
+    },
+    {
+      "test_case_id": "TC17",
+      "query": {
+        "test_scenario_id": "TC17",
+        "skill_id": "SK2",
+        "skill_name": "Cooperation",
+        "component_id": "C2",
+        "component_name": "Doing One’s Part",
+        "learning_objective_id": "LO2",
+        "learning_objective": "Identify one’s own responsibility in a group task and explain why completing it matters to the group.",
+        "assessment_objective": "Can the child describe what a group member should do about their own share of the work?",
+        "difficulty_level": "True Beginner",
+        "query": "Target Age Group:\nChildren aged 9–12 years.\n\nRetrieval Objective:\nRetrieve relevant, scientifically grounded, and practically applicable research knowledge to support the generation of an age-appropriate educational story and assessment question aligned with the selected component, learning objective, assessment objective, and difficulty level.\n\nThe retrieved knowledge should support:\n\n- Age-appropriate cognitive and social development.\n- Effective teaching and learning strategies for the selected component.\n- Educational story and scenario design.\n- Assessment question design.\n- Appropriate scaffolding, social cues, and reasoning demands according to the assigned difficulty level.\n- Psychological and developmental considerations relevant to the target age group."
+      },
+      "dense_query": "Component: Doing One’s Part (individual accountability in cooperative learning)\n\nLearning Objective: Identify one’s own responsibility in a group task and explain why completing it matters to the group.\n\nAssessment Objective: Can the child describe what a group member should do about their own share of the work?\n\nDifficulty Level: True Beginner\n\nTarget Age Group:\nChildren aged 9–12 years.",
+      "retrieval_method": "GTE-base + Dense",
+      "top_k": 3,
+      "retrieved_chunks": [
+        {
+          "chunk_id": "SK2_P06_CH007",
+          "text": "The third key component is individual accountability or one’s responsibility in\nensuring that he or she completes his or her share of the work while also ensuring that others\ncomplete theirs. In fact, the more students perceive they are linked together, the more they\nfeel personally responsible for contributing to the collective effort of the group. Johnson and\nJohnson (1990) maintain that teachers can establish individual accountability in two ways:\nfirstly, by structuring positive interdependence among group members so they will feel\nresponsible for facilitating others’ efforts; and secondly, by holding students personally\nresponsible for completing their part of the task and ensuring that their contributions can be\nclearly identified.\nAssigning students to groups and expecting them to know how to cooperate does not\nensure that this will happen. In fact, groups often implode because they lack the interpersonal\nskills required to manage disagreements among group members. These skills need to be\nexplicitly negotiated (older students) or taught (younger children) and are the fourth key\ncomponent in successful cooperative learning. In a series of studies that investigated the\neffects of structured and unstructured cooperative groups on students’ behaviours and\ninteractions, Gillies (2003a, 2003b, 2004, 2006, 2008) and Gillies and Ashman (1996, 1998)\nhave consistently found that students who were trained to cooperate and help each other are:\nmore inclusive of others; respectful and considerate of others’ contributions; and, provide\nmore detailed explanations to assist each other’s learning than students who have not",
+          "metadata": {
+            "document_id": "SK2_P06",
+            "document_name": "gillies_2016._cooperative_learning_review_of_research_and_practice.pdf",
+            "skill_id": "SK2",
+            "component_ids": [
+              "C2"
+            ],
+            "section": "Recommended Citation",
+            "page_start": 4,
+            "page_end": 4,
+            "token_count": 301
+          },
+          "rank": 1,
+          "original_rank": 1,
+          "rerank_score": 0.6420735
+        },
+        {
+          "chunk_id": "SK2_P06_CH014",
+          "text": "(red hat), generate ideas (green hat), drawbacks (black hat), actions (yellow hat), and\nsummaries of key ideas (blue hat). The purpose of the activity is for each group to develop a\nreport on a topic that they can share with younger children in their school (e.g., effects of\ndrugs on the body; healthy eating; exercise; positive mindset).\n\nThe vignette begins with the teacher directing her comments at all the small groups in\nher classroom. The interactions that occur between the teacher (T) and the students (S)\nrepresent only a few minutes of the teacher’s time as she moves among the groups to monitor\nprogress, provide assistance and actively challenge the children’s thinking and ideas.\n(T. comments directed at all the groups in the classroom)\n1. T: Ok. So, there’s been some good conversation going on in your groups and you all know\nthe purpose of this task. Can someone remind us what the purpose of this task is? Jasmine,\nwhat’s the purpose of this task? (T. challenges students to think of the purpose of the\nactivity)\n2. S: We’re doing group work so help each other. (S. provides short explanation)\n3. T: Yes, we need to make sure we fully understand all the information we’ve been learning\nin our groups about body systems because we’re going to take that information and make a\npresentation to children at our primary school on things that they can do to help them be\nhealthy. (T. focuses on the issue) OK. Remember each group is responsible for telling us\nabout your discussion, for linking your ideas and explaining them to the rest of the class. Are\nthere any questions? (T. prompts students to link ideas)\n4. S: Are we writing these ideas on paper?\n5. T: Yes or on the board if you don’t have paper.\n(Teacher then settles students into their groups).\nThe teacher moves to a group. This group are discussing human nutritional needs.\n\n6. T: Tell me about that, Elvis. (T. asks open question to elicit information)\n\n7. S: We need calcium, vitamins, and grains to keep us strong. As we get older, we need more\ncalcium so our bones will grow strong. We want to be like a normal person. (S. provides\nexplanation with reason)",
+          "metadata": {
+            "document_id": "SK2_P06",
+            "document_name": "gillies_2016._cooperative_learning_review_of_research_and_practice.pdf",
+            "skill_id": "SK2",
+            "component_ids": [
+              "C2"
+            ],
+            "section": "Recommended Citation",
+            "page_start": 8,
+            "page_end": 8,
+            "token_count": 495
+          },
+          "rank": 2,
+          "original_rank": 2,
+          "rerank_score": 0.6110107
+        },
+        {
+          "chunk_id": "SK2_P06_CH006",
+          "text": "established so that the five key components of successful cooperative learning are embedded\nin their structure.\n\nThe first of these key components involves structuring positive interdependence\nwithin the learning situation so all group members understand that they are linked together in\nsuch a way that one cannot achieve success unless they all do, and they must learn to\nsynchronize their efforts to ensure this occurs. Deutsch (1949) found that cohesiveness\ndevelops in the group as a direct result of the perception of goal interdependence and the\nperception of interdependence among group members. Positive interdependence is\nestablished in groups when students understand that they are each responsible for completing\na part of the task which, in turn, all must achieve in order for the group to complete its goal.\nTeachers can ensure that this occurs by assigning different parts of the group’s task to\ndifferent group members to complete (Johnson & Johnson, 2002).\n\nThe second key component for successful cooperation is promotive interaction or the\nwillingness of group members to encourage and facilitate each other’s efforts to complete\ntheir tasks in order for the group to achieve its goal. Johnson and Johnson (1990) noted that\npromotive interaction is characterised by students: providing each other with the help they\nneed; sharing needed resources; providing effective feedback to group members on their\nperformances on specific tasks; challenging other’s conclusions and reasoning in order to\npromote clearer insights into the problem issue; and, working constructively together to attain\nmutual goals. In so doing, students develop an awareness of what others do not understand\nand the need to provide explanations or assistance that can be readily understood. Willingness\nto engage with others not only benefits recipients but also helpers as giving help encourages\nhelpers to reorganise and restructure the information in their own minds so they, in turn,\ndevelop clearer and more elaborate cognitive understandings than they held previously\n(Webb & Mastergeorge, 2003). Teachers can facilitate interaction in groups when they ensure\nstudents sit in close proximity to other group members so they can hear what is being\ndiscussed, see each other’s faces, and participate in the group’s discussion. When students are\nprovided with opportunities to interact with their peers during small group discussions, they\nlearn to read each other’s non-verbal language, respond to social cues, and engage in general\nbanter about the work they are completing (Gillies, 2003a,b).",
+          "metadata": {
+            "document_id": "SK2_P06",
+            "document_name": "gillies_2016._cooperative_learning_review_of_research_and_practice.pdf",
+            "skill_id": "SK2",
+            "component_ids": [
+              "C2"
+            ],
+            "section": "Recommended Citation",
+            "page_start": 4,
+            "page_end": 4,
+            "token_count": 494
+          },
+          "rank": 3,
+          "original_rank": 5,
+          "rerank_score": 0.60542583
+        }
+      ],
+      "original_chunk_ids": [
+        "SK2_P06_CH007",
+        "SK2_P06_CH014",
+        "SK2_P05_CH003",
+        "SK2_P04_CH017",
+        "SK2_P06_CH006"
+      ],
+      "original_top_k": 5,
+      "rerank_query": "Target Age Group:\nChildren aged 9–12 years.\n\nRetrieval Objective:\nRetrieve relevant, scientifically grounded, and practically applicable research knowledge to support the generation of an age-appropriate educational story and assessment question aligned with the selected component, learning objective, assessment objective, and difficulty level.\n\nThe retrieved knowledge should support:\n\n- Age-appropriate cognitive and social development.\n- Effective teaching and learning strategies for the selected component.\n- Educational story and scenario design.\n- Assessment question design.\n- Appropriate scaffolding, social cues, and reasoning demands according to the assigned difficulty level.\n- Psychological and developmental considerations relevant to the target age group.\nSkill: Cooperation\nComponent: Doing One’s Part\nLearning Objective: Identify one’s own responsibility in a group task and explain why completing it matters to the group.\nAssessment Objective: Can the child describe what a group member should do about their own share of the work?\nDifficulty Level: True Beginner",
+      "reranker_model": "rerank-v4.0-fast"
+    },
+    {
+      "test_case_id": "TC18",
+      "query": {
+        "test_scenario_id": "TC18",
+        "skill_id": "SK2",
+        "skill_name": "Cooperation",
+        "component_id": "C2",
+        "component_name": "Doing One’s Part",
+        "learning_objective_id": "LO2",
+        "learning_objective": "Identify one’s own responsibility in a group task and explain why completing it matters to the group.",
+        "assessment_objective": "Can the child describe what a group member should do about their own share of the work?",
+        "difficulty_level": "Beginner",
+        "query": "Target Age Group:\nChildren aged 9–12 years.\n\nRetrieval Objective:\nRetrieve relevant, scientifically grounded, and practically applicable research knowledge to support the generation of an age-appropriate educational story and assessment question aligned with the selected component, learning objective, assessment objective, and difficulty level.\n\nThe retrieved knowledge should support:\n\n- Age-appropriate cognitive and social development.\n- Effective teaching and learning strategies for the selected component.\n- Educational story and scenario design.\n- Assessment question design.\n- Appropriate scaffolding, social cues, and reasoning demands according to the assigned difficulty level.\n- Psychological and developmental considerations relevant to the target age group."
+      },
+      "dense_query": "Component: Doing One’s Part (individual accountability in cooperative learning)\n\nLearning Objective: Identify one’s own responsibility in a group task and explain why completing it matters to the group.\n\nAssessment Objective: Can the child describe what a group member should do about their own share of the work?\n\nDifficulty Level: Beginner\n\nTarget Age Group:\nChildren aged 9–12 years.",
+      "retrieval_method": "GTE-base + Dense",
+      "top_k": 3,
+      "retrieved_chunks": [
+        {
+          "chunk_id": "SK2_P06_CH007",
+          "text": "The third key component is individual accountability or one’s responsibility in\nensuring that he or she completes his or her share of the work while also ensuring that others\ncomplete theirs. In fact, the more students perceive they are linked together, the more they\nfeel personally responsible for contributing to the collective effort of the group. Johnson and\nJohnson (1990) maintain that teachers can establish individual accountability in two ways:\nfirstly, by structuring positive interdependence among group members so they will feel\nresponsible for facilitating others’ efforts; and secondly, by holding students personally\nresponsible for completing their part of the task and ensuring that their contributions can be\nclearly identified.\nAssigning students to groups and expecting them to know how to cooperate does not\nensure that this will happen. In fact, groups often implode because they lack the interpersonal\nskills required to manage disagreements among group members. These skills need to be\nexplicitly negotiated (older students) or taught (younger children) and are the fourth key\ncomponent in successful cooperative learning. In a series of studies that investigated the\neffects of structured and unstructured cooperative groups on students’ behaviours and\ninteractions, Gillies (2003a, 2003b, 2004, 2006, 2008) and Gillies and Ashman (1996, 1998)\nhave consistently found that students who were trained to cooperate and help each other are:\nmore inclusive of others; respectful and considerate of others’ contributions; and, provide\nmore detailed explanations to assist each other’s learning than students who have not",
+          "metadata": {
+            "document_id": "SK2_P06",
+            "document_name": "gillies_2016._cooperative_learning_review_of_research_and_practice.pdf",
+            "skill_id": "SK2",
+            "component_ids": [
+              "C2"
+            ],
+            "section": "Recommended Citation",
+            "page_start": 4,
+            "page_end": 4,
+            "token_count": 301
+          },
+          "rank": 1,
+          "original_rank": 1,
+          "rerank_score": 0.6420735
+        },
+        {
+          "chunk_id": "SK2_P06_CH014",
+          "text": "(red hat), generate ideas (green hat), drawbacks (black hat), actions (yellow hat), and\nsummaries of key ideas (blue hat). The purpose of the activity is for each group to develop a\nreport on a topic that they can share with younger children in their school (e.g., effects of\ndrugs on the body; healthy eating; exercise; positive mindset).\n\nThe vignette begins with the teacher directing her comments at all the small groups in\nher classroom. The interactions that occur between the teacher (T) and the students (S)\nrepresent only a few minutes of the teacher’s time as she moves among the groups to monitor\nprogress, provide assistance and actively challenge the children’s thinking and ideas.\n(T. comments directed at all the groups in the classroom)\n1. T: Ok. So, there’s been some good conversation going on in your groups and you all know\nthe purpose of this task. Can someone remind us what the purpose of this task is? Jasmine,\nwhat’s the purpose of this task? (T. challenges students to think of the purpose of the\nactivity)\n2. S: We’re doing group work so help each other. (S. provides short explanation)\n3. T: Yes, we need to make sure we fully understand all the information we’ve been learning\nin our groups about body systems because we’re going to take that information and make a\npresentation to children at our primary school on things that they can do to help them be\nhealthy. (T. focuses on the issue) OK. Remember each group is responsible for telling us\nabout your discussion, for linking your ideas and explaining them to the rest of the class. Are\nthere any questions? (T. prompts students to link ideas)\n4. S: Are we writing these ideas on paper?\n5. T: Yes or on the board if you don’t have paper.\n(Teacher then settles students into their groups).\nThe teacher moves to a group. This group are discussing human nutritional needs.\n\n6. T: Tell me about that, Elvis. (T. asks open question to elicit information)\n\n7. S: We need calcium, vitamins, and grains to keep us strong. As we get older, we need more\ncalcium so our bones will grow strong. We want to be like a normal person. (S. provides\nexplanation with reason)",
+          "metadata": {
+            "document_id": "SK2_P06",
+            "document_name": "gillies_2016._cooperative_learning_review_of_research_and_practice.pdf",
+            "skill_id": "SK2",
+            "component_ids": [
+              "C2"
+            ],
+            "section": "Recommended Citation",
+            "page_start": 8,
+            "page_end": 8,
+            "token_count": 495
+          },
+          "rank": 2,
+          "original_rank": 2,
+          "rerank_score": 0.62209207
+        },
+        {
+          "chunk_id": "SK2_P06_CH006",
+          "text": "established so that the five key components of successful cooperative learning are embedded\nin their structure.\n\nThe first of these key components involves structuring positive interdependence\nwithin the learning situation so all group members understand that they are linked together in\nsuch a way that one cannot achieve success unless they all do, and they must learn to\nsynchronize their efforts to ensure this occurs. Deutsch (1949) found that cohesiveness\ndevelops in the group as a direct result of the perception of goal interdependence and the\nperception of interdependence among group members. Positive interdependence is\nestablished in groups when students understand that they are each responsible for completing\na part of the task which, in turn, all must achieve in order for the group to complete its goal.\nTeachers can ensure that this occurs by assigning different parts of the group’s task to\ndifferent group members to complete (Johnson & Johnson, 2002).\n\nThe second key component for successful cooperation is promotive interaction or the\nwillingness of group members to encourage and facilitate each other’s efforts to complete\ntheir tasks in order for the group to achieve its goal. Johnson and Johnson (1990) noted that\npromotive interaction is characterised by students: providing each other with the help they\nneed; sharing needed resources; providing effective feedback to group members on their\nperformances on specific tasks; challenging other’s conclusions and reasoning in order to\npromote clearer insights into the problem issue; and, working constructively together to attain\nmutual goals. In so doing, students develop an awareness of what others do not understand\nand the need to provide explanations or assistance that can be readily understood. Willingness\nto engage with others not only benefits recipients but also helpers as giving help encourages\nhelpers to reorganise and restructure the information in their own minds so they, in turn,\ndevelop clearer and more elaborate cognitive understandings than they held previously\n(Webb & Mastergeorge, 2003). Teachers can facilitate interaction in groups when they ensure\nstudents sit in close proximity to other group members so they can hear what is being\ndiscussed, see each other’s faces, and participate in the group’s discussion. When students are\nprovided with opportunities to interact with their peers during small group discussions, they\nlearn to read each other’s non-verbal language, respond to social cues, and engage in general\nbanter about the work they are completing (Gillies, 2003a,b).",
+          "metadata": {
+            "document_id": "SK2_P06",
+            "document_name": "gillies_2016._cooperative_learning_review_of_research_and_practice.pdf",
+            "skill_id": "SK2",
+            "component_ids": [
+              "C2"
+            ],
+            "section": "Recommended Citation",
+            "page_start": 4,
+            "page_end": 4,
+            "token_count": 494
+          },
+          "rank": 3,
+          "original_rank": 5,
+          "rerank_score": 0.6091522
+        }
+      ],
+      "original_chunk_ids": [
+        "SK2_P06_CH007",
+        "SK2_P06_CH014",
+        "SK2_P05_CH003",
+        "SK2_P04_CH017",
+        "SK2_P06_CH006"
+      ],
+      "original_top_k": 5,
+      "rerank_query": "Target Age Group:\nChildren aged 9–12 years.\n\nRetrieval Objective:\nRetrieve relevant, scientifically grounded, and practically applicable research knowledge to support the generation of an age-appropriate educational story and assessment question aligned with the selected component, learning objective, assessment objective, and difficulty level.\n\nThe retrieved knowledge should support:\n\n- Age-appropriate cognitive and social development.\n- Effective teaching and learning strategies for the selected component.\n- Educational story and scenario design.\n- Assessment question design.\n- Appropriate scaffolding, social cues, and reasoning demands according to the assigned difficulty level.\n- Psychological and developmental considerations relevant to the target age group.\nSkill: Cooperation\nComponent: Doing One’s Part\nLearning Objective: Identify one’s own responsibility in a group task and explain why completing it matters to the group.\nAssessment Objective: Can the child describe what a group member should do about their own share of the work?\nDifficulty Level: Beginner",
+      "reranker_model": "rerank-v4.0-fast"
+    },
+    {
+      "test_case_id": "TC19",
+      "query": {
+        "test_scenario_id": "TC19",
+        "skill_id": "SK2",
+        "skill_name": "Cooperation",
+        "component_id": "C2",
+        "component_name": "Doing One’s Part",
+        "learning_objective_id": "LO2",
+        "learning_objective": "Identify one’s own responsibility in a group task and explain why completing it matters to the group.",
+        "assessment_objective": "Can the child describe what a group member should do about their own share of the work?",
+        "difficulty_level": "Intermediate",
+        "query": "Target Age Group:\nChildren aged 9–12 years.\n\nRetrieval Objective:\nRetrieve relevant, scientifically grounded, and practically applicable research knowledge to support the generation of an age-appropriate educational story and assessment question aligned with the selected component, learning objective, assessment objective, and difficulty level.\n\nThe retrieved knowledge should support:\n\n- Age-appropriate cognitive and social development.\n- Effective teaching and learning strategies for the selected component.\n- Educational story and scenario design.\n- Assessment question design.\n- Appropriate scaffolding, social cues, and reasoning demands according to the assigned difficulty level.\n- Psychological and developmental considerations relevant to the target age group."
+      },
+      "dense_query": "Component: Doing One’s Part (individual accountability in cooperative learning)\n\nLearning Objective: Identify one’s own responsibility in a group task and explain why completing it matters to the group.\n\nAssessment Objective: Can the child describe what a group member should do about their own share of the work?\n\nDifficulty Level: Intermediate\n\nTarget Age Group:\nChildren aged 9–12 years.",
+      "retrieval_method": "GTE-base + Dense",
+      "top_k": 3,
+      "retrieved_chunks": [
+        {
+          "chunk_id": "SK2_P06_CH007",
+          "text": "The third key component is individual accountability or one’s responsibility in\nensuring that he or she completes his or her share of the work while also ensuring that others\ncomplete theirs. In fact, the more students perceive they are linked together, the more they\nfeel personally responsible for contributing to the collective effort of the group. Johnson and\nJohnson (1990) maintain that teachers can establish individual accountability in two ways:\nfirstly, by structuring positive interdependence among group members so they will feel\nresponsible for facilitating others’ efforts; and secondly, by holding students personally\nresponsible for completing their part of the task and ensuring that their contributions can be\nclearly identified.\nAssigning students to groups and expecting them to know how to cooperate does not\nensure that this will happen. In fact, groups often implode because they lack the interpersonal\nskills required to manage disagreements among group members. These skills need to be\nexplicitly negotiated (older students) or taught (younger children) and are the fourth key\ncomponent in successful cooperative learning. In a series of studies that investigated the\neffects of structured and unstructured cooperative groups on students’ behaviours and\ninteractions, Gillies (2003a, 2003b, 2004, 2006, 2008) and Gillies and Ashman (1996, 1998)\nhave consistently found that students who were trained to cooperate and help each other are:\nmore inclusive of others; respectful and considerate of others’ contributions; and, provide\nmore detailed explanations to assist each other’s learning than students who have not",
+          "metadata": {
+            "document_id": "SK2_P06",
+            "document_name": "gillies_2016._cooperative_learning_review_of_research_and_practice.pdf",
+            "skill_id": "SK2",
+            "component_ids": [
+              "C2"
+            ],
+            "section": "Recommended Citation",
+            "page_start": 4,
+            "page_end": 4,
+            "token_count": 301
+          },
+          "rank": 1,
+          "original_rank": 1,
+          "rerank_score": 0.6509999
+        },
+        {
+          "chunk_id": "SK2_P06_CH006",
+          "text": "established so that the five key components of successful cooperative learning are embedded\nin their structure.\n\nThe first of these key components involves structuring positive interdependence\nwithin the learning situation so all group members understand that they are linked together in\nsuch a way that one cannot achieve success unless they all do, and they must learn to\nsynchronize their efforts to ensure this occurs. Deutsch (1949) found that cohesiveness\ndevelops in the group as a direct result of the perception of goal interdependence and the\nperception of interdependence among group members. Positive interdependence is\nestablished in groups when students understand that they are each responsible for completing\na part of the task which, in turn, all must achieve in order for the group to complete its goal.\nTeachers can ensure that this occurs by assigning different parts of the group’s task to\ndifferent group members to complete (Johnson & Johnson, 2002).\n\nThe second key component for successful cooperation is promotive interaction or the\nwillingness of group members to encourage and facilitate each other’s efforts to complete\ntheir tasks in order for the group to achieve its goal. Johnson and Johnson (1990) noted that\npromotive interaction is characterised by students: providing each other with the help they\nneed; sharing needed resources; providing effective feedback to group members on their\nperformances on specific tasks; challenging other’s conclusions and reasoning in order to\npromote clearer insights into the problem issue; and, working constructively together to attain\nmutual goals. In so doing, students develop an awareness of what others do not understand\nand the need to provide explanations or assistance that can be readily understood. Willingness\nto engage with others not only benefits recipients but also helpers as giving help encourages\nhelpers to reorganise and restructure the information in their own minds so they, in turn,\ndevelop clearer and more elaborate cognitive understandings than they held previously\n(Webb & Mastergeorge, 2003). Teachers can facilitate interaction in groups when they ensure\nstudents sit in close proximity to other group members so they can hear what is being\ndiscussed, see each other’s faces, and participate in the group’s discussion. When students are\nprovided with opportunities to interact with their peers during small group discussions, they\nlearn to read each other’s non-verbal language, respond to social cues, and engage in general\nbanter about the work they are completing (Gillies, 2003a,b).",
+          "metadata": {
+            "document_id": "SK2_P06",
+            "document_name": "gillies_2016._cooperative_learning_review_of_research_and_practice.pdf",
+            "skill_id": "SK2",
+            "component_ids": [
+              "C2"
+            ],
+            "section": "Recommended Citation",
+            "page_start": 4,
+            "page_end": 4,
+            "token_count": 494
+          },
+          "rank": 2,
+          "original_rank": 5,
+          "rerank_score": 0.62209207
+        },
+        {
+          "chunk_id": "SK2_P06_CH014",
+          "text": "(red hat), generate ideas (green hat), drawbacks (black hat), actions (yellow hat), and\nsummaries of key ideas (blue hat). The purpose of the activity is for each group to develop a\nreport on a topic that they can share with younger children in their school (e.g., effects of\ndrugs on the body; healthy eating; exercise; positive mindset).\n\nThe vignette begins with the teacher directing her comments at all the small groups in\nher classroom. The interactions that occur between the teacher (T) and the students (S)\nrepresent only a few minutes of the teacher’s time as she moves among the groups to monitor\nprogress, provide assistance and actively challenge the children’s thinking and ideas.\n(T. comments directed at all the groups in the classroom)\n1. T: Ok. So, there’s been some good conversation going on in your groups and you all know\nthe purpose of this task. Can someone remind us what the purpose of this task is? Jasmine,\nwhat’s the purpose of this task? (T. challenges students to think of the purpose of the\nactivity)\n2. S: We’re doing group work so help each other. (S. provides short explanation)\n3. T: Yes, we need to make sure we fully understand all the information we’ve been learning\nin our groups about body systems because we’re going to take that information and make a\npresentation to children at our primary school on things that they can do to help them be\nhealthy. (T. focuses on the issue) OK. Remember each group is responsible for telling us\nabout your discussion, for linking your ideas and explaining them to the rest of the class. Are\nthere any questions? (T. prompts students to link ideas)\n4. S: Are we writing these ideas on paper?\n5. T: Yes or on the board if you don’t have paper.\n(Teacher then settles students into their groups).\nThe teacher moves to a group. This group are discussing human nutritional needs.\n\n6. T: Tell me about that, Elvis. (T. asks open question to elicit information)\n\n7. S: We need calcium, vitamins, and grains to keep us strong. As we get older, we need more\ncalcium so our bones will grow strong. We want to be like a normal person. (S. provides\nexplanation with reason)",
+          "metadata": {
+            "document_id": "SK2_P06",
+            "document_name": "gillies_2016._cooperative_learning_review_of_research_and_practice.pdf",
+            "skill_id": "SK2",
+            "component_ids": [
+              "C2"
+            ],
+            "section": "Recommended Citation",
+            "page_start": 8,
+            "page_end": 8,
+            "token_count": 495
+          },
+          "rank": 3,
+          "original_rank": 2,
+          "rerank_score": 0.6184118
+        }
+      ],
+      "original_chunk_ids": [
+        "SK2_P06_CH007",
+        "SK2_P06_CH014",
+        "SK2_P05_CH003",
+        "SK2_P04_CH017",
+        "SK2_P06_CH006"
+      ],
+      "original_top_k": 5,
+      "rerank_query": "Target Age Group:\nChildren aged 9–12 years.\n\nRetrieval Objective:\nRetrieve relevant, scientifically grounded, and practically applicable research knowledge to support the generation of an age-appropriate educational story and assessment question aligned with the selected component, learning objective, assessment objective, and difficulty level.\n\nThe retrieved knowledge should support:\n\n- Age-appropriate cognitive and social development.\n- Effective teaching and learning strategies for the selected component.\n- Educational story and scenario design.\n- Assessment question design.\n- Appropriate scaffolding, social cues, and reasoning demands according to the assigned difficulty level.\n- Psychological and developmental considerations relevant to the target age group.\nSkill: Cooperation\nComponent: Doing One’s Part\nLearning Objective: Identify one’s own responsibility in a group task and explain why completing it matters to the group.\nAssessment Objective: Can the child describe what a group member should do about their own share of the work?\nDifficulty Level: Intermediate",
+      "reranker_model": "rerank-v4.0-fast"
+    },
+    {
+      "test_case_id": "TC20",
+      "query": {
+        "test_scenario_id": "TC20",
+        "skill_id": "SK2",
+        "skill_name": "Cooperation",
+        "component_id": "C2",
+        "component_name": "Doing One’s Part",
+        "learning_objective_id": "LO2",
+        "learning_objective": "Identify one’s own responsibility in a group task and explain why completing it matters to the group.",
+        "assessment_objective": "Can the child describe what a group member should do about their own share of the work?",
+        "difficulty_level": "Advanced",
+        "query": "Target Age Group:\nChildren aged 9–12 years.\n\nRetrieval Objective:\nRetrieve relevant, scientifically grounded, and practically applicable research knowledge to support the generation of an age-appropriate educational story and assessment question aligned with the selected component, learning objective, assessment objective, and difficulty level.\n\nThe retrieved knowledge should support:\n\n- Age-appropriate cognitive and social development.\n- Effective teaching and learning strategies for the selected component.\n- Educational story and scenario design.\n- Assessment question design.\n- Appropriate scaffolding, social cues, and reasoning demands according to the assigned difficulty level.\n- Psychological and developmental considerations relevant to the target age group."
+      },
+      "dense_query": "Component: Doing One’s Part (individual accountability in cooperative learning)\n\nLearning Objective: Identify one’s own responsibility in a group task and explain why completing it matters to the group.\n\nAssessment Objective: Can the child describe what a group member should do about their own share of the work?\n\nDifficulty Level: Advanced\n\nTarget Age Group:\nChildren aged 9–12 years.",
+      "retrieval_method": "GTE-base + Dense",
+      "top_k": 3,
+      "retrieved_chunks": [
+        {
+          "chunk_id": "SK2_P06_CH007",
+          "text": "The third key component is individual accountability or one’s responsibility in\nensuring that he or she completes his or her share of the work while also ensuring that others\ncomplete theirs. In fact, the more students perceive they are linked together, the more they\nfeel personally responsible for contributing to the collective effort of the group. Johnson and\nJohnson (1990) maintain that teachers can establish individual accountability in two ways:\nfirstly, by structuring positive interdependence among group members so they will feel\nresponsible for facilitating others’ efforts; and secondly, by holding students personally\nresponsible for completing their part of the task and ensuring that their contributions can be\nclearly identified.\nAssigning students to groups and expecting them to know how to cooperate does not\nensure that this will happen. In fact, groups often implode because they lack the interpersonal\nskills required to manage disagreements among group members. These skills need to be\nexplicitly negotiated (older students) or taught (younger children) and are the fourth key\ncomponent in successful cooperative learning. In a series of studies that investigated the\neffects of structured and unstructured cooperative groups on students’ behaviours and\ninteractions, Gillies (2003a, 2003b, 2004, 2006, 2008) and Gillies and Ashman (1996, 1998)\nhave consistently found that students who were trained to cooperate and help each other are:\nmore inclusive of others; respectful and considerate of others’ contributions; and, provide\nmore detailed explanations to assist each other’s learning than students who have not",
+          "metadata": {
+            "document_id": "SK2_P06",
+            "document_name": "gillies_2016._cooperative_learning_review_of_research_and_practice.pdf",
+            "skill_id": "SK2",
+            "component_ids": [
+              "C2"
+            ],
+            "section": "Recommended Citation",
+            "page_start": 4,
+            "page_end": 4,
+            "token_count": 301
+          },
+          "rank": 1,
+          "original_rank": 1,
+          "rerank_score": 0.64922285
+        },
+        {
+          "chunk_id": "SK2_P06_CH006",
+          "text": "established so that the five key components of successful cooperative learning are embedded\nin their structure.\n\nThe first of these key components involves structuring positive interdependence\nwithin the learning situation so all group members understand that they are linked together in\nsuch a way that one cannot achieve success unless they all do, and they must learn to\nsynchronize their efforts to ensure this occurs. Deutsch (1949) found that cohesiveness\ndevelops in the group as a direct result of the perception of goal interdependence and the\nperception of interdependence among group members. Positive interdependence is\nestablished in groups when students understand that they are each responsible for completing\na part of the task which, in turn, all must achieve in order for the group to complete its goal.\nTeachers can ensure that this occurs by assigning different parts of the group’s task to\ndifferent group members to complete (Johnson & Johnson, 2002).\n\nThe second key component for successful cooperation is promotive interaction or the\nwillingness of group members to encourage and facilitate each other’s efforts to complete\ntheir tasks in order for the group to achieve its goal. Johnson and Johnson (1990) noted that\npromotive interaction is characterised by students: providing each other with the help they\nneed; sharing needed resources; providing effective feedback to group members on their\nperformances on specific tasks; challenging other’s conclusions and reasoning in order to\npromote clearer insights into the problem issue; and, working constructively together to attain\nmutual goals. In so doing, students develop an awareness of what others do not understand\nand the need to provide explanations or assistance that can be readily understood. Willingness\nto engage with others not only benefits recipients but also helpers as giving help encourages\nhelpers to reorganise and restructure the information in their own minds so they, in turn,\ndevelop clearer and more elaborate cognitive understandings than they held previously\n(Webb & Mastergeorge, 2003). Teachers can facilitate interaction in groups when they ensure\nstudents sit in close proximity to other group members so they can hear what is being\ndiscussed, see each other’s faces, and participate in the group’s discussion. When students are\nprovided with opportunities to interact with their peers during small group discussions, they\nlearn to read each other’s non-verbal language, respond to social cues, and engage in general\nbanter about the work they are completing (Gillies, 2003a,b).",
+          "metadata": {
+            "document_id": "SK2_P06",
+            "document_name": "gillies_2016._cooperative_learning_review_of_research_and_practice.pdf",
+            "skill_id": "SK2",
+            "component_ids": [
+              "C2"
+            ],
+            "section": "Recommended Citation",
+            "page_start": 4,
+            "page_end": 4,
+            "token_count": 494
+          },
+          "rank": 2,
+          "original_rank": 5,
+          "rerank_score": 0.6165665
+        },
+        {
+          "chunk_id": "SK2_P06_CH014",
+          "text": "(red hat), generate ideas (green hat), drawbacks (black hat), actions (yellow hat), and\nsummaries of key ideas (blue hat). The purpose of the activity is for each group to develop a\nreport on a topic that they can share with younger children in their school (e.g., effects of\ndrugs on the body; healthy eating; exercise; positive mindset).\n\nThe vignette begins with the teacher directing her comments at all the small groups in\nher classroom. The interactions that occur between the teacher (T) and the students (S)\nrepresent only a few minutes of the teacher’s time as she moves among the groups to monitor\nprogress, provide assistance and actively challenge the children’s thinking and ideas.\n(T. comments directed at all the groups in the classroom)\n1. T: Ok. So, there’s been some good conversation going on in your groups and you all know\nthe purpose of this task. Can someone remind us what the purpose of this task is? Jasmine,\nwhat’s the purpose of this task? (T. challenges students to think of the purpose of the\nactivity)\n2. S: We’re doing group work so help each other. (S. provides short explanation)\n3. T: Yes, we need to make sure we fully understand all the information we’ve been learning\nin our groups about body systems because we’re going to take that information and make a\npresentation to children at our primary school on things that they can do to help them be\nhealthy. (T. focuses on the issue) OK. Remember each group is responsible for telling us\nabout your discussion, for linking your ideas and explaining them to the rest of the class. Are\nthere any questions? (T. prompts students to link ideas)\n4. S: Are we writing these ideas on paper?\n5. T: Yes or on the board if you don’t have paper.\n(Teacher then settles students into their groups).\nThe teacher moves to a group. This group are discussing human nutritional needs.\n\n6. T: Tell me about that, Elvis. (T. asks open question to elicit information)\n\n7. S: We need calcium, vitamins, and grains to keep us strong. As we get older, we need more\ncalcium so our bones will grow strong. We want to be like a normal person. (S. provides\nexplanation with reason)",
+          "metadata": {
+            "document_id": "SK2_P06",
+            "document_name": "gillies_2016._cooperative_learning_review_of_research_and_practice.pdf",
+            "skill_id": "SK2",
+            "component_ids": [
+              "C2"
+            ],
+            "section": "Recommended Citation",
+            "page_start": 8,
+            "page_end": 8,
+            "token_count": 495
+          },
+          "rank": 3,
+          "original_rank": 2,
+          "rerank_score": 0.60729057
+        }
+      ],
+      "original_chunk_ids": [
+        "SK2_P06_CH007",
+        "SK2_P06_CH014",
+        "SK2_P05_CH003",
+        "SK2_P04_CH017",
+        "SK2_P06_CH006"
+      ],
+      "original_top_k": 5,
+      "rerank_query": "Target Age Group:\nChildren aged 9–12 years.\n\nRetrieval Objective:\nRetrieve relevant, scientifically grounded, and practically applicable research knowledge to support the generation of an age-appropriate educational story and assessment question aligned with the selected component, learning objective, assessment objective, and difficulty level.\n\nThe retrieved knowledge should support:\n\n- Age-appropriate cognitive and social development.\n- Effective teaching and learning strategies for the selected component.\n- Educational story and scenario design.\n- Assessment question design.\n- Appropriate scaffolding, social cues, and reasoning demands according to the assigned difficulty level.\n- Psychological and developmental considerations relevant to the target age group.\nSkill: Cooperation\nComponent: Doing One’s Part\nLearning Objective: Identify one’s own responsibility in a group task and explain why completing it matters to the group.\nAssessment Objective: Can the child describe what a group member should do about their own share of the work?\nDifficulty Level: Advanced",
+      "reranker_model": "rerank-v4.0-fast"
+    },
+    {
+      "test_case_id": "TC21",
+      "query": {
+        "test_scenario_id": "TC21",
+        "skill_id": "SK2",
+        "skill_name": "Cooperation",
+        "component_id": "C3",
+        "component_name": "Helping and Encouraging Teammates",
+        "learning_objective_id": "LO3",
+        "learning_objective": "Describe helpful ways to support and encourage a teammate who is having difficulty.",
+        "assessment_objective": "Can the child describe a helpful response to a teammate who is struggling with their part?",
+        "difficulty_level": "True Beginner",
+        "query": "Target Age Group:\nChildren aged 9–12 years.\n\nRetrieval Objective:\nRetrieve relevant, scientifically grounded, and practically applicable research knowledge to support the generation of an age-appropriate educational story and assessment question aligned with the selected component, learning objective, assessment objective, and difficulty level.\n\nThe retrieved knowledge should support:\n\n- Age-appropriate cognitive and social development.\n- Effective teaching and learning strategies for the selected component.\n- Educational story and scenario design.\n- Assessment question design.\n- Appropriate scaffolding, social cues, and reasoning demands according to the assigned difficulty level.\n- Psychological and developmental considerations relevant to the target age group."
+      },
+      "dense_query": "Component: Helping and Encouraging Teammates (promotive interaction in cooperative learning)\n\nLearning Objective: Describe helpful ways to support and encourage a teammate who is having difficulty.\n\nAssessment Objective: Can the child describe a helpful response to a teammate who is struggling with their part?\n\nDifficulty Level: True Beginner\n\nTarget Age Group:\nChildren aged 9–12 years.",
+      "retrieval_method": "GTE-base + Dense",
+      "top_k": 3,
+      "retrieved_chunks": [
+        {
+          "chunk_id": "SK2_P08_CH022",
+          "text": "Subjects were thus presented with two opportunities to help: 1) open the box;\nand 2) retrieve marbles. Both cases allowed for either instrumental help (opening\nthe box or picking up marbles) or providing information (explaining the opening\nmechanism or pointing out the location of marbles). While retrieving marbles was\na problem which the players could easily solve themselves, they depended on the\nsubject’s support for opening the boxes. We had a total of two trials, each of which\nincluded a maximum of two opportunities to help. All trials were videotaped, and\nverbal interactions were transcribed and translated into English or German by\nlocal assistants fluent in the relevant languages.\n\nCoding. Situations in which children were struggling to open a closed box or had\nmarbles dropping to the floor were coded as box or marble accidents. Helping\nevents following these accidents were coded as either instrumental helping or\ninforming. In case of a marble accident, instrumental helping would involve\nchildren getting up to retrieve any of the scattered marbles. Informing meant\nthat children simply told their partner where some of the marbles had gone or\npointed to their location. For box accidents, instrumental helping meant that\nchildren took the closed box and tried to open it for their partner, while informing\nwould include any verbal instructions given. Each accident could thus be followed\nby one of four possible events: a) no help, b) informing only, c) instrumental\nhelp only, or d) informing and instrumental help. Helping events were coded as\na binary variable (0 = no help provided; 1 = help provided). Additional details\ncan be found in SI Appendix.\n\nData Analysis. We used the brms R package (38) to fit a Bayesian categorical\nregression model to our data. Specifically, we used an outcome variable with four\npossible values: no helping, informative helping only, instrumental helping only,",
+          "metadata": {
+            "document_id": "SK2_P08",
+            "document_name": "Children-from-six-cultures-reliably-help-their-peers.pdf",
+            "skill_id": "SK2",
+            "component_ids": [
+              "C3"
+            ],
+            "section": "Materials and Methods",
+            "page_start": 7,
+            "page_end": 7,
+            "token_count": 371
+          },
+          "rank": 1,
+          "original_rank": 3,
+          "rerank_score": 0.5405358
+        },
+        {
+          "chunk_id": "SK2_P09_CH038",
+          "text": "Children often ask peers for help in the classroom, especially\nwhen they struggle with tasks (Altermatt et al. 2002; Ryan and\nShim 2012). Our work shows that peers might then not always\nprovide the most beneficial help: In all three studies, children\ngave recipients less mastery-oriented help compared to outcome-oriented help when tasks were difficult. Earlier studies already\nshowed that children take into account how hard things are for\nothers when they help (i.e., whether to help or how much help\nto provide; Baer and Friedman 2018; Bennett-Pierre et al. 2018;\nBridgers et al. 2020; Gelman et al. 2013; Ronfard and Harris 2018;\nSierksma 2023a; Sierksma and Shutts 2021). And children provide\nless mastery-oriented help when they perceive recipients as\nincompetent (Sierksma 2023a). Thus, uncertainty about whether\nrecipients will profit from being challenged, whether based\non person attributes (i.e., Sierksma 2023a) or features that are\ninherent to the task (i.e., the current work), reduces the provision\nof mastery-oriented help in children.",
+          "metadata": {
+            "document_id": "SK2_P09",
+            "document_name": "Developmental_Science_-_2025_-_Sierksma_-_Mastery_Oriented_or_Outcome_Oriented_Help_How_Recipient_Ethnicity_and_Task.pdf",
+            "skill_id": "SK2",
+            "component_ids": [
+              "C3"
+            ],
+            "section": "6.1 Theoretical Implications: Task Difficulty",
+            "page_start": 10,
+            "page_end": 10,
+            "token_count": 246
+          },
+          "rank": 2,
+          "original_rank": 5,
+          "rerank_score": 0.52692705
+        },
+        {
+          "chunk_id": "SK2_P07_CH003",
+          "text": "Although unstructured peer-to-peer-helping and collaboration are\nalso common7. Peer-to-peer helping and collaborative learning\nare assumed to have benefits because children help each other\nlearn and also learn themselves when doing so.\n\nThe exchange of help undeniably often leads to positive\noutcomes and is particularly beneficial when it involves teaching\nothers strategies and providing them with experience of solving\nchallenges on their own. Such so-called empowerment help\nenables the development of skills and leads to improvement in\nperformance (e.g.,10–14). Not all help is equally beneficial, however.\nFor example, when children work on an assignment their\nclassmates might not teach them strategies but rather provide\nthem with the correct answer. Such help alleviates the child’s need\nin the short run but does not provide an opportunity to practice\nand\nimprove.\nThis\ntype\nof\nhelp,\ndefined\nhere\nas\nnon-empowerment help, is assumed to be less beneficial for recipients\nbecause it does not allow for improving skills and undermines\nfeelings of autonomy and competence in recipients15–18.\n\nResearch suggests that adults often differentiate in the type of\nhelp they provide (e.g.,10,17,19–22). One prominent consideration in\nthe decision to provide different types of help is someone’s\nperceived competence or status. Specifically, adults provide more\nempowerment help to those they believe are competent or higher\nin status, but more non-empowerment help to incompetent or\nlower status recipients21,23,24. Providing hints and strategies to\nsolve challenges independently is probably seen as more effective\nwhen people believe others are sufficiently competent to use the\nhelp provided. When someone is perceived as incompetent,\nproviding non-empowerment help might seem better. Although\nproviding non-empowerment help to those perceived to be lower\nin competence might be well intentioned, this could lead to the\nperpetuation of competence-based inequality because it hampers\nthe development of skills for those that might need it the most.\n\n1Department of Developmental Psychology, Utrecht University, Utrecht, The Netherlands. ✉email: j.sierksma@uu.nl\n\nwww.nature.com/npjscilearn\n\nPublished in partnership with The University of Queensland\n\n1234567890():,;",
+          "metadata": {
+            "document_id": "SK2_P07",
+            "document_name": "Children perpetuate competence-based inequality when they.pdf",
+            "skill_id": "SK2",
+            "component_ids": [
+              "C3"
+            ],
+            "section": "INTRODUCTION",
+            "page_start": 1,
+            "page_end": 1,
+            "token_count": 452
+          },
+          "rank": 3,
+          "original_rank": 4,
+          "rerank_score": 0.5249792
+        }
+      ],
+      "original_chunk_ids": [
+        "SK2_P09_CH014",
+        "SK2_P07_CH036",
+        "SK2_P08_CH022",
+        "SK2_P07_CH003",
+        "SK2_P09_CH038"
+      ],
+      "original_top_k": 5,
+      "rerank_query": "Target Age Group:\nChildren aged 9–12 years.\n\nRetrieval Objective:\nRetrieve relevant, scientifically grounded, and practically applicable research knowledge to support the generation of an age-appropriate educational story and assessment question aligned with the selected component, learning objective, assessment objective, and difficulty level.\n\nThe retrieved knowledge should support:\n\n- Age-appropriate cognitive and social development.\n- Effective teaching and learning strategies for the selected component.\n- Educational story and scenario design.\n- Assessment question design.\n- Appropriate scaffolding, social cues, and reasoning demands according to the assigned difficulty level.\n- Psychological and developmental considerations relevant to the target age group.\nSkill: Cooperation\nComponent: Helping and Encouraging Teammates\nLearning Objective: Describe helpful ways to support and encourage a teammate who is having difficulty.\nAssessment Objective: Can the child describe a helpful response to a teammate who is struggling with their part?\nDifficulty Level: True Beginner",
+      "reranker_model": "rerank-v4.0-fast"
+    },
+    {
+      "test_case_id": "TC22",
+      "query": {
+        "test_scenario_id": "TC22",
+        "skill_id": "SK2",
+        "skill_name": "Cooperation",
+        "component_id": "C3",
+        "component_name": "Helping and Encouraging Teammates",
+        "learning_objective_id": "LO3",
+        "learning_objective": "Describe helpful ways to support and encourage a teammate who is having difficulty.",
+        "assessment_objective": "Can the child describe a helpful response to a teammate who is struggling with their part?",
+        "difficulty_level": "Beginner",
+        "query": "Target Age Group:\nChildren aged 9–12 years.\n\nRetrieval Objective:\nRetrieve relevant, scientifically grounded, and practically applicable research knowledge to support the generation of an age-appropriate educational story and assessment question aligned with the selected component, learning objective, assessment objective, and difficulty level.\n\nThe retrieved knowledge should support:\n\n- Age-appropriate cognitive and social development.\n- Effective teaching and learning strategies for the selected component.\n- Educational story and scenario design.\n- Assessment question design.\n- Appropriate scaffolding, social cues, and reasoning demands according to the assigned difficulty level.\n- Psychological and developmental considerations relevant to the target age group."
+      },
+      "dense_query": "Component: Helping and Encouraging Teammates (promotive interaction in cooperative learning)\n\nLearning Objective: Describe helpful ways to support and encourage a teammate who is having difficulty.\n\nAssessment Objective: Can the child describe a helpful response to a teammate who is struggling with their part?\n\nDifficulty Level: Beginner\n\nTarget Age Group:\nChildren aged 9–12 years.",
+      "retrieval_method": "GTE-base + Dense",
+      "top_k": 3,
+      "retrieved_chunks": [
+        {
+          "chunk_id": "SK2_P08_CH022",
+          "text": "Subjects were thus presented with two opportunities to help: 1) open the box;\nand 2) retrieve marbles. Both cases allowed for either instrumental help (opening\nthe box or picking up marbles) or providing information (explaining the opening\nmechanism or pointing out the location of marbles). While retrieving marbles was\na problem which the players could easily solve themselves, they depended on the\nsubject’s support for opening the boxes. We had a total of two trials, each of which\nincluded a maximum of two opportunities to help. All trials were videotaped, and\nverbal interactions were transcribed and translated into English or German by\nlocal assistants fluent in the relevant languages.\n\nCoding. Situations in which children were struggling to open a closed box or had\nmarbles dropping to the floor were coded as box or marble accidents. Helping\nevents following these accidents were coded as either instrumental helping or\ninforming. In case of a marble accident, instrumental helping would involve\nchildren getting up to retrieve any of the scattered marbles. Informing meant\nthat children simply told their partner where some of the marbles had gone or\npointed to their location. For box accidents, instrumental helping meant that\nchildren took the closed box and tried to open it for their partner, while informing\nwould include any verbal instructions given. Each accident could thus be followed\nby one of four possible events: a) no help, b) informing only, c) instrumental\nhelp only, or d) informing and instrumental help. Helping events were coded as\na binary variable (0 = no help provided; 1 = help provided). Additional details\ncan be found in SI Appendix.\n\nData Analysis. We used the brms R package (38) to fit a Bayesian categorical\nregression model to our data. Specifically, we used an outcome variable with four\npossible values: no helping, informative helping only, instrumental helping only,",
+          "metadata": {
+            "document_id": "SK2_P08",
+            "document_name": "Children-from-six-cultures-reliably-help-their-peers.pdf",
+            "skill_id": "SK2",
+            "component_ids": [
+              "C3"
+            ],
+            "section": "Materials and Methods",
+            "page_start": 7,
+            "page_end": 7,
+            "token_count": 371
+          },
+          "rank": 1,
+          "original_rank": 3,
+          "rerank_score": 0.5540844
+        },
+        {
+          "chunk_id": "SK2_P07_CH034",
+          "text": "Practice phase.\nWe showed participants two buttons and told\nthem that they should press the yellow button to provide the\ncorrect answer and the orange button to provide hints. For hints,\nchildren were told these teach someone how to solve the puzzles\nthemselves (i.e., in line with empowerment help and previous\nresearch21,100). Whereas, for answers we told them this would\nmean that someone could continue the quiz. We told children\nexplicitly what these types of help meant, to make sure (lack of)\ndifferentiation in helping was not due to children interpreting the\nconsequences of these types of help differentially. Moreover, to\nmake sure children were aware it was o.k. to provide both types of\nhelp, each type of help was framed positively by highlighting\nbenefits. Participants then practiced what button to press for each\ntype of help and received feedback on their choice (“Yes, that’s\nright’ or ‘No, that’s not right, you should have pressed the yellow\nbutton!”).\n\nManipulation.\nTo introduce the two recipients of help, children\nwere told the “computer is now going to search for two other\nchildren” and they saw a timer counting down from 10. They were\nthen introduced to each child by showing them a picture with a\nname (gender matched: Bas and Jan for boys, Sara and Julia for\ngirls; pictures were pretested, see ref. 101). No information was\nprovided about the age of the targets.\n\nCompetency of the targets was manipulated by letting children\noverhear an experimenter talk to the targets (see refs. 102–106 for\nevidence that overhearing messages impacts young children’s\ncognition and behavior). Specifically, participants were told that\nbecause they were assigned to the role of the quizmaster, they\nwere allowed to listen to the instructions quiz-takers’ received. We\nalso told them listening in was possible via the microphone on\ntheir computer. Participants then saw a picture of a big red button",
+          "metadata": {
+            "document_id": "SK2_P07",
+            "document_name": "Children perpetuate competence-based inequality when they.pdf",
+            "skill_id": "SK2",
+            "component_ids": [
+              "C3"
+            ],
+            "section": "Study 2",
+            "page_start": 8,
+            "page_end": 8,
+            "token_count": 391
+          },
+          "rank": 2,
+          "original_rank": 5,
+          "rerank_score": 0.53859496
+        },
+        {
+          "chunk_id": "SK2_P07_CH003",
+          "text": "Although unstructured peer-to-peer-helping and collaboration are\nalso common7. Peer-to-peer helping and collaborative learning\nare assumed to have benefits because children help each other\nlearn and also learn themselves when doing so.\n\nThe exchange of help undeniably often leads to positive\noutcomes and is particularly beneficial when it involves teaching\nothers strategies and providing them with experience of solving\nchallenges on their own. Such so-called empowerment help\nenables the development of skills and leads to improvement in\nperformance (e.g.,10–14). Not all help is equally beneficial, however.\nFor example, when children work on an assignment their\nclassmates might not teach them strategies but rather provide\nthem with the correct answer. Such help alleviates the child’s need\nin the short run but does not provide an opportunity to practice\nand\nimprove.\nThis\ntype\nof\nhelp,\ndefined\nhere\nas\nnon-empowerment help, is assumed to be less beneficial for recipients\nbecause it does not allow for improving skills and undermines\nfeelings of autonomy and competence in recipients15–18.\n\nResearch suggests that adults often differentiate in the type of\nhelp they provide (e.g.,10,17,19–22). One prominent consideration in\nthe decision to provide different types of help is someone’s\nperceived competence or status. Specifically, adults provide more\nempowerment help to those they believe are competent or higher\nin status, but more non-empowerment help to incompetent or\nlower status recipients21,23,24. Providing hints and strategies to\nsolve challenges independently is probably seen as more effective\nwhen people believe others are sufficiently competent to use the\nhelp provided. When someone is perceived as incompetent,\nproviding non-empowerment help might seem better. Although\nproviding non-empowerment help to those perceived to be lower\nin competence might be well intentioned, this could lead to the\nperpetuation of competence-based inequality because it hampers\nthe development of skills for those that might need it the most.\n\n1Department of Developmental Psychology, Utrecht University, Utrecht, The Netherlands. ✉email: j.sierksma@uu.nl\n\nwww.nature.com/npjscilearn\n\nPublished in partnership with The University of Queensland\n\n1234567890():,;",
+          "metadata": {
+            "document_id": "SK2_P07",
+            "document_name": "Children perpetuate competence-based inequality when they.pdf",
+            "skill_id": "SK2",
+            "component_ids": [
+              "C3"
+            ],
+            "section": "INTRODUCTION",
+            "page_start": 1,
+            "page_end": 1,
+            "token_count": 452
+          },
+          "rank": 3,
+          "original_rank": 4,
+          "rerank_score": 0.5347097
+        }
+      ],
+      "original_chunk_ids": [
+        "SK2_P09_CH014",
+        "SK2_P07_CH036",
+        "SK2_P08_CH022",
+        "SK2_P07_CH003",
+        "SK2_P07_CH034"
+      ],
+      "original_top_k": 5,
+      "rerank_query": "Target Age Group:\nChildren aged 9–12 years.\n\nRetrieval Objective:\nRetrieve relevant, scientifically grounded, and practically applicable research knowledge to support the generation of an age-appropriate educational story and assessment question aligned with the selected component, learning objective, assessment objective, and difficulty level.\n\nThe retrieved knowledge should support:\n\n- Age-appropriate cognitive and social development.\n- Effective teaching and learning strategies for the selected component.\n- Educational story and scenario design.\n- Assessment question design.\n- Appropriate scaffolding, social cues, and reasoning demands according to the assigned difficulty level.\n- Psychological and developmental considerations relevant to the target age group.\nSkill: Cooperation\nComponent: Helping and Encouraging Teammates\nLearning Objective: Describe helpful ways to support and encourage a teammate who is having difficulty.\nAssessment Objective: Can the child describe a helpful response to a teammate who is struggling with their part?\nDifficulty Level: Beginner",
+      "reranker_model": "rerank-v4.0-fast"
+    },
+    {
+      "test_case_id": "TC23",
+      "query": {
+        "test_scenario_id": "TC23",
+        "skill_id": "SK2",
+        "skill_name": "Cooperation",
+        "component_id": "C3",
+        "component_name": "Helping and Encouraging Teammates",
+        "learning_objective_id": "LO3",
+        "learning_objective": "Describe helpful ways to support and encourage a teammate who is having difficulty.",
+        "assessment_objective": "Can the child describe a helpful response to a teammate who is struggling with their part?",
+        "difficulty_level": "Intermediate",
+        "query": "Target Age Group:\nChildren aged 9–12 years.\n\nRetrieval Objective:\nRetrieve relevant, scientifically grounded, and practically applicable research knowledge to support the generation of an age-appropriate educational story and assessment question aligned with the selected component, learning objective, assessment objective, and difficulty level.\n\nThe retrieved knowledge should support:\n\n- Age-appropriate cognitive and social development.\n- Effective teaching and learning strategies for the selected component.\n- Educational story and scenario design.\n- Assessment question design.\n- Appropriate scaffolding, social cues, and reasoning demands according to the assigned difficulty level.\n- Psychological and developmental considerations relevant to the target age group."
+      },
+      "dense_query": "Component: Helping and Encouraging Teammates (promotive interaction in cooperative learning)\n\nLearning Objective: Describe helpful ways to support and encourage a teammate who is having difficulty.\n\nAssessment Objective: Can the child describe a helpful response to a teammate who is struggling with their part?\n\nDifficulty Level: Intermediate\n\nTarget Age Group:\nChildren aged 9–12 years.",
+      "retrieval_method": "GTE-base + Dense",
+      "top_k": 3,
+      "retrieved_chunks": [
+        {
+          "chunk_id": "SK2_P08_CH022",
+          "text": "Subjects were thus presented with two opportunities to help: 1) open the box;\nand 2) retrieve marbles. Both cases allowed for either instrumental help (opening\nthe box or picking up marbles) or providing information (explaining the opening\nmechanism or pointing out the location of marbles). While retrieving marbles was\na problem which the players could easily solve themselves, they depended on the\nsubject’s support for opening the boxes. We had a total of two trials, each of which\nincluded a maximum of two opportunities to help. All trials were videotaped, and\nverbal interactions were transcribed and translated into English or German by\nlocal assistants fluent in the relevant languages.\n\nCoding. Situations in which children were struggling to open a closed box or had\nmarbles dropping to the floor were coded as box or marble accidents. Helping\nevents following these accidents were coded as either instrumental helping or\ninforming. In case of a marble accident, instrumental helping would involve\nchildren getting up to retrieve any of the scattered marbles. Informing meant\nthat children simply told their partner where some of the marbles had gone or\npointed to their location. For box accidents, instrumental helping meant that\nchildren took the closed box and tried to open it for their partner, while informing\nwould include any verbal instructions given. Each accident could thus be followed\nby one of four possible events: a) no help, b) informing only, c) instrumental\nhelp only, or d) informing and instrumental help. Helping events were coded as\na binary variable (0 = no help provided; 1 = help provided). Additional details\ncan be found in SI Appendix.\n\nData Analysis. We used the brms R package (38) to fit a Bayesian categorical\nregression model to our data. Specifically, we used an outcome variable with four\npossible values: no helping, informative helping only, instrumental helping only,",
+          "metadata": {
+            "document_id": "SK2_P08",
+            "document_name": "Children-from-six-cultures-reliably-help-their-peers.pdf",
+            "skill_id": "SK2",
+            "component_ids": [
+              "C3"
+            ],
+            "section": "Materials and Methods",
+            "page_start": 7,
+            "page_end": 7,
+            "token_count": 371
+          },
+          "rank": 1,
+          "original_rank": 3,
+          "rerank_score": 0.5560139
+        },
+        {
+          "chunk_id": "SK2_P09_CH038",
+          "text": "Children often ask peers for help in the classroom, especially\nwhen they struggle with tasks (Altermatt et al. 2002; Ryan and\nShim 2012). Our work shows that peers might then not always\nprovide the most beneficial help: In all three studies, children\ngave recipients less mastery-oriented help compared to outcome-oriented help when tasks were difficult. Earlier studies already\nshowed that children take into account how hard things are for\nothers when they help (i.e., whether to help or how much help\nto provide; Baer and Friedman 2018; Bennett-Pierre et al. 2018;\nBridgers et al. 2020; Gelman et al. 2013; Ronfard and Harris 2018;\nSierksma 2023a; Sierksma and Shutts 2021). And children provide\nless mastery-oriented help when they perceive recipients as\nincompetent (Sierksma 2023a). Thus, uncertainty about whether\nrecipients will profit from being challenged, whether based\non person attributes (i.e., Sierksma 2023a) or features that are\ninherent to the task (i.e., the current work), reduces the provision\nof mastery-oriented help in children.",
+          "metadata": {
+            "document_id": "SK2_P09",
+            "document_name": "Developmental_Science_-_2025_-_Sierksma_-_Mastery_Oriented_or_Outcome_Oriented_Help_How_Recipient_Ethnicity_and_Task.pdf",
+            "skill_id": "SK2",
+            "component_ids": [
+              "C3"
+            ],
+            "section": "6.1 Theoretical Implications: Task Difficulty",
+            "page_start": 10,
+            "page_end": 10,
+            "token_count": 246
+          },
+          "rank": 2,
+          "original_rank": 4,
+          "rerank_score": 0.5463509
+        },
+        {
+          "chunk_id": "SK2_P07_CH003",
+          "text": "Although unstructured peer-to-peer-helping and collaboration are\nalso common7. Peer-to-peer helping and collaborative learning\nare assumed to have benefits because children help each other\nlearn and also learn themselves when doing so.\n\nThe exchange of help undeniably often leads to positive\noutcomes and is particularly beneficial when it involves teaching\nothers strategies and providing them with experience of solving\nchallenges on their own. Such so-called empowerment help\nenables the development of skills and leads to improvement in\nperformance (e.g.,10–14). Not all help is equally beneficial, however.\nFor example, when children work on an assignment their\nclassmates might not teach them strategies but rather provide\nthem with the correct answer. Such help alleviates the child’s need\nin the short run but does not provide an opportunity to practice\nand\nimprove.\nThis\ntype\nof\nhelp,\ndefined\nhere\nas\nnon-empowerment help, is assumed to be less beneficial for recipients\nbecause it does not allow for improving skills and undermines\nfeelings of autonomy and competence in recipients15–18.\n\nResearch suggests that adults often differentiate in the type of\nhelp they provide (e.g.,10,17,19–22). One prominent consideration in\nthe decision to provide different types of help is someone’s\nperceived competence or status. Specifically, adults provide more\nempowerment help to those they believe are competent or higher\nin status, but more non-empowerment help to incompetent or\nlower status recipients21,23,24. Providing hints and strategies to\nsolve challenges independently is probably seen as more effective\nwhen people believe others are sufficiently competent to use the\nhelp provided. When someone is perceived as incompetent,\nproviding non-empowerment help might seem better. Although\nproviding non-empowerment help to those perceived to be lower\nin competence might be well intentioned, this could lead to the\nperpetuation of competence-based inequality because it hampers\nthe development of skills for those that might need it the most.\n\n1Department of Developmental Psychology, Utrecht University, Utrecht, The Netherlands. ✉email: j.sierksma@uu.nl\n\nwww.nature.com/npjscilearn\n\nPublished in partnership with The University of Queensland\n\n1234567890():,;",
+          "metadata": {
+            "document_id": "SK2_P07",
+            "document_name": "Children perpetuate competence-based inequality when they.pdf",
+            "skill_id": "SK2",
+            "component_ids": [
+              "C3"
+            ],
+            "section": "INTRODUCTION",
+            "page_start": 1,
+            "page_end": 1,
+            "token_count": 452
+          },
+          "rank": 3,
+          "original_rank": 5,
+          "rerank_score": 0.53859496
+        }
+      ],
+      "original_chunk_ids": [
+        "SK2_P09_CH014",
+        "SK2_P07_CH036",
+        "SK2_P08_CH022",
+        "SK2_P09_CH038",
+        "SK2_P07_CH003"
+      ],
+      "original_top_k": 5,
+      "rerank_query": "Target Age Group:\nChildren aged 9–12 years.\n\nRetrieval Objective:\nRetrieve relevant, scientifically grounded, and practically applicable research knowledge to support the generation of an age-appropriate educational story and assessment question aligned with the selected component, learning objective, assessment objective, and difficulty level.\n\nThe retrieved knowledge should support:\n\n- Age-appropriate cognitive and social development.\n- Effective teaching and learning strategies for the selected component.\n- Educational story and scenario design.\n- Assessment question design.\n- Appropriate scaffolding, social cues, and reasoning demands according to the assigned difficulty level.\n- Psychological and developmental considerations relevant to the target age group.\nSkill: Cooperation\nComponent: Helping and Encouraging Teammates\nLearning Objective: Describe helpful ways to support and encourage a teammate who is having difficulty.\nAssessment Objective: Can the child describe a helpful response to a teammate who is struggling with their part?\nDifficulty Level: Intermediate",
+      "reranker_model": "rerank-v4.0-fast"
+    },
+    {
+      "test_case_id": "TC24",
+      "query": {
+        "test_scenario_id": "TC24",
+        "skill_id": "SK2",
+        "skill_name": "Cooperation",
+        "component_id": "C3",
+        "component_name": "Helping and Encouraging Teammates",
+        "learning_objective_id": "LO3",
+        "learning_objective": "Describe helpful ways to support and encourage a teammate who is having difficulty.",
+        "assessment_objective": "Can the child describe a helpful response to a teammate who is struggling with their part?",
+        "difficulty_level": "Advanced",
+        "query": "Target Age Group:\nChildren aged 9–12 years.\n\nRetrieval Objective:\nRetrieve relevant, scientifically grounded, and practically applicable research knowledge to support the generation of an age-appropriate educational story and assessment question aligned with the selected component, learning objective, assessment objective, and difficulty level.\n\nThe retrieved knowledge should support:\n\n- Age-appropriate cognitive and social development.\n- Effective teaching and learning strategies for the selected component.\n- Educational story and scenario design.\n- Assessment question design.\n- Appropriate scaffolding, social cues, and reasoning demands according to the assigned difficulty level.\n- Psychological and developmental considerations relevant to the target age group."
+      },
+      "dense_query": "Component: Helping and Encouraging Teammates (promotive interaction in cooperative learning)\n\nLearning Objective: Describe helpful ways to support and encourage a teammate who is having difficulty.\n\nAssessment Objective: Can the child describe a helpful response to a teammate who is struggling with their part?\n\nDifficulty Level: Advanced\n\nTarget Age Group:\nChildren aged 9–12 years.",
+      "retrieval_method": "GTE-base + Dense",
+      "top_k": 3,
+      "retrieved_chunks": [
+        {
+          "chunk_id": "SK2_P08_CH022",
+          "text": "Subjects were thus presented with two opportunities to help: 1) open the box;\nand 2) retrieve marbles. Both cases allowed for either instrumental help (opening\nthe box or picking up marbles) or providing information (explaining the opening\nmechanism or pointing out the location of marbles). While retrieving marbles was\na problem which the players could easily solve themselves, they depended on the\nsubject’s support for opening the boxes. We had a total of two trials, each of which\nincluded a maximum of two opportunities to help. All trials were videotaped, and\nverbal interactions were transcribed and translated into English or German by\nlocal assistants fluent in the relevant languages.\n\nCoding. Situations in which children were struggling to open a closed box or had\nmarbles dropping to the floor were coded as box or marble accidents. Helping\nevents following these accidents were coded as either instrumental helping or\ninforming. In case of a marble accident, instrumental helping would involve\nchildren getting up to retrieve any of the scattered marbles. Informing meant\nthat children simply told their partner where some of the marbles had gone or\npointed to their location. For box accidents, instrumental helping meant that\nchildren took the closed box and tried to open it for their partner, while informing\nwould include any verbal instructions given. Each accident could thus be followed\nby one of four possible events: a) no help, b) informing only, c) instrumental\nhelp only, or d) informing and instrumental help. Helping events were coded as\na binary variable (0 = no help provided; 1 = help provided). Additional details\ncan be found in SI Appendix.\n\nData Analysis. We used the brms R package (38) to fit a Bayesian categorical\nregression model to our data. Specifically, we used an outcome variable with four\npossible values: no helping, informative helping only, instrumental helping only,",
+          "metadata": {
+            "document_id": "SK2_P08",
+            "document_name": "Children-from-six-cultures-reliably-help-their-peers.pdf",
+            "skill_id": "SK2",
+            "component_ids": [
+              "C3"
+            ],
+            "section": "Materials and Methods",
+            "page_start": 7,
+            "page_end": 7,
+            "token_count": 371
+          },
+          "rank": 1,
+          "original_rank": 3,
+          "rerank_score": 0.54828656
+        },
+        {
+          "chunk_id": "SK2_P09_CH038",
+          "text": "Children often ask peers for help in the classroom, especially\nwhen they struggle with tasks (Altermatt et al. 2002; Ryan and\nShim 2012). Our work shows that peers might then not always\nprovide the most beneficial help: In all three studies, children\ngave recipients less mastery-oriented help compared to outcome-oriented help when tasks were difficult. Earlier studies already\nshowed that children take into account how hard things are for\nothers when they help (i.e., whether to help or how much help\nto provide; Baer and Friedman 2018; Bennett-Pierre et al. 2018;\nBridgers et al. 2020; Gelman et al. 2013; Ronfard and Harris 2018;\nSierksma 2023a; Sierksma and Shutts 2021). And children provide\nless mastery-oriented help when they perceive recipients as\nincompetent (Sierksma 2023a). Thus, uncertainty about whether\nrecipients will profit from being challenged, whether based\non person attributes (i.e., Sierksma 2023a) or features that are\ninherent to the task (i.e., the current work), reduces the provision\nof mastery-oriented help in children.",
+          "metadata": {
+            "document_id": "SK2_P09",
+            "document_name": "Developmental_Science_-_2025_-_Sierksma_-_Mastery_Oriented_or_Outcome_Oriented_Help_How_Recipient_Ethnicity_and_Task.pdf",
+            "skill_id": "SK2",
+            "component_ids": [
+              "C3"
+            ],
+            "section": "6.1 Theoretical Implications: Task Difficulty",
+            "page_start": 10,
+            "page_end": 10,
+            "token_count": 246
+          },
+          "rank": 2,
+          "original_rank": 4,
+          "rerank_score": 0.53859496
+        },
+        {
+          "chunk_id": "SK2_P07_CH034",
+          "text": "Practice phase.\nWe showed participants two buttons and told\nthem that they should press the yellow button to provide the\ncorrect answer and the orange button to provide hints. For hints,\nchildren were told these teach someone how to solve the puzzles\nthemselves (i.e., in line with empowerment help and previous\nresearch21,100). Whereas, for answers we told them this would\nmean that someone could continue the quiz. We told children\nexplicitly what these types of help meant, to make sure (lack of)\ndifferentiation in helping was not due to children interpreting the\nconsequences of these types of help differentially. Moreover, to\nmake sure children were aware it was o.k. to provide both types of\nhelp, each type of help was framed positively by highlighting\nbenefits. Participants then practiced what button to press for each\ntype of help and received feedback on their choice (“Yes, that’s\nright’ or ‘No, that’s not right, you should have pressed the yellow\nbutton!”).\n\nManipulation.\nTo introduce the two recipients of help, children\nwere told the “computer is now going to search for two other\nchildren” and they saw a timer counting down from 10. They were\nthen introduced to each child by showing them a picture with a\nname (gender matched: Bas and Jan for boys, Sara and Julia for\ngirls; pictures were pretested, see ref. 101). No information was\nprovided about the age of the targets.\n\nCompetency of the targets was manipulated by letting children\noverhear an experimenter talk to the targets (see refs. 102–106 for\nevidence that overhearing messages impacts young children’s\ncognition and behavior). Specifically, participants were told that\nbecause they were assigned to the role of the quizmaster, they\nwere allowed to listen to the instructions quiz-takers’ received. We\nalso told them listening in was possible via the microphone on\ntheir computer. Participants then saw a picture of a big red button",
+          "metadata": {
+            "document_id": "SK2_P07",
+            "document_name": "Children perpetuate competence-based inequality when they.pdf",
+            "skill_id": "SK2",
+            "component_ids": [
+              "C3"
+            ],
+            "section": "Study 2",
+            "page_start": 8,
+            "page_end": 8,
+            "token_count": 391
+          },
+          "rank": 3,
+          "original_rank": 5,
+          "rerank_score": 0.5288741
+        }
+      ],
+      "original_chunk_ids": [
+        "SK2_P09_CH014",
+        "SK2_P07_CH036",
+        "SK2_P08_CH022",
+        "SK2_P09_CH038",
+        "SK2_P07_CH034"
+      ],
+      "original_top_k": 5,
+      "rerank_query": "Target Age Group:\nChildren aged 9–12 years.\n\nRetrieval Objective:\nRetrieve relevant, scientifically grounded, and practically applicable research knowledge to support the generation of an age-appropriate educational story and assessment question aligned with the selected component, learning objective, assessment objective, and difficulty level.\n\nThe retrieved knowledge should support:\n\n- Age-appropriate cognitive and social development.\n- Effective teaching and learning strategies for the selected component.\n- Educational story and scenario design.\n- Assessment question design.\n- Appropriate scaffolding, social cues, and reasoning demands according to the assigned difficulty level.\n- Psychological and developmental considerations relevant to the target age group.\nSkill: Cooperation\nComponent: Helping and Encouraging Teammates\nLearning Objective: Describe helpful ways to support and encourage a teammate who is having difficulty.\nAssessment Objective: Can the child describe a helpful response to a teammate who is struggling with their part?\nDifficulty Level: Advanced",
+      "reranker_model": "rerank-v4.0-fast"
+    }
+  ],
+  "source_sha256": {
+    "data/results/exp_05_gte_dense_sk2.json": "a58555adfd5da7b5cfda52c61d4e703ac7e6fb570f2fa412fa82cd2ee6a41806",
+    "data/processed/sk2_chunks.json": "e9623dc61336b25d3f296a210fe4f4ab3b9eb616891d27d74d1eb665f01f9b12",
+    "data/sk2_rag_evaluation_query_records.json": "5099fcdfd927a1585e96ef48be835ceaac130b910bb97e6c13713725ad066ead"
+  },
+  "original_top_k": 5,
+  "reranker_model": "rerank-v4.0-fast",
+  "reranking_query_version": "educational-v1",
+  "candidate_file_sha256": "4d51d0a28f883c0af36250d5d5ba141d8ee49f95478691f7bbec560267e359af"
+}

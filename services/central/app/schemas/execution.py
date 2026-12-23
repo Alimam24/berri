@@ -9,7 +9,7 @@ import uuid
 from datetime import datetime
 from typing import Any, Literal
 
-from pydantic import BaseModel, ConfigDict, Field, model_validator
+from pydantic import AwareDatetime, BaseModel, ConfigDict, Field, model_validator
 
 ExecutionStatus = Literal["accepted", "processing", "completed", "failed"]
 
@@ -198,30 +198,31 @@ class SkillRef(BaseModel):
     name: str
 
 
+class AssessmentQuestion(BaseModel):
+    id: str
+    story: str
+    question: str
+
+
 class AssessmentView(BaseModel):
     id: int = Field(strict=True, gt=0)
     child_id: uuid.UUID
     child_name: str
     skill: SkillRef
-    status: str
-    questions: list[dict] = Field(min_length=1)
+    status: Literal["in_progress", "evaluating", "submitted"]
+    questions: list[AssessmentQuestion] = Field(min_length=6, max_length=6)
     answers: dict[str, str]
-
-
-class Scene(BaseModel):
-    mood: Literal["neutral", "worried", "idea", "happy"]
-    text: str
+    skipped_questions: list[str]
+    current_question_index: int | None = Field(ge=0, le=5)
 
 
 class StoryView(BaseModel):
     id: int = Field(strict=True, gt=0)
     child_id: uuid.UUID
     skill: SkillRef
-    title: str
-    characters: list[dict]
-    scenes: list[Scene] = Field(min_length=1)
+    story: str
     question: str
     status: Literal["new", "reading", "answered"]
-    current_scene: int = Field(ge=0)
     answer: str | None
-    created_at: datetime
+    created_at: AwareDatetime
+    evaluation_status: Literal["pending", "scored"] | None

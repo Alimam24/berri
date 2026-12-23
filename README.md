@@ -23,6 +23,10 @@ Invoke-RestMethod http://127.0.0.1:8100/api/v1/health
 
 The health check should report `status: ok` and `database: ok`. Open [Central's API docs](http://127.0.0.1:8100/docs) to try registration and other endpoints in development. Run `docker compose ps` to see the running services. Use `docker compose down` to stop the stack and keep its database volume.
 
+## Add Path 1 social skills
+
+Populate the local Path 1 settings and model paths, then start the Path 1 Compose override. The app uses Central for quizzes, stories, skill reports, and audio. [Path 1 deployment and verification](DEPLOYMENT.md#add-path-1-social-skills).
+
 ## Add Path 2 drawing evaluation
 
 You need an NVIDIA GPU, the pinned Qwen model snapshot, and the Kaggle `best` checkpoint. Set `PATH_2_MODEL_DIR`, `PATH_2_CHECKPOINT_DIR`, and `PATH_2_SERVICE_TOKEN` in the root `.env`. The [deployment guide](DEPLOYMENT.md#add-gpu-enabled-path-2) lists the required files.
@@ -46,7 +50,7 @@ $env:EXPO_PUBLIC_API_URL = 'http://10.0.2.2:8100'
 npm run android -- --localhost
 ```
 
-The app adds `/api/v1` to `EXPO_PUBLIC_API_URL`. Enable Path 2 to try the drawing flow. For a physical device or a custom Central port, see the [mobile deployment instructions](DEPLOYMENT.md#run-the-mobile-app). Run `npm test` from `mobile/` to check the client.
+The app adds `/api/v1` to `EXPO_PUBLIC_API_URL`. Enable Path 1 for the learner and parent flow or Path 2 for the drawing flow. For a physical device or a custom Central port, see the [mobile deployment instructions](DEPLOYMENT.md#run-the-mobile-app). Run `npm test` from `mobile/` to check the client.
 
 ## Work on a Path
 
@@ -58,5 +62,6 @@ The app adds `/api/v1` to `EXPO_PUBLIC_API_URL`. Enable Path 2 to try the drawin
 | [services/path-3](services/path-3/README.md) | Recommendation implementation, setup, and acceptance checks |
 | [mobile](mobile) | Expo app for Android and iOS |
 | [Path service contract](services/central/contracts/path-service.openapi.yaml) | Shared HTTP contract that Path services implement |
+| [Path 1 OpenAPI](services/path-1/contracts/path-1.openapi.yaml) | Assessment, story, progress, and audio API |
 
 The [Path integration guide](PATH_INTEGRATION.md) covers connecting services over HTTP, using a team Compose override, and testing against the shared contract.

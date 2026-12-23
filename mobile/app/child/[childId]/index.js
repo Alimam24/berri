@@ -8,7 +8,6 @@ import { useLoad } from '../../../src/useLoad';
 import { AppText, Button, Card, Chip, Dialog, ErrorView, LoadingView, Screen, TopBar } from '../../../src/components';
 import { colors, radius } from '../../../src/theme';
 import { useLayout } from '../../../src/useLayout';
-import { LEVEL_LABEL } from '../../../src/labels';
 
 function ActivityCard({ icon, title, line, onPress }) {
   return (
@@ -101,6 +100,8 @@ export default function ChildProfile() {
             ? 'Quiz not started'
             : s.assessment.status === 'in_progress'
             ? 'Quiz started'
+            : s.assessment.status === 'evaluating'
+            ? 'Evaluation pending'
             : 'Quiz done';
           return (
             <Card key={s.id} style={styles.skillRow}>
@@ -108,20 +109,20 @@ export default function ChildProfile() {
                 <AppText variant="label">{s.name}</AppText>
                 <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 6, marginTop: 6 }}>
                   <Chip label={status} />
-                  {s.assessment && s.assessment.status === 'submitted' ? (
-                    <Chip tone="tint" label={`Starting level: ${LEVEL_LABEL[s.level] || 'Not available yet'}`} />
-                  ) : null}
+                  {s.complete ? <Chip tone="tint" label="Completed" /> : null}
                 </View>
               </View>
-              {s.assessment && s.assessment.status === 'submitted' ? (
-                <Button title="Report" variant="text" onPress={() => router.push(`/report/${s.assessment.id}?child=${childId}`)} style={{ alignSelf: 'center' }} />
+              {s.assessment && s.assessment.status !== 'submitted' ? (
+                <Button title="Resume quiz" variant="text" onPress={() => router.push('/quiz/' + s.assessment.id + '?child=' + childId)} />
               ) : null}
             </Card>
           );
         })}
       </View>
       <View style={{ marginTop: 20 }}>
-        <Button title="Start a skill quiz" icon="play" disabled={!skillsAvailable} onPress={() => router.push(`/child/${childId}/choose-skill`)} />
+        <Button title="Start a skill quiz" icon="play" disabled={!skillsAvailable} onPress={() => router.push('/child/' + childId + '/choose-skill')} />
+        <Button title="Skill report" variant="secondary" disabled={!skillsAvailable}
+          onPress={() => router.push('/report/' + childId)} style={{ marginTop: 8 }} />
       </View>
 
       <Dialog

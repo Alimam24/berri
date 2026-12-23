@@ -3,10 +3,11 @@
 // src/api.js renews the short-lived access token with it when needed.
 import { useEffect, useState } from 'react';
 import { router } from 'expo-router';
-import { api, API_URL, setDrawingStorage, setLoggedOutHandler, setTokens, setTokensChangedHandler } from './api';
-import { drawingJobs, session as stored } from './storage';
+import { api, API_URL, setDrawingStorage, setPath1Storage, setLoggedOutHandler, setTokens, setTokensChangedHandler } from './api';
+import { drawingJobs, path1Jobs, session as stored } from './storage';
 
 setDrawingStorage(drawingJobs(API_URL));
+setPath1Storage(path1Jobs(API_URL));
 
 let current = null; // { accessToken, refreshToken, email } or null
 const listeners = new Set();
@@ -47,7 +48,7 @@ export async function restoreSession() {
 
 // result = the token pair returned by /auth/login or /auth/register
 export async function finishLogin(result) {
-  const value = { accessToken: result.access_token, refreshToken: result.refresh_token, email: result.user.email };
+  const value = { accessToken: result.access_token, refreshToken: result.refresh_token, email: result.user.email, userId: result.user.id };
   set(value);
   await stored.save(value);
   goToStart('/children');

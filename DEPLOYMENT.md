@@ -33,6 +33,42 @@ docker compose ps
 
 Central is available at `http://127.0.0.1:8100` by default. This stack runs without GPU hardware or any Path 2 files. The [Path integration guide](PATH_INTEGRATION.md) covers connecting Path 1 and Path 3.
 
+## Add Path 1 social skills
+
+Set a distinct `PATH_1_SERVICE_TOKEN` in the root `.env`. The override passes it to both Central processes and to Path 1. Set `PATH_1_JEV_API_KEY` locally to enable evaluation of confirmed text. Use synthetic data for development. A missing Jev key leaves text evaluation unavailable, and explicitly skipped answers still score as zero.
+
+- `PATH_1_OLLAMA_URL` defaults to `http://host.docker.internal:11434` on Docker Desktop. Use an Ollama listener the container can reach with `qwen3:4b-instruct-2507-q8_0` installed. If Ollama is another service, use its address as seen from the `paths` network.
+- `PATH_1_OLLAMA_MODELS_DIR` points to the host Ollama model directory containing `manifests/` and `blobs/`. Path 1 mounts it read-only and uses the installed tokenizer for prompt budgeting.
+- `PATH_1_AUDIO_MODELS_DIR` points to the directory containing `en_US-lessac-medium.onnx`, its `.onnx.json`, and `base.en/`. Provision the files with `python -m scripts.download_audio` from `services/path-1` or point to an existing installation. The container mounts the directory read-only.
+
+From the repository root:
+
+```powershell
+docker compose -f docker-compose.yml -f docker-compose.path-1.yml up --build -d --wait
+```
+
+Central and its worker use `http://path-1:8001` internally. Only Central publishes a host port. Path 1 runs one process with its durable worker and stores SQLite on the `path1-data` volume. The health check verifies liveness. Generation, grading, and audio additionally depend on the configured providers and models.
+
+### Verify the Path 1 journey
+
+Use a separate project named `berri-p1-it-<name>`, a private disposable env file with fresh credentials and a free loopback `BERRI_CENTRAL_PORT`, and synthetic accounts. The test fixture supplies controlled scoring, story, and audio responses inside the Path 1 container. It also exercises the real SQLite worker, Central's Postgres database, and binary HTTP forwarding.
+
+```powershell
+$compose = @('-p', 'berri-p1-it-demo', '--env-file', $isolatedEnv, '-f', 'docker-compose.yml', '-f', 'docker-compose.path-1.yml', '-f', 'services/path-1/tests/fixtures/compose.yml')
+docker compose @compose up --build -d --wait
+$env:BERRI_PATH1_LIVE_PROJECT = 'berri-p1-it-demo'
+$env:BERRI_PATH1_LIVE_URL = 'http://127.0.0.1:8111' # the port in the isolated env file
+Push-Location services/central
+python -m pytest tests/integration/test_live_path1.py -q
+Pop-Location
+node mobile/tests/live-path1.mjs
+docker compose @compose down --volumes
+```
+
+The Node check uses the same API client as the app. It verifies requests and responses through Central. use a device or emulator to verify the screens and microphone controls.
+
+To exercise real Ollama, Piper, and Whisper in that fixture, set `PATH1_TEST_REAL_MODELS=1` before Compose starts and `BERRI_PATH1_LIVE_REAL=1` before running pytest. The fixture still supplies deterministic grades and sends no requests to Jev. Use [the mobile setup](#run-the-mobile-app) to test recording, transcript editing, and resumption on an Android emulator or device.
+
 ## Add GPU-enabled Path 2
 
 Use an NVIDIA GPU, the pinned Hugging Face snapshot and the Kaggle `best` checkpoint. Set `PATH_2_SERVICE_TOKEN` in `.env`. Use `PATH_2_MODEL_DIR` and `PATH_2_CHECKPOINT_DIR` to override the default locations. The snapshot must contain `model.safetensors` and its pinned model and processor configuration. The checkpoint must be the step 2000 `best` directory with its manifest, training state, LoRA weights, processor, tokenizer and chat template. Compose mounts both directories read-only. [Docker Desktop GPU requirements](https://docs.docker.com/desktop/features/gpu/)

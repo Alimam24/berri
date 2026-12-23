@@ -1,0 +1,44 @@
+services:
+  central:
+    environment: &path-1-client
+      PATH_1_BASE_URL: http://path-1:8001
+      PATH_1_SERVICE_TOKEN: ${PATH_1_SERVICE_TOKEN:?Set PATH_1_SERVICE_TOKEN in .env}
+
+  worker:
+    environment: *path-1-client
+
+  path-1:
+    image: berri-path1:local
+    build: ./services/path-1
+    environment:
+      BERRI_SERVICE_TOKEN: ${PATH_1_SERVICE_TOKEN:?Set PATH_1_SERVICE_TOKEN in .env}
+      PATH1_DATABASE: /service/local/path1.sqlite3
+      JEV_API_KEY: ${PATH_1_JEV_API_KEY:-}
+      PATH1_OLLAMA_URL: ${PATH_1_OLLAMA_URL:-http://host.docker.internal:11434}
+      PATH1_OLLAMA_TIMEOUT_SECONDS: ${PATH_1_OLLAMA_TIMEOUT_SECONDS:-180}
+    volumes:
+      - path1-data:/service/local
+      - type: bind
+        source: ${PATH_1_AUDIO_MODELS_DIR:?Set PATH_1_AUDIO_MODELS_DIR in .env}
+        target: /service/models
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: bind
+        source: ${PATH_1_OLLAMA_MODELS_DIR:?Set PATH_1_OLLAMA_MODELS_DIR in .env}
+        target: /ollama
+        read_only: true
+        bind:
+          create_host_path: false
+    networks: [paths]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8001/health', timeout=3).close()"]
+      interval: 5s
+      timeout: 4s
+      start_period: 20s
+      retries: 12
+    stop_grace_period: 4m
+    restart: unless-stopped
+
+volumes:
+  path1-data:

@@ -1,0 +1,38 @@
+[
+  {
+    "question_id": "SK1-C1-Q1",
+    "component_id": "C1",
+    "story": "Two scientists discover a mysterious creature. The first scientist thinks it is a type of bird because it has wings. The second scientist thinks it is a type of insect because it has six legs. Both scientists are looking at the same creature.",
+    "assessment_question": "Is it possible for two people to see exactly the same thing and think different things from each other? Why might they think differently?"
+  },
+  {
+    "question_id": "SK1-C1-Q2",
+    "component_id": "C1",
+    "story": "Jennifer and Amy are walking home when they see a car with a flat tire. They both stop and look at the car.",
+    "assessment_question": "Do you think that Jennifer and Amy are having exactly the same thoughts or do you think that some of their thoughts are different? Why might their thoughts differ?"
+  },
+  {
+    "question_id": "SK1-C2-Q1",
+    "component_id": "C2",
+    "story": "Brian and Fred are talking about their favorite activities. Brian thinks playing video games is more enjoyable, but Fred prefers watching movies.",
+    "assessment_question": "Does Fred need to agree with Brian, or is it okay for each of them to keep his own preference? Why or why not?"
+  },
+  {
+    "question_id": "SK1-C2-Q2",
+    "component_id": "C2",
+    "story": "Emma and Mia are walking through a garden. Emma thinks the red flowers are beautiful, but Mia does not think they are beautiful.",
+    "assessment_question": "Do you think Emma and Mia need to agree about the flowers? Why or why not?"
+  },
+  {
+    "question_id": "SK1-C3-Q1",
+    "component_id": "C3",
+    "story": "Omar and Khaled are talking about sports. Omar thinks basketball is the best sport, while Khaled thinks football is better.",
+    "assessment_question": "Omar and his friend Khaled have different opinions about their favorite sport. How can Omar disagree with Khaled without being unkind?"
+  },
+  {
+    "question_id": "SK1-C3-Q2",
+    "component_id": "C3",
+    "story": "Two friends are discussing a story they read at school. One friend likes the ending, while the other thinks the story should have ended differently.",
+    "assessment_question": "How can you talk about your opinions without arguing?"
+  }
+]

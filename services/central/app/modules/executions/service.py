@@ -373,6 +373,20 @@ def validate_payload(execution, response):
             out = model.model_validate(payload.output)
             if isinstance(out, (AssessmentView, StoryView)) and out.child_id != execution.child_id:
                 raise PathInvalidResponse("Mismatched child.")
+        if execution.path == "path_1" and execution.action in ("submit_assessment", "story_answer"):
+            skill = payload.summary.get("skill_id")
+            if skill not in ("SK1", "SK2"):
+                raise PathInvalidResponse("Invalid scored skill.")
+            objectives = {f"skill.{skill.lower()}_c{i}" for i in (1, 2, 3)}
+            observed = {p.objective for p in payload.progress if p.score is not None}
+            if execution.action == "submit_assessment":
+                valid = len(payload.progress) == 3 and observed == objectives
+            else:
+                valid = (len(payload.progress) == 1 and len(observed) == 1 and observed <= objectives
+                         and out.skill.id == skill and out.status == "answered"
+                         and out.evaluation_status == "scored")
+            if not valid:
+                raise PathInvalidResponse("Invalid Path 1 component measurements.")
         return payload
     except ValidationError:
         raise PathInvalidResponse("Invalid activity result.") from None

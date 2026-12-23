@@ -1,0 +1,17 @@
+**
+!Dockerfile
+!requirements.txt
+!app/
+!app/**
+!generation/
+!generation/**
+!config/
+!config/**
+!docs/
+!docs/assets.json
+!data/
+!data/rag/
+!data/rag/results/
+!data/rag/results/**
+**/__pycache__/
+**/*.pyc
