@@ -5,6 +5,7 @@
 export const PICTURE_W = 400;
 export const PICTURE_H = 300;
 export const PEN_WIDTH = 4; // fixed line width, in picture units
+export const HALO_WIDTH = 9; // white edge around the lines, on screen only: never saved or sent
 export const ERASER_RADIUS = 14;
 export const BLANK_MIN_INK = 40; // must match BERRI_BLANK_MIN_INK on the server (team tuning value)
 

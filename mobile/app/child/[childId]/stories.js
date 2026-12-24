@@ -4,10 +4,20 @@ import { Pressable, StyleSheet, View } from 'react-native';
 import { router, useFocusEffect, useLocalSearchParams } from 'expo-router';
 import { Feather } from '@expo/vector-icons';
 import { api } from '../../../src/api';
+import { Notice } from '../../../src/path1/AudioParts';
+import WaitView from '../../../src/path1/WaitView';
+import { shortDate } from '../../../src/path1/text';
 import { useOperation } from '../../../src/path1/useOperation';
+import { useRecheck } from '../../../src/path1/useRecheck';
 import { useLoad } from '../../../src/useLoad';
-import { AppText, Button, Chip, ErrorView, LoadingView, Screen, TopBar } from '../../../src/components';
-import { colors, radius } from '../../../src/theme';
+import { AppText, Button, ErrorView, LoadingView, Screen, TopBar } from '../../../src/components';
+import { colors } from '../../../src/theme';
+import BerriSays from '../../../src/play/BerriSays';
+import SoundButton from '../../../src/play/SoundButton';
+import Sticker from '../../../src/play/Sticker';
+import { buzz, play } from '../../../src/play/sound';
+
+const SKILLS = ['SK1', 'SK2'];
 
 export default function MyStories() {
   const { childId } = useLocalSearchParams();
@@ -21,116 +31,121 @@ export default function MyStories() {
   );
   const { run, busy, error: openError } = useOperation();
   const [attempt, setAttempt] = useState(null);
+  const open = (id) => router.push(`/story/${id}?child=${childId}`);
 
   const openSkill = (skillId) => run(async (visible) => {
     setAttempt(skillId);
     const story = await api.path1Run(childId, 'generation:' + skillId, { action: 'new_story', skill_id: skillId });
-    if (visible()) router.push('/story/' + story.id + '?child=' + childId);
+    if (visible()) {
+      setAttempt(null);
+      open(story.id);
+    }
   });
 
-  useFocusEffect(useCallback(() => {
-    run(async (visible) => {
-      for (const skill of ['SK1', 'SK2']) {
-        if (await api.path1Pending(childId, 'generation:' + skill) !== 'pending') continue;
-        if (visible()) setAttempt(skill);
-        const story = await api.path1Run(childId, 'generation:' + skill);
-        if (story && visible()) router.push('/story/' + story.id + '?child=' + childId);
-        break;
-      }
-    });
-  }, [childId, run]));
+  // A story that was still being written when the child left.
+  const resume = () => run(async (visible) => {
+    for (const skill of SKILLS) {
+      if (await api.path1Pending(childId, 'generation:' + skill) !== 'pending') continue;
+      if (visible()) setAttempt(skill);
+      const story = await api.path1Run(childId, 'generation:' + skill);
+      if (visible()) setAttempt(null);
+      if (story && visible()) open(story.id);
+      break;
+    }
+  });
+  useFocusEffect(useCallback(() => { resume(); }, [childId, run]));
+  const writing = !!attempt && (busy || !!openError?.pending);
+  useRecheck(writing, resume);
 
-  if (loading && !data) return <Screen><LoadingView /></Screen>;
-  if (error && !data) return <Screen><ErrorView error={error} onRetry={reload} onBack={() => router.back()} /></Screen>;
+  if (loading && !data) return <Screen zone="play"><LoadingView /></Screen>;
+  if (!data) return <Screen zone="play"><ErrorView error={error} onRetry={reload} onBack={() => router.back()} /></Screen>;
+
+  if (writing) {
+    return (
+      <Screen zone="play" hills={200}>
+        <TopBar onExit={() => router.back()} right={<SoundButton />} />
+        <WaitView title="Writing your story…" line="This can take a minute. You can leave and come back." />
+      </Screen>
+    );
+  }
 
   const { overview, stories } = data;
-  const ready = overview.skills.filter((s) => s.assessment && s.assessment.status === 'submitted');
-  const readStories = stories.filter((s) => s.status === 'answered');
+  const cards = overview.skills.map((skill) => {
+    const status = skill.assessment?.status;
+    if (status === 'evaluating') return { skill, line: 'Berri is still reading your quiz' };
+    if (status !== 'submitted') return null; // no quiz yet: a grown-up starts it
+    const unfinished = stories.find((s) => s.skill_id === skill.id && s.status !== 'answered');
+    if (unfinished) return { skill, line: unfinished.status === 'new' ? 'A new story for you' : 'Keep reading', press: () => open(unfinished.id) };
+    if (skill.complete) return { skill, line: 'You finished all these stories!' };
+    return { skill, line: 'A new story for you', press: () => openSkill(skill.id) };
+  }).filter(Boolean);
+  const finished = stories.filter((s) => s.status === 'answered');
 
   return (
-    <Screen scroll>
-      <TopBar onExit={() => router.back()} />
+    <Screen zone="play" hills={200} scroll>
+      <TopBar onExit={() => router.back()} right={<SoundButton />} />
       <AppText variant="display">My stories</AppText>
-
-      {ready.length === 0 ? (
-        <View style={styles.empty}>
-          <Feather name="book" size={48} color={colors.primary} />
-          <AppText variant="heading" center style={{ marginTop: 12 }}>
-            Stories are almost ready
-          </AppText>
-          <AppText variant="body" color={colors.inkMuted} center style={{ marginTop: 6 }}>
-            Ask a grown-up to start a skill quiz first. Then your stories will appear here!
-          </AppText>
-        </View>
+      {cards.length ? (
+        <BerriSays mood="read" size={96} style={{ marginTop: 10 }}>Pick a story. I can read it to you!</BerriSays>
       ) : (
-        <View style={{ marginTop: 16, gap: 12 }}>
-          {ready.map((skill) => {
-            const unfinished = stories.find((s) => s.skill_id === skill.id && s.status !== 'answered');
-            return (
-              <Pressable
-                key={skill.id}
-                onPress={() => unfinished
-                  ? router.push('/story/' + unfinished.id + '?child=' + childId)
-                  : openSkill(skill.id)}
-                disabled={busy}
-                accessibilityRole="button"
-                style={({ pressed }) => [styles.storyCard, pressed && { transform: [{ scale: 0.98 }] }]}
-              >
-                <View style={styles.storyIcon}>
-                  <Feather name={unfinished ? 'bookmark' : 'plus'} size={28} color="#FFFFFF" />
-                </View>
-                <View style={{ flex: 1, marginLeft: 16 }}>
-                  <Chip label={skill.name} tone="white" />
-                  <AppText variant="heading" style={{ marginTop: 6 }}>
-                    {unfinished ? 'Continue story' : 'A new story for you'}
-                  </AppText>
-                </View>
-                <Feather name={busy && attempt === skill.id ? 'loader' : 'chevron-right'} size={28} color={colors.primaryDark} />
-              </Pressable>
-            );
-          })}
-        </View>
+        <BerriSays mood="hello" size={112} title="Stories are almost ready" style={{ marginTop: 24 }}>
+          Ask a grown-up to start a skill quiz first. Then your stories will appear here!
+        </BerriSays>
       )}
-      {openError ? (
-        <View style={{ gap: 8, marginTop: 12 }}>
-          <AppText variant="small" color={colors.primaryDark}>{openError.message}</AppText>
-          <Button title={openError.pending ? 'Check progress' : 'Try again'}
-            onPress={() => openSkill(attempt)} disabled={busy} />
+      <View style={{ gap: 14, marginTop: 18 }}>
+        {cards.map(({ skill, line, press }) => (
+          <Pressable
+            key={skill.id}
+            onPress={press && !busy ? () => { play('tap'); buzz('light'); press(); } : undefined}
+            accessibilityRole="button"
+            accessibilityLabel={`${skill.name}. ${line}`}
+            accessibilityState={{ disabled: !press || busy }}
+            style={({ pressed }) => [styles.card, !press && styles.off,
+              pressed && press && { transform: [{ translateY: 5 }], borderBottomWidth: 2, marginBottom: 5 }]}
+          >
+            <Sticker id={skill.id} size={72} />
+            <View style={{ flex: 1 }}>
+              <AppText variant="caption" color={colors.primaryDark}>{skill.name}</AppText>
+              <AppText variant="label" style={{ marginTop: 2 }}>{line}</AppText>
+            </View>
+            {press ? <Feather name="chevron-right" size={28} color={colors.primaryDark} /> : null}
+          </Pressable>
+        ))}
+      </View>
+      {openError && attempt ? (
+        <View style={{ gap: 10, marginTop: 14 }}>
+          <Notice icon={openError.offline ? 'wifi-off' : 'info'}>
+            {openError.offline ? 'Check the Wi-Fi and try again.' : 'Berri couldn’t write this story. Try again in a moment.'}
+          </Notice>
+          <Button title="Try Again" icon="refresh-cw" onPress={() => openSkill(attempt)} disabled={busy} />
         </View>
       ) : null}
 
-      {readStories.length ? (
-        <>
-          <AppText variant="label" color={colors.inkMuted} style={{ marginTop: 28, marginBottom: 10 }}>
-            STORIES I READ
-          </AppText>
-          <View style={{ gap: 10 }}>
-            {readStories.map((s) => (
-              <Pressable
-                key={s.id}
-                onPress={() => router.push(`/story/${s.id}?child=${childId}`)}
-                accessibilityRole="button"
-                style={({ pressed }) => [styles.readRow, pressed && { backgroundColor: colors.secondary }]}
-              >
-                <Feather name="check-circle" size={24} color={colors.primaryDark} />
-                <AppText variant="label" style={{ flex: 1, marginLeft: 12 }}>
-                  {overview.skills.find((skill) => skill.id === s.skill_id)?.name || s.skill_id}
-                </AppText>
-                <AppText variant="caption" color={colors.primaryDark}>
-                  Read again
-                </AppText>
-              </Pressable>
-            ))}
-          </View>
-        </>
+      {finished.length ? (
+        <View style={{ gap: 10, marginTop: 24, marginBottom: 24 }}>
+          <AppText variant="label" color={colors.inkMuted}>Stories I finished</AppText>
+          {finished.map((s) => (
+            <Pressable
+              key={s.id}
+              onPress={() => { play('tap'); open(s.id); }}
+              accessibilityRole="button"
+              style={({ pressed }) => [styles.row, pressed && { backgroundColor: colors.secondary }]}
+            >
+              <Feather name="check-circle" size={24} color={colors.primaryDark} />
+              <AppText variant="label" style={{ flex: 1, marginLeft: 12 }}>
+                {overview.skills.find((skill) => skill.id === s.skill_id)?.name || 'Story'}, {shortDate(s.created_at)}
+              </AppText>
+              <AppText variant="caption" color={colors.primaryDark}>Read again</AppText>
+            </Pressable>
+          ))}
+        </View>
       ) : null}
     </Screen>
   );
 }
 
 const styles = StyleSheet.create({
-  empty: { alignItems: 'center', paddingVertical: 40 },
-  storyCard: { flexDirection: 'row', alignItems: 'center', backgroundColor: colors.secondary, borderRadius: radius.card, padding: 16 },
-  storyIcon: { width: 56, height: 56, borderRadius: 28, backgroundColor: colors.primary, alignItems: 'center', justifyContent: 'center' },
-  readRow: { flexDirection: 'row', alignItems: 'center', backgroundColor: colors.surface, borderRadius: 18, padding: 16, minHeight: 56 },
+  card: { flexDirection: 'row', alignItems: 'center', backgroundColor: colors.surface, borderRadius: 26, borderWidth: 2, borderBottomWidth: 7, borderColor: colors.line, padding: 14, gap: 14 },
+  off: { backgroundColor: colors.surfaceTint, borderStyle: 'dashed', borderBottomWidth: 2, borderColor: colors.disabled },
+  row: { flexDirection: 'row', alignItems: 'center', backgroundColor: colors.surface, borderRadius: 18, padding: 16, minHeight: 56 },
 });

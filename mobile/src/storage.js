@@ -60,3 +60,11 @@ export const hints = {
   toolbarSeen: async () => (await getJSON('berri.p2.toolbarHint')) === true,
   markToolbarSeen: () => setJSON('berri.p2.toolbarHint', true),
 };
+
+export const prefs = {
+  sounds: async () => (await getJSON('berri.sounds')) !== false,
+  setSounds: (on) => setJSON('berri.sounds', !!on),
+  avatar: (childId) => getJSON(`berri.avatar.${childId}`),
+  setAvatar: (childId, fruit) => setJSON(`berri.avatar.${childId}`, fruit),
+  clearAvatar: (childId) => remove(`berri.avatar.${childId}`),
+};

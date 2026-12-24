@@ -1,12 +1,14 @@
-import { useCallback, useRef, useState } from 'react';
-import { AppState, Platform, View } from 'react-native';
+// Listen and Record for one quiz question or one story. Everything goes through Central.
+// Only one voice at a time, and the voice stops when the question changes or the screen closes.
+// The recording is deleted from the device after it is sent, cancelled or failed.
+import { useCallback, useEffect, useRef, useState } from 'react';
+import { AppState, Platform } from 'react-native';
 import { useFocusEffect } from 'expo-router';
-import { AudioModule, RecordingPresets, createAudioPlayer, setAudioModeAsync, useAudioRecorder } from 'expo-audio';
+import { AudioModule, RecordingPresets, createAudioPlayer, useAudioRecorder } from 'expo-audio';
 import { File, Paths } from 'expo-file-system';
 import { fetch as expoFetch } from 'expo/fetch';
 import { api } from '../api';
-import { AppText, Button } from '../components';
-import { colors } from '../theme';
+import { audioMode, beginVoice, endVoice } from '../play/sound';
 
 const recordingOptions = {
   ...RecordingPresets.HIGH_QUALITY, numberOfChannels: 1, bitRate: 64000,
@@ -14,21 +16,31 @@ const recordingOptions = {
 };
 const web = Platform.OS === 'web';
 const maxBytes = 1024 * 1024;
+const MIC = ['preparing', 'recording', 'transcribing'];
 
 function removeFile(uri) {
   if (!uri) return;
-  if (web) {
-    URL.revokeObjectURL(uri);
-  } else {
-    const file = new File(uri);
-    if (file.exists) file.delete();
-  }
+  try {
+    if (web) {
+      URL.revokeObjectURL(uri);
+    } else {
+      const file = new File(uri);
+      if (file.exists) file.delete();
+    }
+  } catch (e) {}
 }
 
-export default function ActivityAudio({ child, activity, onTranscript, onBusy }) {
+const problem = (kind, message) => Object.assign(new Error(message || kind), { kind });
+
+// state: null | buffering | playing | preparing | recording | transcribing
+// part: which text is being read, 'story' or 'question'
+// error: null | listen | silent | denied | failed
+export function useActivityAudio({ child, activity, onTranscript, enabled = true }) {
   const recorder = useAudioRecorder(recordingOptions);
   const [state, setState] = useState(null);
+  const [part, setPart] = useState(null);
   const [error, setError] = useState(null);
+  const [seconds, setSeconds] = useState(0);
   const active = useRef(null);
   const playback = useRef(null);
 
@@ -43,10 +55,12 @@ export default function ActivityAudio({ child, activity, onTranscript, onBusy })
 
   const end = (job) => {
     clearTimeout(job.timer);
+    clearInterval(job.clock);
     if (active.current === job) {
       active.current = null;
-      onBusy?.(false);
       setState(null);
+      setPart(null);
+      if (!job.recording || job.stopped) endVoice(job);
     }
   };
 
@@ -57,7 +71,7 @@ export default function ActivityAudio({ child, activity, onTranscript, onBusy })
         await recorder.stop();
       } finally {
         job.uri = recorder.uri;
-        await setAudioModeAsync({ allowsRecording: false });
+        job.stopped = true;
       }
     })();
     return job.stopping;
@@ -70,7 +84,10 @@ export default function ActivityAudio({ child, activity, onTranscript, onBusy })
     job.controller.abort();
     end(job);
     if (job.recording) {
-      stopRecording(job).catch(() => {}).finally(() => removeFile(job.uri));
+      stopRecording(job).catch(() => {}).finally(() => {
+        removeFile(job.uri);
+        endVoice(job);
+      });
     }
   }
 
@@ -84,23 +101,39 @@ export default function ActivityAudio({ child, activity, onTranscript, onBusy })
     };
   }, [recorder]));
 
+  // Another question, or the answer is on its way: stop whatever is running.
+  const key = JSON.stringify(activity);
+  useEffect(() => {
+    if (!enabled) cancel();
+    return () => {
+      cancel();
+      setError(null);
+    };
+  }, [key, enabled]);
+
   function begin(mode) {
-    if (active.current) return null;
-    stopPlayback();
-    const job = { controller: new AbortController(), recording: false };
+    if (active.current && MIC.includes(active.current.mode)) return null;
+    cancel(); // another voice may be reading
+    const job = { mode, controller: new AbortController(), recording: false };
     active.current = job;
-    onBusy?.(true);
+    beginVoice(job);
     setError(null);
     setState(mode);
     return job;
   }
 
-  const listen = async (part) => {
+  const listen = async (which) => {
+    if (active.current && !MIC.includes(active.current.mode) && active.current.part === which) {
+      cancel(); // the same button stops it
+      return;
+    }
     const job = begin('buffering');
     if (!job) return;
+    job.part = which;
+    setPart(which);
     let uri;
     try {
-      const wav = await api.listen(child, activity, part, { signal: job.controller.signal, fetcher: expoFetch });
+      const wav = await api.listen(child, activity, which, { signal: job.controller.signal, fetcher: expoFetch });
       if (active.current !== job) return;
       if (web) {
         uri = URL.createObjectURL(new Blob([wav], { type: 'audio/wav' }));
@@ -110,6 +143,7 @@ export default function ActivityAudio({ child, activity, onTranscript, onBusy })
         file.create();
         await file.write(new Uint8Array(wav));
       }
+      await audioMode('listen');
       if (active.current !== job) return;
       const player = createAudioPlayer({ uri });
       const listener = player.addListener('playbackStatusUpdate', (status) => {
@@ -125,7 +159,7 @@ export default function ActivityAudio({ child, activity, onTranscript, onBusy })
     } catch (e) {
       if (active.current === job) {
         stopPlayback();
-        setError(e.message || 'Could not play the audio.');
+        setError('listen');
         end(job);
       }
     } finally {
@@ -136,36 +170,43 @@ export default function ActivityAudio({ child, activity, onTranscript, onBusy })
   const transcribe = async (job) => {
     if (!job || active.current !== job || job.stopping) return;
     clearTimeout(job.timer);
+    clearInterval(job.clock);
+    job.mode = 'transcribing';
     setState('transcribing');
     try {
       await stopRecording(job);
       if (active.current !== job) return;
       const body = web ? await (await fetch(job.uri)).blob() : new File(job.uri);
-      if (!body.size || body.size > maxBytes) throw new Error('Record up to 60 seconds and 1 MiB.');
+      if (!body.size) throw problem('silent');
+      if (body.size > maxBytes) throw problem('failed');
       const bytes = new Uint8Array(await body.arrayBuffer());
       if (active.current !== job) return;
       const result = await api.transcribe(child, activity, bytes, web ? 'audio/webm' : 'audio/mp4', {
         signal: job.controller.signal, fetcher: expoFetch,
       });
-      if (active.current === job) onTranscript(result.text.slice(0, 1000));
+      if (active.current !== job) return;
+      const words = result.text.trim();
+      if (!words) throw problem('silent');
+      onTranscript(words);
     } catch (e) {
-      if (active.current === job) setError(e.message || 'Please record again.');
+      const silent = e.kind === 'silent' || [e.code, e.details?.path_error_code].includes('NO_SPEECH');
+      if (active.current === job) setError(silent ? 'silent' : 'failed');
     } finally {
       removeFile(job.uri);
       end(job);
     }
   };
 
-  const start = async () => {
+  const record = async () => {
     const job = begin('preparing');
     if (!job) return;
     try {
       const permission = await AudioModule.requestRecordingPermissionsAsync();
       if (active.current !== job) return;
-      if (!permission.granted) throw new Error('Allow microphone access to record an answer.');
-      await setAudioModeAsync({ allowsRecording: true, playsInSilentMode: true });
+      if (!permission.granted) throw problem('denied');
+      await audioMode('record');
       if (active.current !== job) {
-        await setAudioModeAsync({ allowsRecording: false });
+        endVoice(job);
         return;
       }
       await recorder.prepareToRecordAsync();
@@ -173,32 +214,26 @@ export default function ActivityAudio({ child, activity, onTranscript, onBusy })
       if (active.current !== job) {
         await stopRecording(job);
         removeFile(job.uri);
+        endVoice(job);
         return;
       }
       recorder.record();
+      job.mode = 'recording';
+      setSeconds(0);
       setState('recording');
+      job.clock = setInterval(() => setSeconds((s) => s + 1), 1000);
       job.timer = setTimeout(() => transcribe(job), 59000);
     } catch (e) {
       if (active.current === job) {
         cancel();
-        setError(e.message || 'Could not start the microphone.');
+        setError(e.kind === 'denied' ? 'denied' : 'failed');
       }
     }
   };
 
-  return (
-    <View style={{ gap: 6 }}>
-      {!state ? (
-        <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 6 }}>
-          <Button title="Listen to story" variant="text" icon="volume-2" onPress={() => listen('story')} />
-          <Button title="Listen to question" variant="text" icon="volume-2" onPress={() => listen('question')} />
-          {onTranscript ? <Button title="Record answer" variant="text" icon="mic" onPress={start} /> : null}
-        </View>
-      ) : null}
-      {state === 'recording' ? <Button title="Stop and transcribe" variant="secondary" onPress={() => transcribe(active.current)} /> : null}
-      {state === 'transcribing' ? <AppText variant="small">Transcribing your answer…</AppText> : null}
-      {state ? <Button title={state === 'playing' ? 'Stop playback' : 'Cancel audio'} variant="text" onPress={cancel} /> : null}
-      {error ? <AppText variant="small" color={colors.primaryDark}>{error}</AppText> : null}
-    </View>
-  );
+  return {
+    state, part, error, seconds, listen, record, cancel,
+    finish: () => transcribe(active.current),
+    micBusy: MIC.includes(state), // the answer cannot be sent while the child is speaking
+  };
 }

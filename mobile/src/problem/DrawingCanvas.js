@@ -1,31 +1,43 @@
 // The drawing canvas: the challenge picture (bottom layer, never changes) plus the
 // child's black lines (top layer). Finger or stylus; one fixed line width; black only.
-import { memo, useMemo, useRef, useState } from 'react';
+import { memo, useEffect, useMemo, useRef, useState } from 'react';
 import { PanResponder, StyleSheet, View } from 'react-native';
 import Svg, { Circle, G, Path } from 'react-native-svg';
 import Scene from './scenes';
-import { ERASER_RADIUS, PEN_WIDTH, PICTURE_H, PICTURE_W, eraseAt, pathFromPoints, toPicturePoint } from './strokes';
+import { ERASER_RADIUS, HALO_WIDTH, PEN_WIDTH, PICTURE_H, PICTURE_W, eraseAt, pathFromPoints, toPicturePoint } from './strokes';
 import AppText from '../components/AppText';
 import { colors } from '../theme';
+import { strokeMove, strokeStart, strokeStop } from '../play/sound';
 
-const InkLayer = memo(function InkLayer({ strokes }) {
+function Lines({ strokes, color, width }) {
   return (
     <G>
       {strokes.map((s, i) =>
         s.length === 1 ? (
-          <Circle key={i} cx={s[0][0]} cy={s[0][1]} r={PEN_WIDTH / 2} fill={colors.drawingInk} />
+          <Circle key={i} cx={s[0][0]} cy={s[0][1]} r={width / 2} fill={color} />
         ) : (
           <Path
             key={i}
             d={pathFromPoints(s)}
-            stroke={colors.drawingInk}
-            strokeWidth={PEN_WIDTH}
+            stroke={color}
+            strokeWidth={width}
             strokeLinecap="round"
             strokeLinejoin="round"
             fill="none"
           />
         )
       )}
+    </G>
+  );
+}
+
+// Black lines with a white edge, so they are easy to see on dark parts such as the well.
+// All edges go first, so a new line never cuts an older one.
+const InkLayer = memo(function InkLayer({ strokes }) {
+  return (
+    <G>
+      <Lines strokes={strokes} color="#FFFFFF" width={HALO_WIDTH} />
+      <Lines strokes={strokes} color={colors.drawingInk} width={PEN_WIDTH} />
     </G>
   );
 });
@@ -42,9 +54,11 @@ function Preview({ scene, strokes, width }) {
       <Scene name={scene} onLoad={() => setStatus('ready')} onError={() => setStatus('error')} />
       {!scene || status === 'error' ? <AppText center>Worksheet unavailable</AppText> : null}
       {status === 'ready' ? (
-        <Svg width="100%" height="100%" viewBox={`0 0 ${PICTURE_W} ${PICTURE_H}`}>
-          <InkLayer strokes={strokes} />
-        </Svg>
+        <View style={StyleSheet.absoluteFill} pointerEvents="none">
+          <Svg width="100%" height="100%" viewBox={`0 0 ${PICTURE_W} ${PICTURE_H}`}>
+            <InkLayer strokes={strokes} />
+          </Svg>
+        </View>
       ) : null}
     </View>
   );
@@ -83,6 +97,8 @@ export default function DrawingCanvas({ scene, strokes, tool, onCommit, width, o
     return out;
   };
 
+  useEffect(() => strokeStop, []); // the screen closed in the middle of a line
+
   const responder = useMemo(
     () =>
       PanResponder.create({
@@ -93,6 +109,7 @@ export default function DrawingCanvas({ scene, strokes, tool, onCommit, width, o
         onPanResponderGrant: (e) => {
           const p = toPicture(e);
           work.current.active = true;
+          strokeStart(ref.current.tool === 'eraser' ? 'erase' : 'pen');
           if (ref.current.tool === 'eraser') {
             work.current.preview = eraseLine(ref.current.strokes, null, p);
             work.current.lastEraser = p;
@@ -107,13 +124,17 @@ export default function DrawingCanvas({ scene, strokes, tool, onCommit, width, o
           if (!work.current.active || g.numberActiveTouches > 1) return;
           const p = toPicture(e);
           if (ref.current.tool === 'eraser') {
-            work.current.preview = eraseLine(work.current.preview || ref.current.strokes, work.current.lastEraser, p);
+            const from = work.current.lastEraser;
+            strokeMove(from ? Math.hypot(p[0] - from[0], p[1] - from[1]) : 0);
+            work.current.preview = eraseLine(work.current.preview || ref.current.strokes, from, p);
             work.current.lastEraser = p;
             setPreview(work.current.preview);
             setEraser(p);
           } else if (work.current.live) {
             const last = work.current.live[work.current.live.length - 1];
-            if (Math.hypot(p[0] - last[0], p[1] - last[1]) >= 1.5) {
+            const moved = Math.hypot(p[0] - last[0], p[1] - last[1]);
+            if (moved >= 1.5) {
+              strokeMove(moved);
               work.current.live = [...work.current.live, p];
               setLive(work.current.live);
             }
@@ -126,6 +147,7 @@ export default function DrawingCanvas({ scene, strokes, tool, onCommit, width, o
   );
 
   function finish() {
+    strokeStop();
     if (!work.current.active) return;
     work.current.active = false;
     if (ref.current.tool === 'eraser') {
@@ -148,7 +170,7 @@ export default function DrawingCanvas({ scene, strokes, tool, onCommit, width, o
       <Scene name={scene} onLoad={() => { setWorksheet('ready'); onWorksheetStatus('ready'); }}
         onError={() => { setWorksheet('error'); onWorksheetStatus('error'); }} />
       {!scene || worksheet === 'error' ? <AppText center>Worksheet unavailable</AppText> : null}
-      {worksheet === 'ready' ? <Svg width={width} height={height} viewBox={`0 0 ${PICTURE_W} ${PICTURE_H}`}>
+      {worksheet === 'ready' ? <View style={StyleSheet.absoluteFill} pointerEvents="none"><Svg width={width} height={height} viewBox={`0 0 ${PICTURE_W} ${PICTURE_H}`}>
         <InkLayer strokes={preview || strokes} />
         {live ? <InkLayer strokes={[live]} /> : null}
         {eraser ? (
@@ -162,7 +184,7 @@ export default function DrawingCanvas({ scene, strokes, tool, onCommit, width, o
             fill="rgba(255,255,255,0.4)"
           />
         ) : null}
-      </Svg> : null}
+      </Svg></View> : null}
       {worksheet === 'ready' ? <View style={StyleSheet.absoluteFill} {...responder.panHandlers} /> : null}
       </View>
     </View>

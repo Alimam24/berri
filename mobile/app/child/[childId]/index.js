@@ -1,13 +1,15 @@
 // Parent · Child profile: activities to hand over, skills and reports.
-import { useState } from 'react';
+import { useCallback, useState } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
-import { router, useLocalSearchParams } from 'expo-router';
+import { router, useFocusEffect, useLocalSearchParams } from 'expo-router';
 import { Feather } from '@expo/vector-icons';
 import { api } from '../../../src/api';
 import { useLoad } from '../../../src/useLoad';
 import { AppText, Button, Card, Chip, Dialog, ErrorView, LoadingView, Screen, TopBar } from '../../../src/components';
 import { colors, radius } from '../../../src/theme';
 import { useLayout } from '../../../src/useLayout';
+import { prefs } from '../../../src/storage';
+import Avatar from '../../../src/play/Avatar';
 
 function ActivityCard({ icon, title, line, onPress }) {
   return (
@@ -35,6 +37,12 @@ export default function ChildProfile() {
   const { isTablet } = useLayout();
   const { data, error, loading, reload } = useLoad(() => api.childOverview(childId), [childId], { reloadOnFocus: true });
   const [confirmRemove, setConfirmRemove] = useState(false);
+  const [fruit, setFruit] = useState(null);
+  useFocusEffect(useCallback(() => {
+    let active = true;
+    prefs.avatar(childId).then((saved) => { if (active) setFruit(saved); });
+    return () => { active = false; };
+  }, [childId]));
 
   if (loading && !data) return <Screen><LoadingView /></Screen>;
   if (error && !data) return <Screen><ErrorView error={error} onRetry={reload} onBack={() => router.back()} /></Screen>;
@@ -46,6 +54,7 @@ export default function ChildProfile() {
     setConfirmRemove(false);
     try {
       await api.deleteChild(childId);
+      await prefs.clearAvatar(childId);
       router.back();
     } catch (e) {
       reload();
@@ -61,11 +70,11 @@ export default function ChildProfile() {
         right={<Button title="Remove" variant="text" onPress={() => setConfirmRemove(true)} />}
       />
       <View style={styles.header}>
-        <View style={styles.avatar}>
+        {fruit ? <Avatar fruit={fruit} size={64} /> : <View style={styles.avatar}>
           <AppText variant="display" color="#FFFFFF">
             {child.name.charAt(0).toUpperCase()}
           </AppText>
-        </View>
+        </View>}
         <AppText variant="display" style={{ marginLeft: 16, flex: 1 }}>
           {child.name}
         </AppText>
@@ -74,6 +83,8 @@ export default function ChildProfile() {
       <AppText variant="label" color={colors.inkMuted} style={styles.section}>
         HAND THE DEVICE TO {child.name.toUpperCase()}
       </AppText>
+      <Button title={`Hand over to ${child.name}`} icon="smartphone"
+        onPress={() => router.push(`/play/${childId}`)} style={{ marginBottom: 12 }} />
       <View style={[styles.activities, isTablet && { flexDirection: 'row' }]}>
         <ActivityCard
           icon="book-open"
@@ -113,7 +124,8 @@ export default function ChildProfile() {
                 </View>
               </View>
               {s.assessment && s.assessment.status !== 'submitted' ? (
-                <Button title="Resume quiz" variant="text" onPress={() => router.push('/quiz/' + s.assessment.id + '?child=' + childId)} />
+                <Button title={s.assessment.status === 'evaluating' ? 'Check quiz' : 'Resume quiz'}
+                  variant="text" onPress={() => router.push('/quiz/' + s.assessment.id + '?child=' + childId)} />
               ) : null}
             </Card>
           );

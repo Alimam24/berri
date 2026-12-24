@@ -20,6 +20,9 @@ export const colors = {
   completedBorder: '#9CCFBB',
   completedDark: '#205E49',
   scrim: 'rgba(46,18,32,0.5)',
+  sun: '#FFC02E',
+  leaf: '#6BB77B',
+  leafDark: '#3F8A52',
   drawingInk: '#000000', // the child's strokes only, never UI
 };
 
