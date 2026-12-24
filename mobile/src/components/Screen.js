@@ -2,10 +2,14 @@ import { KeyboardAvoidingView, Platform, ScrollView, StyleSheet, View } from 're
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { colors } from '../theme';
 import { useLayout } from '../useLayout';
+import { ZoneContext } from '../play/zone';
+import Backdrop from '../play/Backdrop';
 
 // Page wrapper: safe areas, background, padding and a centred reading column.
-// scroll: let the content scroll (parent screens). Child reading screens should not need it.
-export default function Screen({ children, scroll, background = colors.surfaceTint, padded = true, wide, keyboard, style }) {
+// zone: 'play' or 'quiz' on child screens (see src/play/zone.js). Leave it out on grown-up screens.
+// hills: berry hills at the bottom of a play screen. true, or a height in dp.
+// scroll: let the content scroll. keyboard: keep the text box above the keyboard.
+export default function Screen({ children, scroll, background = colors.surfaceTint, padded = true, wide, keyboard, style, zone = null, hills }) {
   const { pagePadding, contentMax } = useLayout();
   const column = [
     styles.column,
@@ -13,8 +17,8 @@ export default function Screen({ children, scroll, background = colors.surfaceTi
     style,
   ];
   let body = scroll ? (
-    <ScrollView contentContainerStyle={[styles.scrollContent]} keyboardShouldPersistTaps="handled">
-      <View style={column}>{children}</View>
+    <ScrollView contentContainerStyle={styles.scrollContent} keyboardShouldPersistTaps="handled">
+      <View style={[column, zone && { flexGrow: 1 }]}>{children}</View>
     </ScrollView>
   ) : (
     <View style={[column, { flex: 1 }]}>{children}</View>
@@ -27,9 +31,12 @@ export default function Screen({ children, scroll, background = colors.surfaceTi
     );
   }
   return (
-    <SafeAreaView style={[styles.safe, { backgroundColor: background }]} edges={['top', 'bottom', 'left', 'right']}>
-      {body}
-    </SafeAreaView>
+    <ZoneContext.Provider value={zone}>
+      <SafeAreaView style={[styles.safe, { backgroundColor: background }]} edges={['top', 'bottom', 'left', 'right']}>
+        {hills ? <Backdrop height={hills === true ? 230 : hills} /> : null}
+        {body}
+      </SafeAreaView>
+    </ZoneContext.Provider>
   );
 }
 

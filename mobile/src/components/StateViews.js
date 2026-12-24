@@ -3,6 +3,8 @@ import { Feather } from '@expo/vector-icons';
 import AppText from './AppText';
 import Button from './Button';
 import { colors } from '../theme';
+import { useZone } from '../play/zone';
+import Berri from '../play/Berri';
 
 export function LoadingView({ message }) {
   return (
@@ -20,11 +22,14 @@ export function LoadingView({ message }) {
 // Friendly error. Never shows codes; offline gets its own message.
 export function ErrorView({ error, onRetry, onBack }) {
   const offline = error && error.offline;
+  const zone = useZone();
   return (
     <View style={styles.center}>
-      <View style={styles.badge}>
-        <Feather name={offline ? 'wifi-off' : 'cloud-off'} size={40} color={colors.primaryDark} />
-      </View>
+      {zone ? <Berri mood="sleep" size={150} /> : (
+        <View style={styles.badge}>
+          <Feather name={offline ? 'wifi-off' : 'cloud-off'} size={40} color={colors.primaryDark} />
+        </View>
+      )}
       <AppText variant="title" center style={{ marginTop: 20 }}>
         {offline ? 'No connection' : 'Something went wrong'}
       </AppText>

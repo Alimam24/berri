@@ -5,6 +5,7 @@ import { createDrawingExecutions, isDrawingOutcome } from './problem/execution.j
 import { createPath1Executions } from './path1/executions.js';
 
 export const API_URL = (process.env.EXPO_PUBLIC_API_URL || 'http://127.0.0.1:8100').replace(/\/+$/, '');
+const REQUEST_ORIGIN = (process.env.EXPO_PUBLIC_API_PROXY_URL || API_URL).replace(/\/+$/, '');
 
 export class ApiError extends Error {
   constructor(message, { status = 0, code = 'error', offline = false, details = null } = {}) {
@@ -50,7 +51,7 @@ async function send(method, path, body, accessToken, options = {}) {
   let res;
   let data = null;
   try {
-    res = await (options.fetcher || fetch)(`${API_URL}/api/v1${path}`, {
+    res = await (options.fetcher || fetch)(`${REQUEST_ORIGIN}/api/v1${path}`, {
       method,
       headers,
       body: options.mediaType || body === undefined ? body : JSON.stringify(body),
@@ -227,6 +228,7 @@ export const api = {
   skills: (childId) => query(childId, 'path_1', 'skills'),
   getAssessment: (childId, id) => query(childId, 'path_1', 'assessment', { assessment_id: Number(id) }),
   report: (childId) => query(childId, 'path_1', 'report'),
+  childProgress: (childId) => get(`/children/${childId}/progress`),
   listStories: (childId) => query(childId, 'path_1', 'stories'),
   getStory: (childId, id) => query(childId, 'path_1', 'story', { story_id: Number(id) }),
   path1Pending: (childId, key) => path1Executions.pending(childId, key),

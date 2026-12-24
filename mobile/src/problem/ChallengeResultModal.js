@@ -8,7 +8,7 @@ import { Confetti } from './FlowParts';
 import { drawingRatings } from './ratings';
 import StarRating from './StarRating';
 
-export default function ChallengeResultModal({ result, onRetry, onContinue, onExit }) {
+export default function ChallengeResultModal({ result, onEdit, onRetry, onContinue, onExit }) {
   const { width, height, isTablet, isLandscape } = useLayout();
   const [confirmFresh, setConfirmFresh] = useState(false);
   const { stars, title, message } = drawingRatings[result.outcome];
@@ -43,6 +43,7 @@ export default function ChallengeResultModal({ result, onRetry, onContinue, onEx
               ) : null}
               <View style={[styles.actions, compact && styles.inline]}>
                 {solved ? <Button title="Continue" icon="arrow-right" onPress={onContinue} style={compact && styles.action} /> : null}
+                <Button title="Edit My Drawing" icon="edit-2" variant="secondary" onPress={onEdit} style={compact && styles.action} />
                 <Button title="Try Again" variant={solved ? 'secondary' : 'primary'} onPress={() => setConfirmFresh(true)} style={compact && styles.action} />
                 {!solved ? <Button title="Continue" variant={promote ? 'outline' : 'text'} onPress={onContinue} style={compact && styles.action} /> : null}
               </View>

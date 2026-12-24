@@ -18,7 +18,7 @@
       "expo-status-bar",
       "expo-font",
       ["expo-audio", {
-        "microphonePermission": "Allow Berri to record your answer.",
+        "microphonePermission": "Berri uses the microphone so your child can say an answer instead of typing it.",
         "enableBackgroundPlayback": false,
         "enableBackgroundRecording": false
       }]

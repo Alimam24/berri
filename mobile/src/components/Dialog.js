@@ -5,11 +5,12 @@ import { colors, radius } from '../theme';
 
 // Confirmation dialog. The SAFE choice is always the primary (big) button.
 // Tapping outside does nothing, so nothing is lost by accident.
-export default function Dialog({ visible, title, message, safeLabel, onSafe, otherLabel, onOther, children }) {
+export default function Dialog({ visible, title, message, safeLabel, onSafe, otherLabel, onOther, children, art }) {
   return (
     <Modal visible={!!visible} transparent animationType="fade" onRequestClose={onSafe} supportedOrientations={['portrait', 'landscape']}>
       <View style={styles.scrim}>
         <View style={styles.box} accessibilityViewIsModal>
+          {art ? <View style={{ alignItems: 'center', marginBottom: 8 }}>{art}</View> : null}
           {title ? (
             <AppText variant="heading" center>
               {title}

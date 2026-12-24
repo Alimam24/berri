@@ -18,17 +18,21 @@ import Toolbar from '../../../src/problem/Toolbar';
 import { Confetti, Magnifier, PopBadge, PulsingDots } from '../../../src/problem/FlowParts';
 import { PICTURE_H, PICTURE_W, isNearlyBlank } from '../../../src/problem/strokes';
 import { worksheetId } from '../../../src/problem/execution';
+import { NewSticker } from '../../../src/play/Celebrate';
+import SoundButton from '../../../src/play/SoundButton';
+import { buzz, play } from '../../../src/play/sound';
+import { drawingSticker } from '../../../src/play/stickers';
 
 const MIN_PROCESSING_MS = 1500;
 const SLOW_MS = 10000;
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 
 export default function ProblemSolving() {
-  const { childId } = useLocalSearchParams();
-  return <DrawingFlow key={childId} childId={childId} />;
+  const { childId, home } = useLocalSearchParams();
+  return <DrawingFlow key={childId} childId={childId} home={home} />;
 }
 
-function DrawingFlow({ childId }) {
+function DrawingFlow({ childId, home }) {
   const layout = useLayout();
   const { isTablet, isLandscape, pagePadding } = layout;
 
@@ -198,6 +202,8 @@ function DrawingFlow({ childId }) {
         setResult(output);
         setCurrent({ ...job.current, tries: output.tries });
         setPhase('feedback');
+        play(output.outcome === 'correct' ? 'celebrate' : 'onward');
+        if (output.outcome === 'correct') buzz('success');
       }
     } catch (e) {
       const job = await api.pendingDrawing(childId).catch(() => null);
@@ -249,11 +255,14 @@ function DrawingFlow({ childId }) {
   };
 
   const exit = () => router.back();
-  const goProgress = () => router.push({ pathname: '/problem/[childId]/progress', params: { childId, fromDrawing: '1' } });
+  const goProgress = () => router.push({
+    pathname: '/problem/[childId]/progress',
+    params: home === 'play' ? { childId, fromDrawing: '1', home } : { childId, fromDrawing: '1' },
+  });
 
   // ======================================================================
-  if (phase === 'loading') return <Screen><LoadingView /></Screen>;
-  if (phase === 'error') return <Screen><ErrorView error={loadError} onRetry={load} onBack={exit} /></Screen>;
+  if (phase === 'loading') return <Screen zone="play"><LoadingView /></Screen>;
+  if (phase === 'error') return <Screen zone="play"><ErrorView error={loadError} onRetry={load} onBack={exit} /></Screen>;
 
   const challenge = current && current.challenge;
 
@@ -261,8 +270,8 @@ function DrawingFlow({ childId }) {
   if (phase === 'challenge') {
     const picW = isLandscape ? Math.min(layout.width * 0.5, (layout.height - 140) * (PICTURE_W / PICTURE_H)) : layout.width - pagePadding * 2;
     return (
-      <Screen wide={isLandscape}>
-        <TopBar onExit={exit}>
+      <Screen zone="play" wide={isLandscape} scroll={!isLandscape}>
+        <TopBar onExit={exit} right={<SoundButton />}>
           <Chip label={`Challenge ${current.number} of ${current.total}`} />
         </TopBar>
         <View style={[{ flex: 1, justifyContent: 'center' }, isLandscape && { flexDirection: 'row', alignItems: 'center', gap: 28 }]}>
@@ -270,7 +279,9 @@ function DrawingFlow({ childId }) {
           <View style={[isLandscape ? { flex: 1 } : { marginTop: 20 }]}>
             <View style={{ flexDirection: 'row', alignItems: 'flex-start' }}>
               <MaterialCommunityIcons name="lightbulb-on-outline" size={32} color={colors.primary} style={{ marginRight: 10, marginTop: 2 }} />
-              <AppText variant="heading" style={{ flex: 1, fontSize: isTablet ? 32 : 24, lineHeight: isTablet ? 40 : 30 }}>
+              <AppText variant="heading" style={{ flex: 1, ...(challenge.instruction.length > 80
+                ? { fontSize: isTablet ? 26 : 20, lineHeight: isTablet ? 34 : 28 }
+                : { fontSize: isTablet ? 32 : 24, lineHeight: isTablet ? 40 : 30 }) }}>
                 {challenge.instruction}
               </AppText>
             </View>
@@ -319,7 +330,11 @@ function DrawingFlow({ childId }) {
     const toolbar = (
       <Toolbar
         tool={tool}
-        setTool={setTool}
+        setTool={(next) => {
+          play('pop');
+          buzz('select');
+          setTool(next);
+        }}
         canUndo={undoStack.length > 0}
         canRedo={redoStack.length > 0}
         canClear={strokes.length > 0}
@@ -335,7 +350,8 @@ function DrawingFlow({ childId }) {
     const banner = bannerOpen ? (
       <View style={styles.banner}>
         <MaterialCommunityIcons name="lightbulb-on-outline" size={26} color={colors.primaryDark} />
-        <AppText variant="label" style={{ flex: 1, marginLeft: 10 }} numberOfLines={2}>
+        <AppText variant={challenge.instruction.length > 80 ? 'small' : 'label'}
+          style={{ flex: 1, marginLeft: 10, marginVertical: 6 }}>
           {challenge.instruction}
         </AppText>
         <IconButton icon="chevron-up" label="Hide instruction" onPress={() => setBannerOpen(false)} size={44} />
@@ -366,9 +382,14 @@ function DrawingFlow({ childId }) {
     );
 
     return (
-      <Screen wide padded={false} background={colors.surfaceTint}>
+      <Screen zone="play" wide padded={false} background={colors.surfaceTint}>
         <View style={{ flex: 1, paddingHorizontal: isLandscape ? 12 : pagePadding }}>
-          <TopBar onExit={exit} right={isLandscape || isTablet ? <View style={{ width: isTablet ? 260 : 150 }}>{submitBtn}</View> : null}>
+          <TopBar onExit={exit} right={isLandscape || isTablet ? (
+            <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
+              <SoundButton />
+              <View style={{ width: isTablet ? 260 : 150 }}>{submitBtn}</View>
+            </View>
+          ) : <SoundButton />}>
             {isLandscape ? <View style={{ flex: 1, width: '100%' }}>{banner}</View> : <Chip label={`Challenge ${current.number}`} />}
           </TopBar>
           {!isLandscape ? <View style={{ marginBottom: 8 }}>{banner}</View> : null}
@@ -406,7 +427,7 @@ function DrawingFlow({ childId }) {
   if (phase === 'processing') {
     const w = Math.min(layout.width - pagePadding * 2, isLandscape ? (layout.height - 200) * (PICTURE_W / PICTURE_H) : 560);
     return (
-      <Screen>
+      <Screen zone="play">
         <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center' }}>
           <View style={{ width: w }}>
             <DrawingPreview scene={challenge.scene} strokes={strokes} width={w} />
@@ -433,7 +454,7 @@ function DrawingFlow({ childId }) {
   if (phase === 'sendFailed' || phase === 'pending') {
     const pending = phase === 'pending';
     return (
-      <Screen>
+      <Screen zone="play">
         <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center' }}>
           <PopBadge icon="cloud-refresh" />
           <AppText variant="title" center style={{ marginTop: 16 }}>
@@ -463,7 +484,7 @@ function DrawingFlow({ childId }) {
       ? Math.min(layout.width * 0.45, Math.max(100, layout.height - 120) * aspect)
       : Math.min(layout.width - pagePadding * 2, 560);
     return (
-      <Screen wide={isLandscape} padded={!isLandscape}>
+      <Screen zone="play" wide={isLandscape} padded={!isLandscape}>
         <View
           accessibilityElementsHidden
           importantForAccessibility="no-hide-descendants"
@@ -474,6 +495,7 @@ function DrawingFlow({ childId }) {
         </View>
         <ChallengeResultModal
           result={result}
+          onEdit={recoverDrawing}
           onRetry={() => openWorkspace({ keep: false })}
           onContinue={continueOn}
           onExit={exit}
@@ -497,6 +519,9 @@ function DrawingFlow({ childId }) {
             ? 'You solved it in your own way. Problem solvers keep going!'
             : 'You tried different ideas. That’s what problem solvers do!'}
         </AppText>
+        <View style={{ alignSelf: 'stretch', marginTop: 12 }}>
+          <NewSticker id={drawingSticker(challenge.id)} />
+        </View>
         <View style={{ gap: 10, marginTop: 20, alignSelf: 'stretch' }}>
           <Button title="Next Challenge" icon="arrow-right" onPress={nextChallenge} />
           <Button title="See My Progress" variant="secondary" icon="map" onPress={goProgress} />
@@ -515,9 +540,9 @@ function DrawingFlow({ childId }) {
       </Card>
     );
     return (
-      <Screen scroll={!isLandscape} wide={isLandscape}>
+      <Screen zone="play" scroll wide={isLandscape}>
         <Confetti width={layout.width} />
-        <TopBar onExit={exit} />
+        <TopBar onExit={exit} right={<SoundButton />} />
         {isLandscape ? (
           <View style={{ flex: 1, flexDirection: 'row', alignItems: 'center', gap: 28 }}>
             {gallery}
@@ -535,8 +560,8 @@ function DrawingFlow({ childId }) {
 
   // ---------- No more challenges ----------
   return (
-    <Screen>
-      <TopBar onExit={exit} />
+    <Screen zone="play">
+      <TopBar onExit={exit} right={<SoundButton />} />
       <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center' }}>
         <PopBadge icon="trophy-outline" />
         <AppText variant="display" center style={{ marginTop: 16 }}>
@@ -547,7 +572,8 @@ function DrawingFlow({ childId }) {
         </AppText>
       </View>
       <View style={{ gap: 10, paddingBottom: 16 }}>
-        <Button title="Back to home" icon="home" onPress={() => router.dismissTo(`/child/${childId}`)} />
+        <Button title="Back to home" icon="home"
+          onPress={() => router.dismissTo(home === 'play' ? `/play/${childId}` : `/child/${childId}`)} />
         <Button title="See My Progress" variant="secondary" icon="map" onPress={goProgress} />
       </View>
     </Screen>

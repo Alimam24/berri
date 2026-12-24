@@ -40,7 +40,11 @@ export function useLoad(loader, deps = [], { reloadOnFocus = false } = {}) {
           first.current = false;
           reload();
         } else {
-          loader().then((r) => alive.current && setData(r)).catch(() => {});
+          loader().then((r) => {
+            if (!alive.current) return;
+            setData(r);
+            setError(null);
+          }).catch((e) => alive.current && setError(e)); // the old data stays on screen
         }
       }
     }, [reload, reloadOnFocus])
