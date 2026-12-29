@@ -82,6 +82,33 @@ test('a lost POST response reuses the same request and exact body after reopenin
   assert.deepEqual((await reopened.run('child')).output, output);
 });
 
+test('replay retries keep a separate pending job from the next first attempt', async () => {
+  const jobs = new Map();
+  const storage = {
+    load: async (key) => jobs.get(key),
+    save: async (key, job) => jobs.set(key, job),
+    clear: async (key) => jobs.delete(key),
+  };
+  const next = { ...options, current: { challenge: { id: 'PS-104', scene: 'PS-104' } } };
+  let replayBody;
+  const interrupted = fixture({ storage, post: async (_, body) => {
+    if (body.input.replay) replayBody = body;
+    throw Object.assign(new Error('Disconnected'), { offline: true });
+  } });
+  await assert.rejects(interrupted.run('child', next), { pending: true });
+  await assert.rejects(interrupted.run('child', options, 'PS-101'), { pending: true });
+  assert.equal(replayBody.input.replay, true);
+  assert.equal((await interrupted.pending('child')).input.challenge_id, 'PS-104');
+
+  const reopened = fixture({ storage, post: async (_, body) => {
+    assert.deepEqual(body, replayBody);
+    return execution('accepted');
+  } });
+  await reopened.run('child', undefined, 'PS-101');
+  assert.equal(await reopened.pending('child', 'PS-101'), undefined);
+  assert.equal((await reopened.pending('child')).input.challenge_id, 'PS-104');
+});
+
 test('polling timeout and missing terminal output retain the execution ID for GET-only recovery', async () => {
   const storage = memory();
   const slow = fixture({ storage, pollLimit: 1, get: async () => execution('processing') });

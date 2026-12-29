@@ -85,6 +85,8 @@ $job | ConvertTo-Json -Depth 10
 
 `result.output.outcome` is `correct`, `partially_correct` or `incorrect`. Submit `complete_challenge` with a new `request_id` to continue. Use the same `request_id` and payload for retries. Submissions are processed by one model worker and their results survive service restarts. A queued image is removed from the database when evaluation finishes. `DELETE /v1/children/{child_id}` deletes Path 2 records for that child.
 
+To replay a completed challenge, send `submit_drawing` with `replay: true` inside `input`. The drawing is evaluated normally. Finishing a replay requires no `complete_challenge` request. The `progress` query returns the best outcome and its drawing for each completed level. Replays leave completion, level unlocks, and the original skill assessment unchanged.
+
 ## Connect Berri
 
 Configure `PATH_2_BASE_URL` to the service URL as seen from Central, and match `PATH_2_SERVICE_TOKEN` to `BERRI_SERVICE_TOKEN`. The service supports `submit_drawing`, `complete_challenge`, `current`, `progress`, polling, session acknowledgements and child erasure. The metric `metric.problem_solving.challenge_completion` reports catalog completion as a percentage from 0 to 100.

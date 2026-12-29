@@ -1,19 +1,23 @@
 // Parent · Add a child
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { StyleSheet, TextInput, View } from 'react-native';
-import { router } from 'expo-router';
+import { router, useLocalSearchParams } from 'expo-router';
 import { api } from '../../src/api';
 import { AppText, Button, Screen, TopBar } from '../../src/components';
 import { colors, fonts } from '../../src/theme';
 
 export default function AddChild() {
+  const { setup } = useLocalSearchParams();
+  const nameInput = useRef(null);
   const [name, setName] = useState('');
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState('');
 
   const save = async () => {
+    if (busy) return;
     if (!name.trim()) {
       setMessage('Please write a name or nickname.');
+      nameInput.current?.focus();
       return;
     }
     setBusy(true);
@@ -29,7 +33,7 @@ export default function AddChild() {
 
   return (
     <Screen scroll keyboard>
-      <TopBar onExit={() => router.back()} exitIcon="arrow-left" exitLabel="Back" />
+      <TopBar onExit={setup ? undefined : () => router.back()} exitIcon="arrow-left" exitLabel="Back" />
       <AppText variant="display">Add a child</AppText>
       <AppText variant="body" color={colors.inkMuted} style={{ marginTop: 8 }}>
         A first name or nickname is enough. We don’t ask for surnames.
@@ -38,6 +42,7 @@ export default function AddChild() {
         Name or nickname
       </AppText>
       <TextInput
+        ref={nameInput}
         value={name}
         onChangeText={(t) => {
           setName(t);
@@ -50,15 +55,19 @@ export default function AddChild() {
         returnKeyType="done"
         onSubmitEditing={save}
         accessibilityLabel="Name or nickname"
+        aria-describedby={message ? 'child-name-error' : undefined}
         style={styles.input}
       />
       {message ? (
-        <AppText variant="small" color={colors.primaryDark} style={{ marginTop: 8 }}>
+        <AppText nativeID="child-name-error" accessibilityLiveRegion="polite" variant="small"
+          color={colors.primaryDark} style={{ marginTop: 8 }}>
           {message}
         </AppText>
       ) : null}
       <View style={{ marginTop: 28 }}>
-        <Button title="Save" icon="check" onPress={save} loading={busy} />
+        <Button title="Create child profile" icon="check" onPress={save} loading={busy} />
+        {setup ? <Button title="Set up later" variant="text" disabled={busy}
+          onPress={() => router.replace('/children')} /> : null}
       </View>
     </Screen>
   );

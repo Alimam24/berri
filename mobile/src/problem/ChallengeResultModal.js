@@ -8,7 +8,7 @@ import { Confetti } from './FlowParts';
 import { drawingRatings } from './ratings';
 import StarRating from './StarRating';
 
-export default function ChallengeResultModal({ result, onEdit, onRetry, onContinue, onExit }) {
+export default function ChallengeResultModal({ result, onEdit, onRetry, onContinue, onExit, replay = false }) {
   const { width, height, isTablet, isLandscape } = useLayout();
   const [confirmFresh, setConfirmFresh] = useState(false);
   const { stars, title, message } = drawingRatings[result.outcome];
@@ -35,17 +35,19 @@ export default function ChallengeResultModal({ result, onEdit, onRetry, onContin
                 <IconButton icon="x" label="Exit challenge" onPress={onExit} />
               </View>
               <AppText accessibilityRole="header" variant="title" center style={{ marginTop: compact ? 2 : space.s }}>{title}</AppText>
-              <AppText variant={compact ? 'small' : 'body'} center color={colors.inkMuted}>{message}</AppText>
+              <AppText variant={compact ? 'small' : 'body'} center color={colors.inkMuted}>
+                {solved ? message : replay ? `This drawing earned ${stars} of 3 stars. Your best score stays on the map.`
+                  : `You earned ${stars} of 3 stars. You can edit your drawing or finish this challenge.`}
+              </AppText>
               {promote ? (
                 <AppText variant="small" center color={colors.inkMuted} style={styles.effort}>
                   You’ve worked hard on this one! Keep trying, or move on.
                 </AppText>
               ) : null}
-              <View style={[styles.actions, compact && styles.inline]}>
-                {solved ? <Button title="Continue" icon="arrow-right" onPress={onContinue} style={compact && styles.action} /> : null}
-                <Button title="Edit My Drawing" icon="edit-2" variant="secondary" onPress={onEdit} style={compact && styles.action} />
-                <Button title="Try Again" variant={solved ? 'secondary' : 'primary'} onPress={() => setConfirmFresh(true)} style={compact && styles.action} />
-                {!solved ? <Button title="Continue" variant={promote ? 'outline' : 'text'} onPress={onContinue} style={compact && styles.action} /> : null}
+              <View style={styles.actions}>
+                <Button title="Keep editing" icon="edit-2" variant={solved ? 'secondary' : 'primary'} onPress={onEdit} />
+                <Button title={replay ? 'Finish replay' : 'Finish this challenge'} variant={solved || promote ? 'primary' : 'secondary'} onPress={onContinue} />
+                <Button title="Start over" variant="text" onPress={() => setConfirmFresh(true)} />
               </View>
             </View>
             {confirmFresh ? (
@@ -75,6 +77,4 @@ const styles = StyleSheet.create({
   close: { position: 'absolute', top: -space.s, right: -space.s },
   effort: { marginTop: space.s },
   actions: { gap: space.s, marginTop: space.m },
-  inline: { flexDirection: 'row' },
-  action: { flex: 1, paddingHorizontal: space.s },
 });

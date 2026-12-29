@@ -55,7 +55,7 @@ export default function Handover() {
         ) : null}
       </View>
       <View style={{ paddingBottom: 20 }}>
-        <Button title={startError?.pending ? 'Check progress' : name + ' is ready'} icon="arrow-right" onPress={start} loading={busy} />
+        <Button title={startError?.pending ? 'Check progress' : 'Hand over and start quiz'} icon="arrow-right" onPress={start} loading={busy} />
       </View>
     </Screen>
   );

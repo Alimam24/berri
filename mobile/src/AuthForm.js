@@ -36,37 +36,56 @@ export default function AuthForm({ mode }) {
   const [showPassword, setShowPassword] = useState(false);
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState('');
+  const [field, setField] = useState(null);
+  const emailRef = useRef(null);
   const passwordRef = useRef(null);
 
   const edit = (setter) => (value) => {
     setter(value);
     setMessage('');
+    setField(null);
+  };
+
+  const invalid = (name, text) => {
+    setField(name);
+    setMessage(text);
+    (name === 'email' ? emailRef : passwordRef).current?.focus();
   };
 
   const submit = async () => {
+    if (busy) return;
     const cleanEmail = email.trim();
-    if (!cleanEmail || !cleanEmail.includes('@')) {
-      setMessage('Please write your email address.');
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(cleanEmail)) {
+      invalid('email', 'Enter a valid email address.');
       return;
     }
     if (!password) {
-      setMessage('Please write your password.');
+      invalid('password', 'Enter your password.');
       return;
     }
     if (mode === 'signup' && password.length < MIN_PASSWORD) {
-      setMessage(`Your password needs at least ${MIN_PASSWORD} characters.`);
+      invalid('password', `Use at least ${MIN_PASSWORD} characters.`);
       return;
     }
     setBusy(true);
     setMessage('');
+    setField(null);
     try {
       const result = mode === 'signup' ? await api.signup(cleanEmail, password) : await api.login(cleanEmail, password);
-      await finishLogin(result);
+      await finishLogin(result, { setup: mode === 'signup' });
     } catch (e) {
-      setMessage(e.offline ? 'No connection. Check the Wi-Fi and try again.' : e.message);
+      const path = Array.isArray(e.details) ? e.details[0]?.loc : null;
+      const failingField = Array.isArray(path) ? path[path.length - 1] : null;
+      if (failingField === 'email' || failingField === 'password') invalid(failingField, e.message);
+      else setMessage(e.offline ? 'Could not connect to Berri. Try again when you’re connected.' : e.message);
       setBusy(false);
     }
   };
+
+  const fieldError = (name) => field === name ? (
+    <AppText nativeID={name + '-error'} variant="small" color={colors.primaryDark}
+      style={{ marginTop: 6 }} accessibilityLiveRegion="polite">{message}</AppText>
+  ) : null;
 
   return (
     <Screen scroll keyboard>
@@ -83,6 +102,7 @@ export default function AuthForm({ mode }) {
         Email
       </AppText>
       <TextInput
+        ref={emailRef}
         value={email}
         onChangeText={edit(setEmail)}
         placeholder="name@example.com"
@@ -97,8 +117,11 @@ export default function AuthForm({ mode }) {
         submitBehavior="submit"
         maxLength={254}
         accessibilityLabel="Email"
+        aria-describedby={field === 'email' ? 'email-error' : undefined}
+        aria-invalid={field === 'email'}
         style={styles.input}
       />
+      {fieldError('email')}
 
       <AppText variant="label" style={styles.label}>
         Password
@@ -119,6 +142,8 @@ export default function AuthForm({ mode }) {
           onSubmitEditing={submit}
           maxLength={200}
           accessibilityLabel="Password"
+          aria-describedby={field === 'password' ? 'password-error' : undefined}
+          aria-invalid={field === 'password'}
           style={[styles.input, { paddingRight: 60 }]}
         />
         <Pressable
@@ -131,8 +156,9 @@ export default function AuthForm({ mode }) {
           <Feather name={showPassword ? 'eye-off' : 'eye'} size={24} color={colors.primaryDark} />
         </Pressable>
       </View>
+      {fieldError('password')}
 
-      {message ? (
+      {message && !field ? (
         <View style={styles.message} accessibilityLiveRegion="polite">
           <Feather name="alert-circle" size={18} color={colors.primaryDark} style={{ marginTop: 3, marginRight: 8 }} />
           <AppText variant="small" color={colors.primaryDark} style={{ flex: 1 }}>

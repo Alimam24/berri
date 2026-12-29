@@ -451,6 +451,15 @@ components:
           type: string
           const: done
           title: Status
+        best_outcome:
+          anyOf:
+          - type: string
+            enum:
+            - correct
+            - partially_correct
+            - incorrect
+          - type: 'null'
+          title: Best Outcome
         strokes:
           items:
             items:
@@ -998,6 +1007,10 @@ components:
           maxLength: 64
           minLength: 1
           title: Challenge Id
+        replay:
+          type: boolean
+          title: Replay
+          default: false
         strokes:
           items:
             items:

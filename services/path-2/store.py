@@ -40,7 +40,11 @@ class Store:
     @staticmethod
     def migrate(db):
         version = db.execute("PRAGMA user_version").fetchone()[0]
+        if version == 2:
+            return
         if version == 1:
+            db.execute("ALTER TABLE executions ADD COLUMN replay INTEGER NOT NULL DEFAULT 0")
+            db.execute("PRAGMA user_version=2")
             return
         if version != 0:
             raise RuntimeError("The database schema is newer than this Path 2 service")
@@ -57,7 +61,8 @@ class Store:
                 if result.keys() == {"output"}:
                     db.execute("UPDATE executions SET result=? WHERE id=?",
                                (json.dumps(submission_result(result["output"])), row["id"]))
-        db.execute("PRAGMA user_version=1")
+        db.execute("ALTER TABLE executions ADD COLUMN replay INTEGER NOT NULL DEFAULT 0")
+        db.execute("PRAGMA user_version=2")
 
     @contextmanager
     def connect(self, write=False):
@@ -78,11 +83,22 @@ class Store:
                 "error": json.loads(row["error"] or "null")}
 
     @staticmethod
-    def attempts(db, child, challenge):
+    def attempts(db, child, challenge, replay=False):
         return db.execute(
             "SELECT result, strokes FROM executions WHERE child=? AND challenge=? "
-            "AND status='completed' AND strokes IS NOT NULL ORDER BY rowid", (child, challenge),
+            "AND replay=? AND status='completed' AND strokes IS NOT NULL ORDER BY rowid", (child, challenge, replay),
         ).fetchall()
+
+    @staticmethod
+    def best_drawing(db, child, challenge):
+        return db.execute("""
+            SELECT strokes, json_extract(result, '$.output.outcome') AS outcome
+            FROM executions
+            WHERE child=? AND challenge=? AND status='completed' AND strokes IS NOT NULL
+              AND json_extract(result, '$.output.outcome') IN ('correct', 'partially_correct', 'incorrect')
+            ORDER BY CASE outcome WHEN 'correct' THEN 3 WHEN 'partially_correct' THEN 2 ELSE 1 END DESC, rowid
+            LIMIT 1
+        """, (child, challenge)).fetchone()
 
     def progress(self, db, child):
         completed = {row["challenge"]: row for row in db.execute(
@@ -93,7 +109,10 @@ class Store:
             challenge = {key: entry[key] for key in ("id", "scene", "title", "instruction")}
             cid = challenge["id"]
             if cid in completed:
-                items.append({**challenge, "status": "done", "strokes": json.loads(completed[cid]["strokes"])})
+                best = self.best_drawing(db, child, cid)
+                items.append({**challenge, "status": "done",
+                              "strokes": json.loads((best or completed[cid])["strokes"]),
+                              "best_outcome": best["outcome"] if best else None})
             elif not next_found:
                 items.append({**challenge, "status": "up_next", "strokes": None})
                 next_found = True
@@ -102,14 +121,14 @@ class Store:
         return {"done": len(completed), "total": len(items), "items": items}
 
     def current(self, db, child):
-        progress = self.progress(db, child)
-        for number, item in enumerate(progress["items"], 1):
-            if item["status"] == "up_next":
+        completed = {row["challenge"] for row in db.execute("SELECT challenge FROM completions WHERE child=?", (child,))}
+        total = len(self.catalog)
+        for number, item in enumerate(self.catalog, 1):
+            if item["id"] not in completed:
                 challenge = {name: item[name] for name in ("id", "title", "scene", "instruction")}
                 return {"finished": False, "challenge": challenge, "number": number,
-                        "total": progress["total"], "tries": len(self.attempts(db, child, item["id"]))}
-        return {"finished": True, "challenge": None, "number": progress["total"],
-                "total": progress["total"], "tries": 0}
+                        "total": total, "tries": len(self.attempts(db, child, item["id"]))}
+        return {"finished": True, "challenge": None, "number": total, "total": total, "tries": 0}
 
     def existing(self, db, request_id, fingerprint, legacy_fingerprint):
         row = db.execute("SELECT * FROM executions WHERE request_id=?", (request_id,)).fetchone()
@@ -119,14 +138,18 @@ class Store:
                 raise PathError(409, "CONFLICT", "This request ID belongs to a different request.")
         return self.response(row) if row is not None else None
 
-    def execute(self, request_id, child, session, challenge, fingerprints, submission):
+    def execute(self, request_id, child, session, challenge, fingerprints, submission, replay=False):
         with self.connect(write=True) as db:
             prior = self.existing(db, request_id, *fingerprints)
             if prior is not None:
                 return prior
-            current = self.current(db, child)["challenge"]
-            if current is None or current["id"] != challenge:
-                raise PathError(409, "CONFLICT", "This is not the current challenge.")
+            if replay:
+                if not db.execute("SELECT 1 FROM completions WHERE child=? AND challenge=?", (child, challenge)).fetchone():
+                    raise PathError(409, "CONFLICT", "Finish this challenge before replaying it.")
+            else:
+                current = self.current(db, child)["challenge"]
+                if current is None or current["id"] != challenge:
+                    raise PathError(409, "CONFLICT", "This is not the current challenge.")
             execution_id, image, strokes = str(uuid4()), None, None
             if submission is not None:
                 image, drawing = submission
@@ -134,10 +157,10 @@ class Store:
             timestamp = now()
             db.execute("""
                 INSERT INTO executions
-                  (id, request_id, child, session_id, challenge, fingerprint, status, image, strokes, created_at, updated_at)
-                VALUES (?, ?, ?, ?, ?, ?, 'accepted', ?, ?, ?, ?)
+                  (id, request_id, child, session_id, challenge, fingerprint, status, image, strokes, created_at, updated_at, replay)
+                VALUES (?, ?, ?, ?, ?, ?, 'accepted', ?, ?, ?, ?, ?)
             """, (execution_id, request_id, child, session, challenge, fingerprints[0], image, strokes,
-                  timestamp, timestamp))
+                  timestamp, timestamp, replay))
             status, result = "accepted", None
             if submission is None:
                 result = self.complete(db, child, challenge, execution_id)
@@ -232,7 +255,7 @@ class Store:
                 db.execute("UPDATE executions SET status='failed', image=NULL, strokes=NULL, error=?, updated_at=? "
                            "WHERE id=? AND status='processing'", (json.dumps(error), now(), job["id"]))
                 return
-            tries = len(self.attempts(db, job["child"], job["challenge"])) + 1
+            tries = len(self.attempts(db, job["child"], job["challenge"], job["replay"])) + 1
             result = submission_result({
                 "submission_id": job["submission_id"], "outcome": outcome, "tries": tries,
                 "promote_continue": outcome != "correct" and tries >= self.promote_after,

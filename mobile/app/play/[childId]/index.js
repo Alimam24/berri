@@ -2,7 +2,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { BackHandler, Pressable, StyleSheet, View } from 'react-native';
 import { router, useFocusEffect, useLocalSearchParams } from 'expo-router';
-import { AppText, Dialog, ErrorView, LoadingView, Screen, TopBar } from '../../../src/components';
+import { AppText, Button, Dialog, ErrorView, LoadingView, Screen, TopBar } from '../../../src/components';
 import { colors } from '../../../src/theme';
 import { useLayout } from '../../../src/useLayout';
 import Avatar from '../../../src/play/Avatar';
@@ -14,6 +14,7 @@ import { buzz, play } from '../../../src/play/sound';
 import { useChildHome } from '../../../src/play/useChildHome';
 import { DrawingPreview } from '../../../src/problem/DrawingCanvas';
 import { EXAMPLE } from '../../../src/problem/FlowParts';
+import { drawingRoutes } from '../../../src/problem/routes';
 
 function Tile({ label, onPress, disabled, style, children }) {
   return (
@@ -35,6 +36,7 @@ export default function ChildHome() {
   const { isTablet, isLandscape } = useLayout();
   const { data, error, loading, reload } = useChildHome(childId);
   const [leaving, setLeaving] = useState(false);
+  const [asking, setAsking] = useState(false);
   const greeted = useRef(false);
 
   // Said once, when the device is handed over. Not every time the child comes back here.
@@ -42,7 +44,6 @@ export default function ChildHome() {
     if (!data || greeted.current) return;
     greeted.current = true;
     play('hello');
-    if (!data.avatar) router.push(`/play/${childId}/friend`);
   }, [data]);
 
   // Android's back button asks the same question as the button at the top.
@@ -58,6 +59,11 @@ export default function ChildHome() {
   if (!data) return <Screen zone="play"><ErrorView error={error} onRetry={reload} onBack={() => router.back()} /></Screen>;
 
   const { child, stories, drawings, stickers } = data;
+  const routes = drawingRoutes(childId, 'play');
+  const nextDrawing = drawings?.items.find((item) => item.status === 'up_next');
+  const hasDraft = !!nextDrawing && data.drawingDraft?.challengeId === nextDrawing.id && !!data.drawingDraft.strokes?.length;
+  const drawingTitle = !drawings || nextDrawing ? (hasDraft ? 'Resume drawing' : 'Draw a solution') : 'View drawing progress';
+  const storiesUnlocked = data.skills.some((skill) => skill.assessment?.status === 'submitted');
   const small = isLandscape && !isTablet; // a phone on its side has little height
   const finished = (stories || []).filter((s) => s.status === 'answered').length;
   const all = [...stickers.story, ...stickers.drawing];
@@ -75,27 +81,32 @@ export default function ChildHome() {
       <View style={{ flexGrow: 1, justifyContent: isLandscape ? 'center' : 'flex-start' }}>
         {small ? null : <BerriSays mood="hello" title="What shall we do today?" size={isTablet ? 150 : 112} style={{ marginTop: 14, maxWidth: 560 }} />}
         <View style={{ gap: 16, marginTop: 22, flexDirection: isLandscape ? 'row' : 'column' }}>
-          <Tile label="Story time" disabled={!stories} onPress={() => router.push(`/child/${childId}/stories`)} style={isLandscape && { flex: 1 }}>
+          <Tile label={storiesUnlocked ? 'Story time' : 'Ask a grown-up to unlock stories'} disabled={!stories || !data.skillsAvailable}
+            onPress={() => storiesUnlocked ? router.push(`/child/${childId}/stories`) : setAsking(true)}
+            style={isLandscape && { flex: 1 }}>
             <View style={[styles.art, { height: 84, backgroundColor: colors.secondary }]}><BerriArt mood="read" size={70} /></View>
             <View style={{ flex: 1 }}>
               <AppText variant="heading">Story time</AppText>
               <AppText variant="small" color={colors.inkMuted}>
-                {!stories ? 'Not ready right now' : finished ? `${finished} ${finished === 1 ? 'story' : 'stories'} finished` : 'Read a story and share your idea'}
+                {!stories || !data.skillsAvailable ? 'Not ready right now'
+                  : !storiesUnlocked ? 'A skill quiz unlocks stories. Ask a grown-up.'
+                    : finished ? `${finished} ${finished === 1 ? 'story' : 'stories'} finished` : 'Read a story and share your idea'}
               </AppText>
             </View>
           </Tile>
-          <Tile label="Problem solving" disabled={!drawings} onPress={() => router.push({
-            pathname: '/problem/[childId]/progress', params: { childId, home: 'play' },
-          })} style={isLandscape && { flex: 1 }}>
+          <Tile label={drawingTitle} disabled={!drawings}
+            onPress={() => router.push(nextDrawing ? routes.workspace : routes.map)} style={isLandscape && { flex: 1 }}>
             <View style={styles.art}><DrawingPreview {...EXAMPLE} width={112} /></View>
             <View style={{ flex: 1 }}>
-              <AppText variant="heading">Problem solving</AppText>
+              <AppText variant="heading">{drawingTitle}</AppText>
               <AppText variant="small" color={colors.inkMuted}>
                 {!drawings ? 'Not ready right now' : `${drawings.done} of ${drawings.total} drawings done`}
               </AppText>
             </View>
           </Tile>
         </View>
+        {nextDrawing ? <Button title="View challenge map" icon="map" variant="text"
+          onPress={() => router.push(routes.map)} style={{ alignSelf: 'flex-end', marginTop: 4 }} /> : null}
         <Tile label={`My stickers, ${stickers.earned} of ${stickers.total}`} onPress={() => router.push(`/play/${childId}/stickers`)}
           style={{ marginTop: 16, marginBottom: 16, flexDirection: 'column', alignItems: 'stretch', gap: 8 }}>
           <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }}>
@@ -107,6 +118,13 @@ export default function ChildHome() {
           </View>
         </Tile>
       </View>
+      <Dialog visible={asking} title="Ask a grown-up"
+        message="Give the device to a grown-up so they can start your skill quiz."
+        safeLabel="Back to play" onSafe={() => setAsking(false)}
+        otherLabel="Go to grown-up screen" onOther={() => {
+          setAsking(false);
+          router.dismissTo(`/child/${childId}`);
+        }} />
       <Dialog
         visible={leaving}
         art={<BerriArt mood="hello" size={104} />}

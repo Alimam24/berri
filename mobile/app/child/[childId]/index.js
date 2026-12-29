@@ -1,44 +1,28 @@
 // Parent · Child profile: activities to hand over, skills and reports.
-import { useCallback, useState } from 'react';
-import { Pressable, StyleSheet, View } from 'react-native';
+import { useCallback, useEffect, useState } from 'react';
+import { StyleSheet, View } from 'react-native';
 import { router, useFocusEffect, useLocalSearchParams } from 'expo-router';
-import { Feather } from '@expo/vector-icons';
-import { api } from '../../../src/api';
+import { api, API_URL } from '../../../src/api';
+import { useAccount } from '../../../src/auth';
 import { useLoad } from '../../../src/useLoad';
 import { AppText, Button, Card, Chip, Dialog, ErrorView, LoadingView, Screen, TopBar } from '../../../src/components';
-import { colors, radius } from '../../../src/theme';
+import { colors } from '../../../src/theme';
 import { useLayout } from '../../../src/useLayout';
 import { prefs } from '../../../src/storage';
 import Avatar from '../../../src/play/Avatar';
-import RecommendedActivities from '../../../src/recommendations/Activities';
-
-function ActivityCard({ icon, title, line, onPress }) {
-  return (
-    <Pressable
-      onPress={onPress}
-      accessibilityRole="button"
-      accessibilityLabel={title}
-      style={({ pressed }) => [styles.activity, pressed && { transform: [{ scale: 0.98 }], backgroundColor: colors.blush200 }]}
-    >
-      <View style={styles.activityIcon}>
-        <Feather name={icon} size={30} color="#FFFFFF" />
-      </View>
-      <AppText variant="heading" style={{ marginTop: 12 }}>
-        {title}
-      </AppText>
-      <AppText variant="small" color={colors.inkMuted}>
-        {line}
-      </AppText>
-    </Pressable>
-  );
-}
+import { drawingRoutes } from '../../../src/problem/routes';
 
 export default function ChildProfile() {
   const { childId } = useLocalSearchParams();
+  const account = useAccount();
   const { isTablet } = useLayout();
   const { data, error, loading, reload } = useLoad(() => api.childOverview(childId), [childId], { reloadOnFocus: true });
   const [confirmRemove, setConfirmRemove] = useState(false);
   const [fruit, setFruit] = useState(null);
+  const profileId = data?.child.id;
+  useEffect(() => {
+    if (account && profileId === childId) prefs.setLastChild(API_URL, account, childId);
+  }, [account, profileId, childId]);
   useFocusEffect(useCallback(() => {
     let active = true;
     prefs.avatar(childId).then((saved) => { if (active) setFruit(saved); });
@@ -49,14 +33,21 @@ export default function ChildProfile() {
   if (error && !data) return <Screen><ErrorView error={error} onRetry={reload} onBack={() => router.back()} /></Screen>;
 
   const { child, skills, skillsAvailable, problem_solving: ps } = data;
-  const quizDone = skills.filter((s) => s.assessment && s.assessment.status === 'submitted').length;
+  const drawings = drawingRoutes(childId, 'profile');
+  const activeQuiz = skills.find((s) => ['in_progress', 'evaluating'].includes(s.assessment?.status))?.assessment;
+  const storiesReady = skills.some((s) => s.assessment?.status === 'submitted');
+  const canStartQuiz = skills.some((s) => s.available && !s.assessment);
+  const chooseSkill = () => router.push(`/child/${childId}/choose-skill`);
+  const openQuiz = (id) => router.push({ pathname: '/quiz/[assessmentId]', params: { assessmentId: id, child: childId } });
+  const nextAction = activeQuiz ? () => openQuiz(activeQuiz.id)
+    : storiesReady ? () => router.push(`/child/${childId}/stories`) : chooseSkill;
 
   const remove = async () => {
     setConfirmRemove(false);
     try {
       await api.deleteChild(childId);
       await prefs.clearAvatar(childId);
-      router.back();
+      router.dismissTo('/children');
     } catch (e) {
       reload();
     }
@@ -65,10 +56,7 @@ export default function ChildProfile() {
   return (
     <Screen scroll wide={isTablet}>
       <TopBar
-        onExit={() => router.back()}
-        exitIcon="arrow-left"
-        exitLabel="Back"
-        right={<Button title="Remove" variant="text" onPress={() => setConfirmRemove(true)} />}
+        right={<Button title="Switch child" icon="users" variant="text" onPress={() => router.dismissTo('/children')} />}
       />
       <View style={styles.header}>
         {fruit ? <Avatar fruit={fruit} size={64} /> : <View style={styles.avatar}>
@@ -81,24 +69,18 @@ export default function ChildProfile() {
         </AppText>
       </View>
 
-      <AppText variant="label" color={colors.inkMuted} style={styles.section}>
-        HAND THE DEVICE TO {child.name.toUpperCase()}
-      </AppText>
-      <Button title={`Hand over to ${child.name}`} icon="smartphone"
-        onPress={() => router.push(`/play/${childId}`)} style={{ marginBottom: 12 }} />
-      <View style={[styles.activities, isTablet && { flexDirection: 'row' }]}>
-        <ActivityCard
-          icon="book-open"
-          title="Story time"
-          line={!skillsAvailable ? 'Unavailable right now' : quizDone ? 'Stories for the skills you chose' : 'Do a skill quiz first'}
-          onPress={() => router.push(`/child/${childId}/stories`)}
-        />
-        <ActivityCard
-          icon="edit-3"
-          title="Problem solving"
-          line={ps ? `${ps.done} of ${ps.total} drawing challenges done` : 'Progress unavailable right now'}
-          onPress={() => router.push(`/problem/${childId}/progress`)}
-        />
+      <View style={[styles.activities, { marginTop: 20 }]}>
+        <Button title={activeQuiz ? 'Resume quiz' : storiesReady ? 'Read a story' : 'Start a skill quiz'}
+          icon={storiesReady && !activeQuiz ? 'book-open' : 'play'}
+          disabled={!activeQuiz && !storiesReady && !canStartQuiz} onPress={nextAction} />
+        {!skillsAvailable ? <AppText variant="small" color={colors.inkMuted}>Skill quizzes are unavailable right now.</AppText> : null}
+        <Button title={ps && ps.done === ps.total ? 'View drawing progress' : 'Draw a solution'}
+          icon="edit-3" variant="secondary"
+          onPress={() => router.push(ps && ps.done === ps.total ? drawings.map : drawings.workspace)} />
+        <Button title={`Open play for ${child.name}`} icon="smartphone" variant="text"
+          onPress={() => router.push(`/play/${childId}`)} />
+        <Button title="Recommended activities" icon="list" variant="secondary"
+          onPress={() => router.push(`/child/${childId}/recommendations`)} />
       </View>
 
       <AppText variant="label" color={colors.inkMuted} style={styles.section}>
@@ -125,20 +107,21 @@ export default function ChildProfile() {
                 </View>
               </View>
               {s.assessment && s.assessment.status !== 'submitted' ? (
-                <Button title={s.assessment.status === 'evaluating' ? 'Check quiz' : 'Resume quiz'}
-                  variant="text" onPress={() => router.push('/quiz/' + s.assessment.id + '?child=' + childId)} />
+                <Button title={s.assessment.status === 'evaluating' ? 'Check quiz' : 'Resume this quiz'}
+                  variant="text" onPress={() => openQuiz(s.assessment.id)} />
               ) : null}
             </Card>
           );
         })}
       </View>
       <View style={{ marginTop: 20 }}>
-        <Button title="Start a skill quiz" icon="play" disabled={!skillsAvailable} onPress={() => router.push('/child/' + childId + '/choose-skill')} />
+        {canStartQuiz && (activeQuiz || storiesReady) ?
+          <Button title="Start another skill quiz" icon="play" variant="text" onPress={chooseSkill} /> : null}
         <Button title="Skill report" variant="secondary" disabled={!skillsAvailable}
           onPress={() => router.push('/report/' + childId)} style={{ marginTop: 8 }} />
       </View>
 
-      <RecommendedActivities key={child.id} child={child} onAgeChanged={reload} />
+      <Button title="Remove child profile" variant="text" onPress={() => setConfirmRemove(true)} style={{ marginTop: 24 }} />
 
       <Dialog
         visible={confirmRemove}
@@ -158,7 +141,5 @@ const styles = StyleSheet.create({
   avatar: { width: 64, height: 64, borderRadius: 32, backgroundColor: colors.primary, alignItems: 'center', justifyContent: 'center' },
   section: { marginTop: 28, marginBottom: 12, letterSpacing: 0.5 },
   activities: { gap: 12 },
-  activity: { flex: 1, backgroundColor: colors.secondary, borderRadius: radius.card, padding: 20, minHeight: 150 },
-  activityIcon: { width: 56, height: 56, borderRadius: 28, backgroundColor: colors.primary, alignItems: 'center', justifyContent: 'center' },
   skillRow: { flexDirection: 'row', alignItems: 'center', padding: 16 },
 });

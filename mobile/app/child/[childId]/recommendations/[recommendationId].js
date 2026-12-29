@@ -1,7 +1,10 @@
-import { useRef, useState } from 'react';
-import { StyleSheet, Switch, TextInput, View } from 'react-native';
+import { useEffect, useRef, useState } from 'react';
+import { StyleSheet, TextInput, View } from 'react-native';
 import { router, useLocalSearchParams } from 'expo-router';
-import { api } from '../../../../src/api';
+import { api, API_URL } from '../../../../src/api';
+import { useAccount } from '../../../../src/auth';
+import { activityDrafts } from '../../../../src/storage';
+import { useLocalDraft } from '../../../../src/useLocalDraft';
 import { AppText, Button, Card, Chip, ErrorView, LoadingView, Screen, TopBar } from '../../../../src/components';
 import { inputStyle, skillNames } from '../../../../src/recommendations/Activities';
 import { colors } from '../../../../src/theme';
@@ -22,59 +25,76 @@ function Rating({ label, value, onChange, disabled }) {
   );
 }
 
+const emptyFeedback = { open: false, usefulness: null, engagement: null, comments: '', submissionId: null };
+
 function CompletionForm({ childId, item }) {
-  const [confirmed, setConfirmed] = useState(false);
-  const [usefulness, setUsefulness] = useState(null);
-  const [engagement, setEngagement] = useState(null);
-  const [comments, setComments] = useState('');
+  const account = useAccount();
+  const key = account ? activityDrafts.key(API_URL, account, childId, 'feedback', item.recommendation_id) : null;
+  const draft = useLocalDraft(key, emptyFeedback);
+  const { open, usefulness, engagement, comments, submissionId } = draft.value;
+  const edit = (patch) => draft.update((previous) => ({ ...previous, ...patch }));
   const [completion, setCompletion] = useState(item.completed_at);
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState('');
-  const attempt = useRef(null);
   const inflight = useRef(false);
+  const completed = completion || item.completed_at;
+  useEffect(() => {
+    if (completed && key) activityDrafts.clear(key).catch(() => {});
+  }, [completed, key]);
 
   const save = async () => {
-    if (inflight.current || !confirmed || !usefulness || !engagement) return;
+    if (inflight.current || !open || !usefulness || !engagement) return;
     const feedback = {
       usefulness_rating: usefulness, child_engagement_rating: engagement, comments: comments.trim() || null,
     };
-    const key = JSON.stringify(feedback);
-    if (attempt.current?.key !== key) attempt.current = { key, id: api.newRequestId() };
+    const id = submissionId || api.newRequestId();
     inflight.current = true;
     setBusy(true);
     setMessage('');
     try {
+      if (!await edit({ submissionId: id })) {
+        setMessage('Could not save your feedback on this device. Try again.');
+        return;
+      }
       const receipt = await api.completeRecommendation(childId, item.recommendation_id, {
-        submission_id: attempt.current.id, completed: true, feedback,
+        submission_id: id, completed: true, feedback,
       });
       setCompletion(receipt.completed_at);
     } catch (e) {
-      setMessage(e.message);
+      if (e.offline || e.status >= 500) {
+        setMessage('Could not confirm the save. Your ratings are still here. Try saving again.');
+      } else {
+        await edit({ submissionId: null });
+        setMessage(e.message);
+      }
     } finally {
       inflight.current = false;
       setBusy(false);
     }
   };
 
-  if (completion || item.completed_at) return <Chip tone="tint" label="Activity completed" />;
+  if (completed) return <Chip tone="tint" label="Activity completed" />;
+  if (!draft.ready) return <LoadingView />;
+  const locked = busy || !!submissionId;
 
   return (
     <Card style={{ gap: 14 }}>
-      <View style={styles.confirm}>
-        <AppText variant="label" style={{ flex: 1 }}>We completed this activity</AppText>
-        <Switch value={confirmed} onValueChange={setConfirmed} disabled={busy}
-          accessibilityLabel="We completed this activity" />
-      </View>
-      {confirmed ? (
+      {open ? (
         <>
-          <AppText variant="small">Rate each from 1 (low) to 5 (high).</AppText>
-          <Rating label="Usefulness" value={usefulness} onChange={setUsefulness} disabled={busy} />
-          <Rating label="Child engagement" value={engagement} onChange={setEngagement} disabled={busy} />
-          <TextInput value={comments} onChangeText={setComments} style={inputStyle} editable={!busy}
+          <AppText variant="heading">Record completion and rate activity</AppText>
+          <AppText variant="small">{submissionId && !busy ? 'A save may be pending. Try saving again to confirm completion.'
+            : 'Both ratings are required. Rate each from 1 (low) to 5 (high).'}</AppText>
+          <Rating label="Usefulness" value={usefulness} onChange={(value) => edit({ usefulness: value })} disabled={locked} />
+          <Rating label="Child engagement" value={engagement} onChange={(value) => edit({ engagement: value })} disabled={locked} />
+          <TextInput value={comments} onChangeText={(value) => edit({ comments: value })} style={inputStyle} editable={!locked}
             placeholder="Optional comments" placeholderTextColor={colors.inkMuted}
             multiline maxLength={2000} accessibilityLabel="Optional comments" />
-          <Button title="Save completion and feedback" disabled={!usefulness || !engagement} loading={busy} onPress={save} />
+          <Button title={submissionId ? 'Retry saving completion' : 'Save completion and feedback'}
+            disabled={!usefulness || !engagement} loading={busy} onPress={save} />
         </>
+      ) : <Button title="Record completion and rate activity" onPress={() => edit({ open: true })} />}
+      {draft.status === 'error' && !message ? (
+        <AppText accessibilityLiveRegion="polite">Could not save your feedback draft on this device.</AppText>
       ) : null}
       {message ? <AppText accessibilityLiveRegion="polite">{message}</AppText> : null}
     </Card>
@@ -100,6 +120,7 @@ export default function RecommendationDetail() {
           <AppText>{item.description}</AppText>
           <View style={styles.chips}>
             <Chip label={details.estimated_duration_min + ' min'} />
+            {details.number_of_participants ? <Chip label={details.number_of_participants} /> : null}
             <Chip label={details.difficulty} />
           </View>
           <View>
@@ -122,6 +143,5 @@ export default function RecommendationDetail() {
 const styles = StyleSheet.create({
   chips: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
   ratings: { flexDirection: 'row', flexWrap: 'wrap', gap: 6 },
-  rating: { paddingHorizontal: 8, flexGrow: 1, minWidth: 40 },
-  confirm: { flexDirection: 'row', alignItems: 'center', gap: 8 },
+  rating: { paddingHorizontal: 8, flexGrow: 1, minWidth: 48 },
 });

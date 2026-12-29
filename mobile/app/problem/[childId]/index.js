@@ -1,9 +1,10 @@
-// Child · Path 2 Problem Solving: the whole drawing-challenge flow on one route.
-// Assigned challenge, drawing workspace, evaluation and completion.
+﻿// Child · Path 2 Problem Solving: the whole drawing-challenge flow on one route.
+// Drawing workspace, evaluation and completion.
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 import { router, useFocusEffect, useLocalSearchParams } from 'expo-router';
 import { nextSignal } from '../../../src/problem/signals';
+import { drawingRoutes } from '../../../src/problem/routes';
 import { Feather, MaterialCommunityIcons } from '@expo/vector-icons';
 import { api } from '../../../src/api';
 import { drafts, hints } from '../../../src/storage';
@@ -28,18 +29,21 @@ const SLOW_MS = 10000;
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 
 export default function ProblemSolving() {
-  const { childId, home } = useLocalSearchParams();
-  return <DrawingFlow key={childId} childId={childId} home={home} />;
+  const { childId, entry, home, replay, mapFromDrawing } = useLocalSearchParams();
+  const replayId = typeof replay === 'string' && replay ? replay : null;
+  return <DrawingFlow key={JSON.stringify([childId, replayId])} childId={childId} entry={entry ?? home}
+    replayId={replayId} mapFromDrawing={mapFromDrawing === '1'} />;
 }
 
-function DrawingFlow({ childId, home }) {
+function DrawingFlow({ childId, entry, replayId, mapFromDrawing }) {
+  const routes = drawingRoutes(childId, entry);
   const layout = useLayout();
   const { isTablet, isLandscape, pagePadding } = layout;
+  const shortLandscape = isLandscape && layout.height < 500;
 
   const [phase, setPhase] = useState('loading');
   const [loadError, setLoadError] = useState(null);
   const [current, setCurrent] = useState(null); // {challenge, number, total, tries}
-  const [resumeDraft, setResumeDraft] = useState(null);
 
   // drawing state
   const [strokes, setStrokes] = useState([]);
@@ -47,6 +51,7 @@ function DrawingFlow({ childId, home }) {
   const [redoStack, setRedoStack] = useState([]);
   const [tool, setTool] = useState('pen');
   const [bannerOpen, setBannerOpen] = useState(true);
+  const [showPrompt, setShowPrompt] = useState(false);
   const [showHint, setShowHint] = useState(false);
   const [canvasArea, setCanvasArea] = useState({ w: 0, h: 0 });
 
@@ -71,16 +76,25 @@ function DrawingFlow({ childId, home }) {
     setPhase('loading');
     setLoadError(null);
     try {
-      setResumeDraft(null);
-      const job = await api.pendingDrawing(childId);
+      const job = await api.pendingDrawing(childId, replayId);
       if (job) {
         if (!worksheetId(job.current?.challenge)) throw new Error('This worksheet is unavailable.');
         setCurrent(job.current);
-        const saved = job.input.strokes || (await drafts.load(childId))?.strokes || [];
+        const saved = job.input.strokes || (await drafts.load(childId, replayId))?.strokes || [];
         setStrokes(saved);
         setOperation(job.input.action);
         setSendError(null);
         setPhase('pending');
+        return;
+      }
+      if (replayId) {
+        const [progress, draft] = await Promise.all([api.challengeProgress(childId), drafts.load(childId, replayId)]);
+        const index = progress.items.findIndex((item) => item.id === replayId && item.status === 'done');
+        const level = progress.items[index];
+        if (!worksheetId(level)) throw new Error('Finish this challenge before replaying it.');
+        const { id, scene, title, instruction } = level;
+        setCurrent({ challenge: { id, scene, title, instruction }, number: index + 1, total: progress.total });
+        await openWorkspace(draft?.strokes || []);
         return;
       }
       const [now, draft] = await Promise.all([api.currentChallenge(childId), drafts.load(childId)]);
@@ -90,10 +104,7 @@ function DrawingFlow({ childId, home }) {
         return;
       }
       if (!worksheetId(now.challenge)) throw new Error('This worksheet is unavailable.');
-      if (draft && draft.challengeId === now.challenge.id && draft.strokes && draft.strokes.length) {
-        setResumeDraft(draft);
-      }
-      setPhase('challenge');
+      await openWorkspace(draft?.challengeId === now.challenge.id ? draft.strokes : []);
     } catch (e) {
       setLoadError(e);
       setPhase('error');
@@ -107,6 +118,7 @@ function DrawingFlow({ childId, home }) {
   // The progress map signals when the child chooses the next challenge.
   const onFocusRef = useRef(null);
   onFocusRef.current = () => {
+    if (replayId) return;
     const selected = nextSignal.take(childId);
     if (selected === undefined) return;
     if (phase === 'complete' && selected === completion?.next?.challenge?.id) {
@@ -131,7 +143,7 @@ function DrawingFlow({ childId, home }) {
 
   const applyStrokes = (next) => {
     setStrokes(next);
-    if (current && current.challenge) drafts.save(childId, current.challenge.id, next); // auto-save
+    if (current?.challenge) drafts.save(childId, current.challenge.id, next, replayId);
   };
 
   const commit = (next) => {
@@ -156,10 +168,9 @@ function DrawingFlow({ childId, home }) {
     applyStrokes(next);
   };
 
-  const openWorkspace = async ({ keep } = {}) => {
-    if (!worksheetId(current?.challenge)) return;
+  const openWorkspace = async (savedStrokes = []) => {
     setWorksheetStatus('loading');
-    if (!keep) applyStrokes([]);
+    setStrokes(savedStrokes);
     resetHistory();
     setTool('pen');
     setBannerOpen(!(isLandscape && !isTablet));
@@ -191,7 +202,7 @@ function DrawingFlow({ childId, home }) {
     setSlow(false);
     const slowTimer = setTimeout(() => setSlow(true), SLOW_MS);
     try {
-      const [{ job, output }] = await Promise.all([api.runDrawing(childId, options), wait(MIN_PROCESSING_MS)]);
+      const [{ job, output }] = await Promise.all([api.runDrawing(childId, options, replayId), wait(MIN_PROCESSING_MS)]);
       if (job.input.action === 'complete_challenge') {
         await drafts.clear(childId);
         setCurrent(job.current);
@@ -206,7 +217,7 @@ function DrawingFlow({ childId, home }) {
         if (output.outcome === 'correct') buzz('success');
       }
     } catch (e) {
-      const job = await api.pendingDrawing(childId).catch(() => null);
+      const job = await api.pendingDrawing(childId, replayId).catch(() => null);
       if (job || e.pending) {
         setSendError(e);
         setPhase('pending');
@@ -232,7 +243,11 @@ function DrawingFlow({ childId, home }) {
     showToast('Your drawing is back!', { duration: 2000, icon: 'check' });
   };
 
-  const continueOn = () => runDrawing({ action: 'complete_challenge', current });
+  const finishReplay = async () => {
+    await drafts.clear(childId, replayId);
+    returnToMap();
+  };
+  const continueOn = () => replayId ? finishReplay() : runDrawing({ action: 'complete_challenge', current });
 
   const nextChallenge = () => {
     const next = completion && completion.next;
@@ -246,7 +261,7 @@ function DrawingFlow({ childId, home }) {
     } else {
       setCurrent(next);
       if (worksheetId(next.challenge)) {
-        setPhase('challenge');
+        openWorkspace();
       } else {
         setLoadError(new Error('This worksheet is unavailable.'));
         setPhase('error');
@@ -254,72 +269,26 @@ function DrawingFlow({ childId, home }) {
     }
   };
 
-  const exit = () => router.back();
-  const goProgress = () => router.push({
-    pathname: '/problem/[childId]/progress',
-    params: home === 'play' ? { childId, fromDrawing: '1', home } : { childId, fromDrawing: '1' },
-  });
+  const returnToMap = () => router.dismissTo(routes.map + '&focus=' + encodeURIComponent(replayId)
+    + (mapFromDrawing ? '&fromDrawing=1' : ''));
+  const exit = () => {
+    if (replayId) {
+      if (phase === 'feedback') return finishReplay();
+      return returnToMap();
+    }
+    return router.canGoBack() ? router.back() : router.replace(routes.home);
+  };
+  const goProgress = () => router.push(routes.map + '&fromDrawing=1');
+  const startOver = async () => {
+    await drafts.clear(childId, replayId);
+    await openWorkspace();
+  };
 
   // ======================================================================
   if (phase === 'loading') return <Screen zone="play"><LoadingView /></Screen>;
   if (phase === 'error') return <Screen zone="play"><ErrorView error={loadError} onRetry={load} onBack={exit} /></Screen>;
 
   const challenge = current && current.challenge;
-
-  // ---------- Screen 2 · Assigned challenge ----------
-  if (phase === 'challenge') {
-    const picW = isLandscape ? Math.min(layout.width * 0.5, (layout.height - 140) * (PICTURE_W / PICTURE_H)) : layout.width - pagePadding * 2;
-    return (
-      <Screen zone="play" wide={isLandscape} scroll={!isLandscape}>
-        <TopBar onExit={exit} right={<SoundButton />}>
-          <Chip label={`Challenge ${current.number} of ${current.total}`} />
-        </TopBar>
-        <View style={[{ flex: 1, justifyContent: 'center' }, isLandscape && { flexDirection: 'row', alignItems: 'center', gap: 28 }]}>
-          <DrawingPreview scene={challenge.scene} width={Math.min(picW, isTablet ? 640 : 520)} />
-          <View style={[isLandscape ? { flex: 1 } : { marginTop: 20 }]}>
-            <View style={{ flexDirection: 'row', alignItems: 'flex-start' }}>
-              <MaterialCommunityIcons name="lightbulb-on-outline" size={32} color={colors.primary} style={{ marginRight: 10, marginTop: 2 }} />
-              <AppText variant="heading" style={{ flex: 1, ...(challenge.instruction.length > 80
-                ? { fontSize: isTablet ? 26 : 20, lineHeight: isTablet ? 34 : 28 }
-                : { fontSize: isTablet ? 32 : 24, lineHeight: isTablet ? 40 : 30 }) }}>
-                {challenge.instruction}
-              </AppText>
-            </View>
-            {isLandscape ? <Button title="Start Drawing" icon="edit-2" onPress={() => openWorkspace()} style={{ marginTop: 24 }} /> : null}
-          </View>
-        </View>
-        {!isLandscape ? (
-          <View style={{ paddingBottom: 16 }}>
-            <Button title="Start Drawing" icon="edit-2" onPress={() => openWorkspace()} />
-          </View>
-        ) : null}
-        <Dialog
-          visible={!!resumeDraft}
-          title="Continue your drawing?"
-          message={`You were working on “${challenge.title}”.`}
-          safeLabel="Continue drawing"
-          onSafe={() => {
-            const d = resumeDraft;
-            setResumeDraft(null);
-            setStrokes(d.strokes);
-            openWorkspace({ keep: true });
-          }}
-          otherLabel="Start fresh"
-          onOther={() => {
-            setResumeDraft(null);
-            drafts.clear(childId);
-            openWorkspace({ keep: false }); // same challenge, clean canvas
-          }}
-        >
-          {resumeDraft ? (
-            <View style={{ marginTop: 16, alignItems: 'center' }}>
-              <DrawingPreview scene={challenge.scene} strokes={resumeDraft.strokes} width={220} />
-            </View>
-          ) : null}
-        </Dialog>
-      </Screen>
-    );
-  }
 
   // ---------- Screens 3 + 4 · Drawing workspace ----------
   if (phase === 'workspace') {
@@ -347,7 +316,9 @@ function DrawingFlow({ childId, home }) {
     );
     const submitBtn = <Button title={isLandscape && !isTablet ? 'Submit' : 'Submit Solution'} icon="send"
       disabled={worksheetStatus !== 'ready'} onPress={submit} />;
-    const banner = bannerOpen ? (
+    const banner = shortLandscape ? (
+      <Button title="Show instruction" variant="soft" icon="info" onPress={() => setShowPrompt(true)} />
+    ) : bannerOpen ? (
       <View style={styles.banner}>
         <MaterialCommunityIcons name="lightbulb-on-outline" size={26} color={colors.primaryDark} />
         <AppText variant={challenge.instruction.length > 80 ? 'small' : 'label'}
@@ -368,7 +339,9 @@ function DrawingFlow({ childId, home }) {
         {canvasW ? <DrawingCanvas key={challenge.id} scene={worksheetId(challenge)} strokes={strokes} tool={tool}
           onCommit={commit} width={canvasW} onWorksheetStatus={setWorksheetStatus} /> : null}
         {showHint ? (
-          <Pressable style={styles.hintCover} onPress={dismissHint} accessibilityRole="button" accessibilityLabel="Close the tools hint">
+          <View style={styles.hintCover} pointerEvents="box-none">
+            <Pressable style={StyleSheet.absoluteFill} onPress={dismissHint}
+              accessibilityRole="button" accessibilityLabel="Close the tools hint" />
             <View style={[styles.hint, sideTools ? { left: 8, top: 8 } : { bottom: 8 }]}>
               <AppText variant="label">Your drawing tools</AppText>
               <AppText variant="small" style={{ marginTop: 4 }}>
@@ -376,7 +349,7 @@ function DrawingFlow({ childId, home }) {
               </AppText>
               <Button title="Got it!" onPress={dismissHint} style={{ marginTop: 10, minHeight: 48 }} />
             </View>
-          </Pressable>
+          </View>
         ) : null}
       </View>
     );
@@ -384,13 +357,14 @@ function DrawingFlow({ childId, home }) {
     return (
       <Screen zone="play" wide padded={false} background={colors.surfaceTint}>
         <View style={{ flex: 1, paddingHorizontal: isLandscape ? 12 : pagePadding }}>
-          <TopBar onExit={exit} right={isLandscape || isTablet ? (
+          <TopBar onExit={exit} exitLabel={replayId ? 'Back to challenge map' : 'Exit'} right={isLandscape || isTablet ? (
             <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
               <SoundButton />
               <View style={{ width: isTablet ? 260 : 150 }}>{submitBtn}</View>
             </View>
           ) : <SoundButton />}>
-            {isLandscape ? <View style={{ flex: 1, width: '100%' }}>{banner}</View> : <Chip label={`Challenge ${current.number}`} />}
+            {isLandscape ? <View style={{ flex: 1, width: '100%' }}>{banner}</View> :
+              <Chip label={`${replayId ? 'Replay' : 'Challenge'} ${current.number}`} />}
           </TopBar>
           {!isLandscape ? <View style={{ marginBottom: 8 }}>{banner}</View> : null}
           {sideTools ? (
@@ -407,6 +381,8 @@ function DrawingFlow({ childId, home }) {
           )}
         </View>
         <Toast {...(toast || {})} message={toast && toast.message} onHide={() => setToast(null)} />
+        <Dialog visible={showPrompt} title="Drawing instruction" message={challenge.instruction}
+          safeLabel="Back to drawing" onSafe={() => setShowPrompt(false)} />
         <Dialog
           visible={confirmClear}
           title="Clear your whole drawing?"
@@ -495,8 +471,9 @@ function DrawingFlow({ childId, home }) {
         </View>
         <ChallengeResultModal
           result={result}
+          replay={!!replayId}
           onEdit={recoverDrawing}
-          onRetry={() => openWorkspace({ keep: false })}
+          onRetry={startOver}
           onContinue={continueOn}
           onExit={exit}
         />
@@ -523,8 +500,8 @@ function DrawingFlow({ childId, home }) {
           <NewSticker id={drawingSticker(challenge.id)} />
         </View>
         <View style={{ gap: 10, marginTop: 20, alignSelf: 'stretch' }}>
-          <Button title="Next Challenge" icon="arrow-right" onPress={nextChallenge} />
-          <Button title="See My Progress" variant="secondary" icon="map" onPress={goProgress} />
+          <Button title={completion.next?.finished ? 'See all done' : 'Next challenge'} icon="arrow-right" onPress={nextChallenge} />
+          <Button title="See my progress" variant="secondary" icon="map" onPress={goProgress} />
         </View>
       </View>
     );
@@ -572,9 +549,8 @@ function DrawingFlow({ childId, home }) {
         </AppText>
       </View>
       <View style={{ gap: 10, paddingBottom: 16 }}>
-        <Button title="Back to home" icon="home"
-          onPress={() => router.dismissTo(home === 'play' ? `/play/${childId}` : `/child/${childId}`)} />
-        <Button title="See My Progress" variant="secondary" icon="map" onPress={goProgress} />
+        <Button title={routes.homeLabel} icon="home" onPress={() => router.dismissTo(routes.home)} />
+        <Button title="See my progress" variant="secondary" icon="map" onPress={goProgress} />
       </View>
     </Screen>
   );
