@@ -172,10 +172,25 @@ components:
           params:
             type: object
             additionalProperties: false
-            required: [skill_scores, top_k]
+            required: [skill_scores]
             properties:
-              skill_scores: {type: object, additionalProperties: {type: number, minimum: 0, maximum: 100}}
-              top_k: {type: integer, minimum: 1, maximum: 20}
+              skill_scores:
+                type: object
+                description: Measured scores only, keyed by IDs in the canonical skill registry.
+                maxProperties: 7
+                additionalProperties: {type: number, minimum: 0, maximum: 100}
+              top_k: {type: integer, minimum: 1, maximum: 20, default: 5}
+              excluded_activity_ids:
+                type: array
+                maxItems: 100
+                items: {type: string, pattern: '^ACT[0-9]{3}$'}
+                description: Recent completions determined by Central before generation.
+          child_profile:
+            type: object
+            additionalProperties: false
+            description: Age in completed years is the only child profile field accepted by Path 3.
+            properties:
+              age_years: {type: [integer, "null"], minimum: 1, maximum: 17}
       type: object
       required: [request_id, child_id, query, params]
       properties:
@@ -279,11 +294,79 @@ components:
             message: { type: string }
             details: {}
             request_id: { type: [string, "null"] }
-    Activity:
+    ActivityDetails:
+      additionalProperties: false
+      properties:
+        parent_instructions:
+          minLength: 1
+          title: Parent Instructions
+          type: string
+        target_age_min:
+          maximum: 17
+          minimum: 1
+          title: Target Age Min
+          type: integer
+        target_age_max:
+          maximum: 17
+          minimum: 1
+          title: Target Age Max
+          type: integer
+        difficulty:
+          enum:
+          - Easy
+          - Medium
+          - Hard
+          title: Difficulty
+          type: string
+        estimated_duration_min:
+          exclusiveMinimum: 0
+          title: Estimated Duration Min
+          type: integer
+        required_materials:
+          title: Required Materials
+          type: string
+        category:
+          title: Category
+          type: string
+        setting:
+          title: Setting
+          type: string
+        number_of_participants:
+          title: Number Of Participants
+          type: string
+        safety_notes:
+          title: Safety Notes
+          type: string
+        source_name:
+          title: Source Name
+          type: string
+        source_url_or_reference:
+          title: Source Url Or Reference
+          type: string
+        adaptation_notes:
+          title: Adaptation Notes
+          type: string
+      required:
+      - parent_instructions
+      - target_age_min
+      - target_age_max
+      - difficulty
+      - estimated_duration_min
+      - required_materials
+      - category
+      - setting
+      - number_of_participants
+      - safety_notes
+      - source_name
+      - source_url_or_reference
+      - adaptation_notes
+      title: ActivityDetails
+      type: object
+    DetailedActivity:
       additionalProperties: false
       properties:
         activity_id:
-          minLength: 1
+          pattern: ^ACT[0-9]{3}$
           title: Activity Id
           type: string
         title:
@@ -296,6 +379,7 @@ components:
           - type: 'null'
           title: Description
         score:
+          exclusiveMinimum: 0
           maximum: 1
           minimum: 0
           title: Score
@@ -310,6 +394,8 @@ components:
           minLength: 1
           title: Reason
           type: string
+        details:
+          $ref: '#/components/schemas/ActivityDetails'
       required:
       - activity_id
       - title
@@ -317,7 +403,8 @@ components:
       - score
       - targeted_skills
       - reason
-      title: Activity
+      - details
+      title: DetailedActivity
       type: object
     Recommendations:
       additionalProperties: false
@@ -328,6 +415,7 @@ components:
           - no_positive_gaps
           - no_matching_activities
           - insufficient_assessment_data
+          - missing_age
           title: Status
           type: string
         target_score:
@@ -350,7 +438,7 @@ components:
           type: object
         recommendations:
           items:
-            $ref: '#/components/schemas/Activity'
+            $ref: '#/components/schemas/DetailedActivity'
           title: Recommendations
           type: array
       required:
@@ -359,5 +447,5 @@ components:
       - assessed_skill_ids
       - skill_gaps
       - recommendations
-      title: Recommendations
+      title: DetailedRecommendations
       type: object

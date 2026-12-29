@@ -43,6 +43,7 @@ class Settings(BaseSettings):
 
     skill_registry_file: str = "contracts/skill-registry.json"
     recommender_target_score: float = Field(80, gt=0, le=100, allow_inf_nan=False)
+    recommendation_completion_exclusion_days: int = Field(7, ge=1)
     worker_interval: float = Field(5, gt=0)
     worker_concurrency: int = Field(4, ge=1, le=32)
     deletion_retention_days: int = Field(7, ge=1)

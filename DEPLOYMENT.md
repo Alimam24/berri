@@ -172,3 +172,30 @@ try {
     docker compose @berriCompose up -d --no-deps --wait --wait-timeout 240 path-2
 }
 ```
+
+## Add Path 3 recommendations
+
+Set `PATH_3_SERVICE_TOKEN` to a distinct service secret in the root `.env`. Central and Path 3 share `RECOMMENDER_TARGET_SCORE` (default 80) and the canonical registry. Set `BERRI_PATH2_SKILL_OBJECTIVE=skill.problem_solving` to publish the approved Path 2 aggregate. Central uses `RECOMMENDATION_COMPLETION_EXCLUSION_DAYS` (default 7).
+
+Before upgrading an existing deployment, back up the Central database. Run these commands from the repo root against the existing Compose project. Keep the backup outside the deployed volume and verify the dump before starting the migration.
+
+```powershell
+$backup = Join-Path (Get-Location) ("berri-central-before-path3-" + (Get-Date -Format yyyyMMdd-HHmmss) + ".dump")
+docker compose exec -T db sh -c 'pg_dump -Fc -U "$POSTGRES_USER" -d "$POSTGRES_DB" -f /tmp/berri-before-path3.dump'
+if ($LASTEXITCODE) { throw 'Central backup failed' }
+docker compose exec -T db pg_restore --list /tmp/berri-before-path3.dump
+if ($LASTEXITCODE) { throw 'Central backup validation failed' }
+docker compose cp db:/tmp/berri-before-path3.dump $backup
+if ($LASTEXITCODE) { throw 'Could not copy the Central backup' }
+```
+
+Use the existing project name and model settings for the full stack.
+
+```powershell
+$stack = @('-f', 'docker-compose.yml', '-f', 'docker-compose.path-1.yml', '-f', 'docker-compose.path-2.yml', '-f', 'docker-compose.path-3.yml')
+docker compose @stack up -d --build --wait
+docker compose @stack ps
+docker compose @stack exec -T path-3 python -c "import urllib.request; print(urllib.request.urlopen('http://127.0.0.1:8003/health').read().decode())"
+```
+
+For a CPU-only development stack with a fresh database, use `docker compose -p berri-path3-dev -f docker-compose.yml -f docker-compose.path-3.yml up -d --build --wait`. Choose an unused `BERRI_CENTRAL_PORT` when running alongside another stack. Path 3 is available only on the Compose `paths` network. See the [Central recommendation API](services/central/docs/RECOMMENDATIONS.md).

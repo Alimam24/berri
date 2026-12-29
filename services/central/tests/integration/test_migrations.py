@@ -1,5 +1,7 @@
 """The Alembic migrations build exactly the schema the models describe."""
 import asyncio
+import sqlite3
+import uuid
 from pathlib import Path
 
 from alembic import command
@@ -47,3 +49,21 @@ def run_upgrade_check_downgrade(url: str) -> None:
 
 def test_migrations_on_sqlite(tmp_path):
     run_upgrade_check_downgrade(f"sqlite+aiosqlite:///{(tmp_path / 'migrate.db').as_posix()}")
+
+
+def test_existing_child_keeps_profile_on_recommendations_upgrade(tmp_path):
+    database = tmp_path / "existing.db"
+    cfg = alembic_config(f"sqlite+aiosqlite:///{database.as_posix()}")
+    command.upgrade(cfg, "0002")
+    child_id = uuid.uuid4().hex
+    with sqlite3.connect(database) as db:
+        db.execute(
+            "INSERT INTO children (id, display_name, profile) VALUES (?, ?, ?)",
+            (child_id, "Existing child", '{"fixture": true}'),
+        )
+    command.upgrade(cfg, "head")
+    with sqlite3.connect(database) as db:
+        child = db.execute(
+            "SELECT display_name, profile, age_years FROM children WHERE id=?", (child_id,),
+        ).fetchone()
+        assert child == ("Existing child", '{"fixture": true}', None)

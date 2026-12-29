@@ -106,12 +106,20 @@ async def test_profile_and_reconciliation(make_api, tmp_path, monkeypatch):
         assert len(records) == 4 and all(r.execution_id and not r.result_id for r in records)
     skills = (await parent.get(url + "/progress")).json()["skill_profile"]["skills"]
     assert skills[0]["score"] == 0 and skills[1]["status"] == "unassessed"
+    assert (await parent.get(rec)).json()["status"] == "missing_age"
+    assert (await parent.patch(url, json={"age_years": 10})).status_code == 200
     activity = dict(
-        activity_id="test", title="Test", description=None, score=1, targeted_skills=["alpha"], reason="Test"
+        activity_id="ACT001", title="Test", description=None, score=1, targeted_skills=["alpha"], reason="Test",
+        details=dict(
+            parent_instructions="Do the activity", target_age_min=9, target_age_max=12, difficulty="Easy",
+            estimated_duration_min=10, required_materials="", category="Test", setting="Home",
+            number_of_participants="2", safety_notes="", source_name="", source_url_or_reference="", adaptation_notes="",
+        ),
     )
 
     async def query(req):
-        assert req.params == {"top_k": 5, "skill_scores": {"alpha": 0}} and req.child_profile == {}
+        assert req.params == {"top_k": 5, "skill_scores": {"alpha": 0}, "excluded_activity_ids": []}
+        assert req.child_profile == {"age_years": 10}
         return PathQueryResponse(
             request_id=req.request_id,
             result=dict(
@@ -124,7 +132,8 @@ async def test_profile_and_reconciliation(make_api, tmp_path, monkeypatch):
         )
 
     monkeypatch.setattr(state.paths.get("path_3"), "query", query)
-    assert (await parent.get(rec)).json()["status"] == "ok"
+    legacy = (await parent.get(rec)).json()
+    assert legacy["status"] == "ok" and "details" not in legacy["recommendations"][0]
     activity["targeted_skills"] = ["beta"]
     assert (await parent.get(rec)).status_code == 502
 

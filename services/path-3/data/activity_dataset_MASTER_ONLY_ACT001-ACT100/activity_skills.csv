@@ -1,0 +1,312 @@
+﻿activity_id,skill_id,relevance_score,mapping_reason
+ACT001,SK01,1.0,"The child must infer and compare what different characters may think, feel, and know."
+ACT001,SK02,0.5,Considering multiple reasonable interpretations can support openness to differences in viewpoints.
+ACT002,SK01,0.75,The child considers how another person may experience an emotion and what support they may want.
+ACT002,SK02,0.5,The activity highlights that different people can need different forms of support.
+ACT003,SK04,1.0,Participants must complete one shared puzzle together.
+ACT003,SK05,0.75,Each participant contributes pieces and effort toward the shared outcome.
+ACT003,SK06,0.5,"Participants can offer pieces, clues, and encouragement to help others contribute."
+ACT004,SK03,0.5,Participants need to discuss and negotiate different design ideas constructively.
+ACT004,SK04,1.0,The tower is a shared goal requiring coordinated decisions.
+ACT004,SK05,0.75,Participants can take responsibility for specific building or testing tasks.
+ACT004,SK06,0.5,Participants can help and encourage one another during construction and revision.
+ACT004,SK07,0.75,"The team plans, tests stability, identifies weaknesses, and revises its design."
+ACT005,SK04,0.75,The participants coordinate tasks to complete one shared snack-preparation goal.
+ACT005,SK05,1.0,The child is assigned and completes a concrete responsibility within the process.
+ACT005,SK06,0.5,Participants may assist one another when a step is difficult or a task needs support.
+ACT005,SK07,0.5,The team may need to adapt the plan when an ingredient or utensil is unavailable.
+ACT006,SK01,0.5,Participants hear and consider ideas that may differ from their own.
+ACT006,SK03,0.5,The group must discuss and combine suggestions respectfully.
+ACT006,SK04,0.75,Participants produce one shared collage around a common theme.
+ACT006,SK05,0.75,Each participant contributes a visual element or task to the final work.
+ACT006,SK06,0.5,Participants can encourage and help one another while making the shared artwork.
+ACT007,SK04,0.75,The group must coordinate to achieve the shared goal of untangling.
+ACT007,SK06,0.5,Participants need to assist one another physically and verbally without forcing movement.
+ACT007,SK07,1.0,The group must analyze the physical arrangement and coordinate a sequence of moves to solve it.
+ACT008,SK07,1.0,"The child forms a hypothesis, tests a design, observes results, and iterates."
+ACT009,SK01,0.5,Understanding the problem includes considering how it affects different family members.
+ACT009,SK03,0.5,Participants need to discuss options and concerns constructively.
+ACT009,SK04,0.75,The participants work toward an agreed improvement to a shared household situation.
+ACT009,SK05,0.5,The child takes responsibility for one action within the selected solution.
+ACT009,SK07,1.0,The activity explicitly follows a structured problem-solving cycle.
+ACT010,SK01,0.75,The child considers the thoughts and feelings of multiple characters in the same disagreement.
+ACT010,SK02,0.5,The activity practices openness to differing preferences or viewpoints.
+ACT010,SK03,1.0,The central task is to formulate and demonstrate a respectful response to disagreement.
+ACT010,SK04,0.5,"The characters aim to move toward a workable resolution, though a shared group goal is not the primary task."
+ACT011,SK01,1.0,The child explicitly imagines another person's circumstances and considers how their perspective differs from their own.
+ACT011,SK02,0.75,The activity asks the child to understand and include people whose circumstances or experiences differ.
+ACT012,SK01,0.75,Participants listen to and compare personal perspectives and experiences.
+ACT012,SK02,1.0,The activity directly highlights and appreciates individual differences without ranking them.
+ACT013,SK06,0.75,"The child practices recognizing helpful contributions and giving specific appreciation or encouragement; this directly exercises supportive communication, although the activity is not primarily a cooperative task."
+ACT014,SK04,0.5,Family members choose and maintain a shared calendar of care actions.
+ACT014,SK05,0.5,The child can take responsibility for carrying out selected actions.
+ACT014,SK06,0.75,"The activity includes concrete acts of kindness, gratitude, and helping others."
+ACT015,SK04,1.0,"Participants jointly define a desired outcome, plan actions, and work toward the same community improvement."
+ACT015,SK05,0.75,Each participant accepts and completes a suitable part of the agreed action.
+ACT015,SK06,0.75,Participants support the group effort and contribute to a collective improvement.
+ACT015,SK07,0.5,The group identifies a practical issue and plans a feasible response.
+ACT016,SK04,0.75,Participants coordinate tasks to improve a shared environment.
+ACT016,SK05,1.0,The child accepts and completes an individual responsibility within the shared task.
+ACT016,SK06,0.5,Family members can support one another while completing the shared improvement.
+ACT017,SK02,0.75,The redesigned activity requires making room for all participants and rejecting exclusion.
+ACT017,SK03,0.5,Participants discuss fairness and practice communicating decisions respectfully.
+ACT017,SK04,0.75,The group must coordinate to achieve the shared goal of keeping everyone on the islands.
+ACT017,SK06,0.5,Participants may help and encourage one another while finding safe ways to fit together.
+ACT017,SK07,0.75,The shrinking-space constraint requires generating and testing cooperative strategies.
+ACT018,SK02,0.75,The group explicitly considers how rules can ensure everyone feels included and welcome.
+ACT018,SK03,1.0,"The central task is to agree on concrete, respectful ways to listen and disagree."
+ACT018,SK04,0.75,The participants jointly establish rules for working together toward shared activities.
+ACT018,SK06,0.5,The rules can include encouragement and ensuring each member has a voice.
+ACT019,SK01,0.5,The child considers what each person wants and feels during a disagreement.
+ACT019,SK03,1.0,The activity directly rehearses respectful responses and listening during disagreement.
+ACT019,SK07,0.75,Participants generate and evaluate alternative solutions to a conflict.
+ACT020,SK01,1.0,The story demonstrates how different people can interpret the same situation from limited viewpoints.
+ACT020,SK02,0.5,The discussion encourages acceptance that others may have valid but different interpretations.
+ACT021,SK01,0.75,The listener must reconstruct and check the speaker's intended meaning rather than assume they understood.
+ACT022,SK01,0.5,Participants hear and consider different preferences before choosing.
+ACT022,SK03,0.5,Different preferences are discussed without dismissing other participants' views.
+ACT022,SK04,1.0,The group must reach and act on one shared decision.
+ACT023,SK04,0.5,The parent and child jointly generate and select an approach to a shared problem.
+ACT023,SK07,1.0,"The central task is to generate, compare, and select possible solutions to a defined problem."
+ACT024,SK07,0.75,The child develops alternatives and evaluates their possible consequences before selecting an approach.
+ACT025,SK01,0.5,Participants compare their interpretations of the same issue before agreeing on a clear description.
+ACT025,SK03,0.5,Participants give and receive constructive feedback while refining the statement.
+ACT025,SK04,0.5,The group coordinates to produce one shared problem statement.
+ACT025,SK07,1.0,Clearly defining the problem is a direct first step in understanding and solving it.
+ACT026,SK04,1.0,Participants coordinate a plan and work toward one defined project outcome.
+ACT026,SK05,1.0,The plan assigns each participant a specific contribution and timing.
+ACT026,SK06,0.5,Participants can support one another while carrying out their assigned project steps.
+ACT026,SK07,0.5,"The group considers steps, resources, and feasibility when planning the project."
+ACT027,SK01,0.75,Participants compare how different people use and experience the same shared place.
+ACT027,SK02,0.5,The discussion recognizes that different users may have different needs and uses for the same space.
+ACT027,SK04,0.5,Participants create one shared map and identify a common improvement.
+ACT028,SK01,0.75,The interviewer asks questions and summarizes the partner's perspective to understand their experience.
+ACT029,SK01,1.0,The child directly learns how a trusted person interprets and experiences a topic differently.
+ACT029,SK02,0.5,The reflection encourages openness to another person's experience and preferences.
+ACT030,SK01,0.5,Participants listen to why others consider different challenges important.
+ACT030,SK04,0.75,The group selects one shared topic to guide its next activity or project.
+ACT030,SK07,0.5,"The group identifies, compares, and selects a problem or opportunity to address; this practices problem definition and prioritization, but does not yet generate, test, or evaluate a solution."
+ACT031,SK01,0.5,The child considers how different response styles may affect the other person and how that person may feel.
+ACT031,SK03,1.0,"The child practices stating a need or boundary firmly without insulting, threatening, or dismissing the other person."
+ACT032,SK01,1.0,Participants compare different interpretations of the same image or scenario and explain how their points of view differ.
+ACT032,SK02,0.5,The discussion explicitly treats differing interpretations as acceptable rather than labeling one participant as wrong.
+ACT033,SK02,0.75,Participants hear and remain open to different opinions while recognizing that disagreement does not prevent respectful interaction.
+ACT033,SK03,0.75,The paraphrase-before-response rule requires participants to acknowledge another view before explaining a different opinion.
+ACT034,SK04,0.75,All participants contribute to one shared poster and coordinate their roles toward completing the same product.
+ACT034,SK05,1.0,Each participant receives a named responsibility and reports what they completed.
+ACT034,SK06,0.75,The encourager/checker role actively asks who needs help and invites every member to contribute.
+ACT035,SK04,0.75,The group must agree on one or two song examples and present them as a shared outcome.
+ACT036,SK01,0.5,Participants compare reasons from people who selected different answer options.
+ACT036,SK02,0.5,Participants are asked to consider useful points from options other than their own.
+ACT036,SK03,0.5,The discussion requires participants to explain their choice and respond to alternatives without dismissing them.
+ACT037,SK04,0.75,Participants take sequential turns to create one combined drawing and jointly complete the shared result.
+ACT038,SK01,0.75,The child identifies what the fictional character may be feeling and what support the character may need.
+ACT038,SK06,1.0,"The child practices concrete supportive actions such as listening, offering inclusion, asking what help is wanted, or involving a trusted adult."
+ACT039,SK01,0.75,"Participants learn details about one another and identify that people can have different interests, strengths, and hopes."
+ACT039,SK02,1.0,The activity explicitly asks participants to notice and value differences without ranking or rejecting them.
+ACT040,SK01,0.75,Participants consider that people may experience or express the same emotion differently.
+ACT040,SK06,0.75,"Participants practice appropriate ways to support someone experiencing a difficult feeling, including listening and asking what help is wanted."
+ACT041,SK01,0.75,The child considers how different children may experience the same play space differently and identifies needs that are not obvious from one person's perspective.
+ACT041,SK02,0.75,The child treats differing access needs and play preferences as valid design requirements rather than expecting everyone to use the space in the same way.
+ACT041,SK04,0.5,Participants work toward one shared redesigned play-space concept.
+ACT041,SK07,0.75,The child identifies concrete barriers and proposes changes to address them.
+ACT042,SK01,0.75,The child reads several written or drawn contributions and considers ideas that may differ from their own.
+ACT042,SK03,0.5,"The child practises adding relevant questions or comments without insulting, dismissing, or overwriting another person's contribution."
+ACT043,SK04,1.0,Participants must coordinate their turns and actions to keep the balloon in the air as one group.
+ACT043,SK05,0.75,Each participant completes their agreed turn in the sequence so the shared activity can continue.
+ACT043,SK06,0.75,Participants deliberately direct the balloon so the next person can reach it and encourage teammates to take part.
+ACT044,SK01,0.5,"When roles switch, each participant encounters a different explanation and can compare it with their own approach."
+ACT044,SK03,0.75,"The Scribe practises agreeing, disagreeing, asking clarifying questions, and giving feedback respectfully."
+ACT044,SK05,0.75,Each participant completes the responsibilities of both the Sage and Scribe roles.
+ACT044,SK06,0.5,The Scribe gives a useful suggestion intended to help the partner improve the explanation.
+ACT045,SK04,0.75,The group follows one shared sorting goal and coordinates the role-holders' actions to complete each round.
+ACT045,SK05,1.0,Each participant carries out a defined role and then takes responsibility for a different role in the next round.
+ACT046,SK06,0.75,Peers respond to a teammate's request with a hint or explanation rather than taking over the task.
+ACT046,SK07,0.5,The child tries a sequence of possible support sources and uses hints to move past a task obstacle.
+ACT047,SK01,0.5,Participants hear how others answer the same neutral prompt and notice that people may have different experiences or ideas.
+ACT047,SK03,0.75,"Participants practise waiting for their turn, acknowledging what was said, and avoiding interruption or judgement."
+ACT047,SK06,0.5,The brief acknowledgement gives participants an opportunity to affirm and encourage a speaker's contribution.
+ACT048,SK04,0.75,The group works toward one solution and builds each step on the previous participant's contribution.
+ACT048,SK05,0.75,Each participant is responsible for adding or explaining a meaningful step when the marker reaches them.
+ACT048,SK07,0.75,"Participants collaboratively reason through a multi-step challenge, revise errors, and build a solution."
+ACT049,SK03,0.75,"The child practises expressing feedback as specific, respectful comments and questions rather than personal criticism."
+ACT049,SK06,0.75,The child gives a partner a practical suggestion intended to support improvement and responds constructively to the partner's needs.
+ACT050,SK02,0.75,Participants accept that people may need different ways or amounts of time to contribute and do not treat one mode as superior.
+ACT050,SK03,0.5,"Participants respond respectfully to contributions made through speech, writing, drawing, gestures, or a decision to pass."
+ACT051,SK01,0.75,Participants hear several partners' answers to the same prompt and compare viewpoints with their own.
+ACT051,SK03,0.5,Participants practise taking turns and listening without interrupting during short paired exchanges.
+ACT052,SK01,0.5,The listener checks whether their summary accurately represents the speaker's intended meaning.
+ACT052,SK03,0.75,"Participants practise waiting, paraphrasing accurately, and asking whether they understood correctly."
+ACT053,SK01,0.5,The activity makes room for different participants to formulate and share their own responses before hearing others.
+ACT053,SK02,0.5,Participants accept that others may need different amounts of thinking time or different response modes.
+ACT054,SK01,0.5,Participants encounter and build on an action idea introduced by someone else.
+ACT054,SK04,0.75,The group jointly sustains an improvised sequence by accepting and extending each contribution.
+ACT054,SK06,0.5,Participants support the next actor by responding constructively to their contribution rather than rejecting it.
+ACT055,SK01,0.5,Outer-circle listeners hear the discussion before deciding which idea or perspective to add.
+ACT055,SK03,0.75,Participants wait for a suitable opening and contribute a relevant question or comment without interrupting.
+ACT056,SK01,0.5,Participants consider another representation and compare it with their own card to identify a shared meaning.
+ACT056,SK07,0.75,Participants use clues and reasoning to identify which two cards represent the same idea.
+ACT057,SK04,0.75,The team coordinates sequential contributions toward one shared multi-step solution.
+ACT057,SK05,1.0,Each participant is responsible for completing one step before passing the marker to the next teammate.
+ACT057,SK06,0.5,Teammates provide hints and guiding questions when the marker-holder becomes stuck.
+ACT057,SK07,0.75,The group reasons through a multi-step challenge and checks how individual steps combine into a solution.
+ACT058,SK03,0.75,Participants give feedback through observations and questions focused on the work rather than personal criticism.
+ACT058,SK06,0.5,Feedback is intended to support a peer's next step while respecting the creator's choice.
+ACT059,SK01,0.75,"Participants ask and listen to several peers' answers, encountering perspectives and experiences beyond their own."
+ACT059,SK03,0.5,"Participants practise reciprocal, respectful question-and-answer turns."
+ACT060,SK03,0.5,Participants discuss behaviours and rule wording respectfully without blaming or shaming individuals.
+ACT060,SK04,0.75,The group jointly reviews and updates its agreement to support a shared way of working.
+ACT060,SK05,0.75,Each participant reflects on their own responsibility for following and maintaining the shared agreement.
+ACT061,SK01,0.25,"Children briefly encounter different design ideas when each child restates a teammate’s proposal before the team selects a design; perspective-taking is practiced briefly, but it is not the engineering task’s main focus."
+ACT061,SK04,0.75,"The vehicle can meet the shared distance goal only when members coordinate design, construction, and testing."
+ACT061,SK05,0.5,Rotating roles require each child to complete a defined contribution to the prototype and test.
+ACT061,SK07,1.0,"The team defines a movement goal, builds a prototype, tests travel distance, identifies failure points, and iterates the design."
+ACT062,SK01,0.25,"Partners briefly practice understanding a different design preference by asking what feature the other person values before selecting one bridge design; this is a limited supporting behavior, not the main task."
+ACT062,SK04,0.5,Partners coordinate to produce one bridge that meets the shared span-and-load challenge.
+ACT062,SK05,0.5,"The activity assigns construction, loading, and recording contributions that each participant is expected to complete."
+ACT062,SK07,1.0,"Children predict, construct, load-test, locate structural failure, redesign, and compare measured outcomes."
+ACT063,SK04,0.5,The group works toward the shared objective of maximizing the boat’s carrying capacity.
+ACT063,SK05,0.25,A child completes a small but explicit responsibility by counting and recording each added weight; this is a limited role within a primarily experimental activity.
+ACT063,SK07,0.75,"Children compare boat shapes, test load capacity, interpret the result, and modify the next prototype."
+ACT064,SK02,0.25,The team is asked to give an alternative structural proposal a fair hearing before deciding; accepting a different approach is practiced briefly but is not the main objective.
+ACT064,SK04,0.75,Children must coordinate their design and construction decisions to produce one structure that passes the shared stability test.
+ACT064,SK05,0.5,The parent assigns construction and testing tasks so each child contributes a defined part.
+ACT064,SK07,1.0,"The team identifies stability problems, tests a structure under controlled movement, and redesigns the base or bracing based on evidence."
+ACT065,SK01,0.25,Children briefly consider the fictional user’s priorities when identifying a storage need; this provides a limited perspective-taking opportunity rather than sustained practice.
+ACT065,SK04,0.75,"The organizer must satisfy one shared set of requirements, requiring members to combine priorities and agree on a feasible design."
+ACT065,SK05,0.5,"Each child is assigned a design, cost-checking, prototyping, or testing task that contributes to the final solution."
+ACT065,SK07,1.0,"The team defines user needs and solves a constrained design problem using dimensional and budget limits, then tests and revises its prototype."
+ACT066,SK01,0.5,Designers and builders interpret the same drawing from different roles and compare how their assumptions differ.
+ACT066,SK03,0.25,The pairs practice one brief respectful feedback exchange by describing an unclear instruction and asking for clarification without criticizing the designer; respectful responding is present but secondary.
+ACT066,SK04,0.5,"Both pairs contribute to the same successful build, even though they work separately for part of the activity."
+ACT066,SK05,0.75,The design pair must produce a complete drawing and the builder pair must follow it carefully; each pair owns a distinct deliverable.
+ACT066,SK07,0.5,The group diagnoses why the built model differs from the intended design and revises the drawing or instructions.
+ACT067,SK04,0.75,The team must integrate several components into one functioning fountain and coordinate its shared construction goal.
+ACT067,SK05,0.5,"Planning, assembly, testing, and recording roles give participants separate responsibilities."
+ACT067,SK06,0.25,"A child has a brief, explicit opportunity to help or encourage a teammate who is stuck on a connection; peer support is limited and not repeated throughout the task."
+ACT067,SK07,0.75,"Children test water flow, detect leaks or blockages, modify the prototype, and evaluate whether the revised system works better."
+ACT068,SK01,0.25,Partners briefly hear why the other prefers a different cart arrangement before choosing one; this offers limited perspective-taking within a primarily mechanical design task.
+ACT068,SK04,0.75,Participants coordinate to create one transporter that completes the shared payload task.
+ACT068,SK05,0.5,The activity divides construction and measurement work into individual contributions.
+ACT068,SK06,0.25,"A partner may offer a specific helping suggestion when another child encounters wheel-alignment difficulty; this is a limited support behavior, not the activity’s central objective."
+ACT068,SK07,0.75,"The team measures cart performance, identifies a mechanical issue such as wheel alignment or friction, and tests a targeted improvement."
+ACT069,SK01,0.5,Each pair must understand the other pair’s design constraints and requirements to make compatible components.
+ACT069,SK03,0.5,The teams must communicate requirements and resolve incompatibilities respectfully after the integration test.
+ACT069,SK04,1.0,The bridge pair and vehicle pair must coordinate separate components to achieve one integrated crossing goal.
+ACT069,SK05,0.75,Each pair owns a defined component and must deliver dimensions and construction work needed by the other pair.
+ACT069,SK06,0.25,Each pair sends one constructive clarification or encouraging note to the other pair; this provides a limited peer-support opportunity within a task mainly focused on cross-team integration.
+ACT069,SK07,0.75,The group diagnoses interface failures between bridge and vehicle and coordinates a redesign after testing.
+ACT070,SK01,0.75,Each role has a different goal and hidden concern; children must explain and understand why the other person wants a different outcome.
+ACT070,SK02,0.5,Participants are asked to consider and accommodate differing preferences rather than dismissing one role’s needs.
+ACT070,SK03,0.75,Children practice respectful questions and language while negotiating a disagreement and avoiding personal criticism.
+ACT070,SK04,0.25,The roles briefly work toward a mutually workable arrangement that considers both concerns; this is a limited shared-goal element rather than an ongoing collaborative project.
+ACT070,SK07,0.5,"The group generates options and selects a workable agreement, but the scenario is mainly focused on negotiation rather than testing a practical solution."
+ACT071,SK04,0.75,Participants must coordinate the shared elastic-band tool and synchronize their movements to complete one stack.
+ACT071,SK05,0.5,Each participant controls one or more cords and must carry out that assigned part consistently during each lift.
+ACT071,SK06,0.25,The parent prompts children to give a specific helpful cue when a teammate struggles; this support is brief rather than central.
+ACT071,SK07,0.25,"The team makes a limited adjustment to its signal or movement after an unsuccessful attempt, but the main task is coordination."
+ACT072,SK02,0.5,Children consider that others may need or prefer different colours and accept a shared-use arrangement.
+ACT072,SK03,0.25,Participants are prompted to respond respectfully to different proposals while agreeing on how to share limited supplies.
+ACT072,SK04,0.5,The group must follow one shared allocation plan to complete the drawing activity together.
+ACT072,SK05,0.25,Each child is responsible for following the agreed turn-taking or supply-use rule during the activity.
+ACT073,SK01,0.75,Children deliberately describe the same place from several users' viewpoints and identify what each person may notice or wonder.
+ACT073,SK02,0.5,Children consider different needs and preferences without assuming that one user's experience applies to everyone.
+ACT073,SK03,0.25,"The parent facilitates respectful comparison of viewpoints, but extended disagreement or response practice is not required."
+ACT074,SK01,0.75,Children compare their own experience with observations or answers from other users of the same system.
+ACT074,SK02,0.5,They consider differing user needs and treat those differences as legitimate when evaluating the system.
+ACT074,SK07,0.5,The group identifies a difficulty affecting one or more users and proposes a practical improvement based on the gathered information.
+ACT074,SK04,0.25,"Participants jointly build one user-perspective map, although collaboration is supportive rather than the activity's main learning target."
+ACT075,SK05,0.75,"The child selects one feasible action, accepts a defined responsibility, and completes or reports on that contribution."
+ACT075,SK07,0.5,"Children compare possible actions, consider feasibility and consequences, and select one realistic response to the chosen issue."
+ACT075,SK04,0.25,"The activity includes a limited shared decision about a possible contribution, but much of the mapping can be completed individually."
+ACT076,SK04,0.75,"The group clusters, ranks, and selects ideas to pursue one shared project direction."
+ACT076,SK01,0.5,Children listen to and consider why other participants rank different ideas as important.
+ACT076,SK02,0.5,Participants are asked to keep minority ideas visible and consider priorities that differ from their own.
+ACT076,SK03,0.5,Children explain rankings and respond to feedback respectfully while working toward agreement.
+ACT076,SK07,0.5,"The group compares alternatives and uses a ranking process to select a workable next step, without testing the project itself."
+ACT077,SK06,0.75,"Children give teammates specific positive observations about actions or strengths, providing direct practice in encouragement."
+ACT077,SK02,0.25,The group acknowledges varied strengths without ranking them; acceptance is present but not the central task.
+ACT078,SK04,0.75,Participants coordinate tasks and decisions to create one shared exhibition for an audience.
+ACT078,SK05,0.75,Each child takes ownership of a defined planning or presentation responsibility and contributes it to the event.
+ACT078,SK06,0.25,"The plan can include helping a teammate prepare or present work, but explicit encouragement is not a repeated requirement."
+ACT078,SK03,0.25,"Children may need to discuss different preferences for the theme or layout respectfully, but this is a limited element."
+ACT079,SK04,0.75,Participants must coordinate the sequence of mat placements and movements to reach the finish as one group.
+ACT079,SK05,0.5,Each participant has to follow the agreed movement sequence and contribute to passing or placing the mats.
+ACT079,SK06,0.25,The parent prompts participants to check that everyone is ready and offer help when someone needs it; this is supportive but secondary.
+ACT079,SK07,0.5,The group plans a route and revises its approach if the initial mat sequence does not work.
+ACT080,SK04,0.75,Children combine individual contributions into one shared community map or model and agree on its overall features.
+ACT080,SK01,0.5,Participants consider how different community members may experience and use the places represented in the model.
+ACT080,SK02,0.5,The group includes differing needs and preferences as legitimate design considerations rather than treating one perspective as universal.
+ACT080,SK07,0.5,Children identify a missing support or access feature and propose a realistic improvement to the imagined community.
+ACT080,SK05,0.25,"Each child contributes one assigned element to the shared model, but individual accountability is not the primary focus."
+ACT081,SK07,0.75,"The developer plans a command sequence, tests it against the grid constraints, locates the first failure, and revises the sequence."
+ACT081,SK04,0.5,"Developer, bot, and optional tester coordinate their roles to reach the same target under shared movement rules."
+ACT081,SK05,0.5,"Each participant must carry out the assigned role accurately, such as writing the sequence, following it exactly, or checking the route."
+ACT081,SK06,0.25,"The reflection and tester role can include a specific helpful correction, but encouragement is not a repeated core requirement."
+ACT082,SK07,0.5,"The pair encodes and decodes a number, checks whether the result matches, and identifies a possible misunderstanding."
+ACT082,SK04,0.5,Sender and receiver coordinate around a shared encoding convention to transmit and reconstruct the same number.
+ACT082,SK05,0.5,Each partner completes a defined encoding or decoding role and follows the agreed card notation.
+ACT083,SK04,0.75,Participants must coordinate their movements and comparisons through one shared network to produce a correctly ordered result.
+ACT083,SK05,0.5,Each participant is responsible for following the comparison rule at their station and moving their value along the correct route.
+ACT083,SK07,0.5,The group traces an incorrect output back to a missed comparison or movement and repeats the process.
+ACT084,SK04,0.5,Children jointly apply one consistent colouring plan to satisfy the map's shared adjacency constraints.
+ACT084,SK05,0.25,Each child checks and colours assigned regions according to the agreed neighbour rule; individual responsibility is limited.
+ACT084,SK07,0.75,"The team reasons through adjacency constraints, detects conflicts, and revises earlier choices to complete the map."
+ACT085,SK04,0.5,Participants establish and apply one shared even-count rule across the rows and columns of the grid.
+ACT085,SK05,0.5,"Each participant performs an assigned setup, flip, count, or checking role according to the agreed procedure."
+ACT085,SK07,0.75,The group uses row and column parity patterns to locate the changed card and restore the original state.
+ACT086,SK04,0.75,"The sender, checker, and receiver coordinate around one shared key and a common goal of transmitting the message accurately."
+ACT086,SK05,0.5,"Each participant completes a distinct encoding, checking, or decoding responsibility before handing the message to the next person."
+ACT086,SK07,0.5,The team compares the decoded result with the original and investigates where a mismatch may have occurred.
+ACT086,SK06,0.25,"The checker may offer a specific correction or clarification to the receiver, but helping is incidental to the encoding task."
+ACT087,SK01,0.5,Participants hear how others interpret the same proposal and identify concerns or benefits they had not considered.
+ACT087,SK02,0.5,The group records different reactions as legitimate inputs rather than dismissing a concern because it differs from their own.
+ACT087,SK03,0.25,Participants are prompted to restate another person's concern fairly before adding their own position; this is limited practice.
+ACT087,SK07,0.5,"The group evaluates benefits, concerns, missing information, and possible next steps before deciding how to proceed."
+ACT088,SK01,0.5,Children deliberately identify reasons that may matter to people who support either side of the same fairness dilemma.
+ACT088,SK02,0.5,"Participants are required to consider arguments for both positions, including a position they may not initially favour."
+ACT088,SK03,0.5,"Children explain and question reasons respectfully, focusing on the dilemma rather than criticizing the person."
+ACT088,SK07,0.5,The group explores competing factors and generates conditional questions that may change how the dilemma should be resolved.
+ACT089,SK03,0.5,Children practice challenging a claim by questioning its evidence or asking for clarification rather than criticizing the person who proposed it.
+ACT089,SK07,0.75,"Participants distinguish claims from observable evidence, identify gaps, and decide whether to keep, revise, or suspend a conclusion."
+ACT089,SK01,0.25,"The group hears how others interpret the same evidence, but deep exploration of personal perspectives is not central."
+ACT090,SK01,0.5,Partners compare initial and updated interpretations and identify how new information or another person's idea changed their understanding.
+ACT090,SK02,0.25,Participants are asked to treat different initial ideas as legitimate starting points rather than errors to ridicule.
+ACT090,SK04,0.5,The group constructs one shared bridge statement from individual reflections and the common learning experience.
+ACT090,SK05,0.25,Each participant completes the before-and-after reflection and contributes one idea to the shared bridge statement.
+ACT091,SK04,0.75,"Encoder, checker, and decoder coordinate through a shared pixel-code format to reconstruct the same image."
+ACT091,SK05,0.5,"Each participant completes an assigned encoding, checking, or decoding responsibility and follows the row order."
+ACT091,SK07,0.5,"The team compares the reconstructed image with the original and traces differences to counting, recording, or interpretation."
+ACT091,SK06,0.25,"The checker may offer a specific correction when a row does not match, but sustained encouragement is not central."
+ACT092,SK04,0.5,The team agrees on a shared shorthand and uses it to transmit and reconstruct the same paragraph.
+ACT092,SK05,0.5,The encoder and decoder each complete a defined task and follow the shared dictionary.
+ACT092,SK07,0.75,"Participants detect repeated patterns, design a compact representation, test whether it can be decoded, and revise ambiguous codes."
+ACT093,SK04,0.5,Searcher and target-setter coordinate around the same grid and fixed search rules.
+ACT093,SK05,0.5,Each participant follows the agreed role and records every attempted square accurately.
+ACT093,SK07,0.75,"The pair compares search strategies, tracks eliminated possibilities, and evaluates which strategy reduces repeated checks."
+ACT094,SK04,0.75,Stations coordinate message movement through a shared network toward the intended destinations.
+ACT094,SK05,0.5,Each station is responsible for holding and passing messages according to the agreed capacity rule.
+ACT094,SK06,0.25,"A participant may help resolve a blocked handoff, but direct encouragement is not a required repeated behaviour."
+ACT094,SK07,0.5,The team identifies a bottleneck or blocked state and tests a revised route or passing rule.
+ACT095,SK04,0.75,"Sender, messenger, and receiver follow a common protocol to reconstruct the intended message sequence."
+ACT095,SK05,0.5,"Each participant completes a defined send, relay, acknowledgement, or resend step."
+ACT095,SK03,0.5,"The receiver requests missing information and asks for retransmission using a neutral, respectful clarification."
+ACT095,SK07,0.5,The team detects missing or out-of-order messages and applies the agreed recovery procedure.
+ACT096,SK04,0.5,"Data entry, verification, and clue-reading roles contribute to one shared goal of identifying matching records."
+ACT096,SK05,0.75,"Each participant is accountable for entering, checking, or filtering specific records and correcting errors against the source card."
+ACT096,SK07,0.75,"The team checks inconsistent records, applies multiple query conditions, and determines which records satisfy all clues."
+ACT096,SK06,0.25,The verifier may point out a specific entry error and support the data-entry participant in correcting it.
+ACT097,SK04,0.75,Participants coordinate their proposed links and checks to connect every house in one shared network.
+ACT097,SK05,0.5,"Each participant carries out a defined proposing, measuring, recording, or connectivity-checking role."
+ACT097,SK07,0.75,"The team compares valid networks, detects unnecessary links, and revises the design to reduce total length while preserving connectivity."
+ACT098,SK01,0.5,"The team considers how a designer, first-time user, and observer may experience the same control panel differently."
+ACT098,SK02,0.5,Participants treat different user reactions as useful design information rather than assuming one interpretation is correct.
+ACT098,SK03,0.5,The user describes confusion and the team gives feedback about labels or layout without blaming the designer.
+ACT098,SK04,0.5,"Designer, user, and observer coordinate through a test–redesign–retest cycle toward a more usable panel."
+ACT098,SK07,0.75,"The team identifies usability problems, proposes interface changes, and evaluates them through a second test."
+ACT099,SK04,0.5,"The team shares the search task across divider, helper, and recorder roles to find the same target."
+ACT099,SK05,0.5,"Each participant follows the assigned divide, compare, or record step consistently."
+ACT099,SK07,0.75,"The team repeatedly halves the remaining search space, compares the result with a sequential search, and explains the difference."
+ACT100,SK04,0.5,Participants coordinate service-point placements and coverage checks to cover the whole fictional town.
+ACT100,SK05,0.5,"Each participant completes an assigned placement, coverage-check, or recording role."
+ACT100,SK07,0.75,"The team identifies uncovered nodes, tests alternative placements, and removes redundant service points while maintaining coverage."

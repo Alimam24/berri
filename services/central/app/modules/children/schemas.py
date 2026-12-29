@@ -1,10 +1,11 @@
 import uuid
 from datetime import datetime
-from typing import Any, Literal
+from typing import Annotated, Any, Literal
 
 from pydantic import BaseModel, ConfigDict, Field, field_validator
 
 MAX_PROFILE_BYTES = 2048
+Age = Annotated[int, Field(strict=True, ge=1, le=17)]
 
 
 def _clean_name(value: str) -> str:
@@ -24,6 +25,7 @@ def _check_profile(value: dict | None) -> dict | None:
 class ChildCreate(BaseModel):
     display_name: str = Field(..., max_length=30, description="First name or nickname only")
     profile: dict[str, Any] = Field(default_factory=dict, description="Profile fields required by the Paths")
+    age_years: Age | None = None
 
     _name = field_validator("display_name")(_clean_name)
     _profile = field_validator("profile")(_check_profile)
@@ -32,6 +34,7 @@ class ChildCreate(BaseModel):
 class ChildUpdate(BaseModel):
     display_name: str | None = Field(None, max_length=30)
     profile: dict[str, Any] | None = None
+    age_years: Age | None = None
 
     @field_validator("display_name")
     @classmethod
@@ -47,6 +50,7 @@ class ChildOut(BaseModel):
     id: uuid.UUID
     display_name: str
     profile: dict[str, Any]
+    age_years: Age | None
     relationship: Literal["owner", "guardian"]
     created_at: datetime
     updated_at: datetime

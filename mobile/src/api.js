@@ -142,7 +142,7 @@ function newId() {
   });
 }
 const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
-const asChild = (c) => ({ id: c.id, name: c.display_name });
+const asChild = (c) => ({ id: c.id, name: c.display_name, ageYears: c.age_years ?? null, relationship: c.relationship });
 
 // Read-only data held by a Path (quiz questions, stories, the current drawing challenge...)
 async function query(childId, path, name, params = {}) {
@@ -208,6 +208,17 @@ export const api = {
 
   listChildren: async () => (await get('/children')).map(asChild),
   createChild: async (name) => asChild(await post('/children', { display_name: name })),
+  updateChildAge: async (childId, ageYears) => asChild(await request('PATCH', `/children/${childId}`, {
+    age_years: ageYears,
+  })),
+  recommendationHistory: (childId, limit = 20, offset = 0) =>
+    get(`/children/${childId}/recommendation-requests?limit=${limit}&offset=${offset}`),
+  recommendationBatch: (childId, requestId) => get(`/children/${childId}/recommendation-requests/${requestId}`),
+  generateRecommendations: (childId, clientRequestId, topK = 5) =>
+    post(`/children/${childId}/recommendation-requests`, { client_request_id: clientRequestId, top_k: topK }),
+  completeRecommendation: (childId, recommendationId, body) =>
+    post(`/children/${childId}/recommendations/${recommendationId}/completion-feedback`, body),
+  newRequestId: newId,
   deleteChild: (childId) => del(`/children/${childId}`),
   childOverview: async (childId) => {
     const [child, p1, p2] = await Promise.allSettled([

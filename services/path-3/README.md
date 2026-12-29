@@ -1,39 +1,26 @@
-# Path 3
+# Path 3 activity recommendations
 
-Path 3 owns ranked activity recommendations. Put the implementation, its Dockerfile, tests, and `path-3.openapi.yaml` in this directory. Use the [shared Path service contract](../central/contracts/path-service.openapi.yaml) for request envelopes, errors, and authentication.
+Path 3 is a stateless, CPU-only service. It loads the three active catalogue CSVs, validates the 100 activity IDs, seven skill IDs and 311 mappings, and ranks using the existing relevance-weighted ranker. The packaged CSVs preserve instructions, safety and source metadata. The standalone prototype and its SQLite archive stay in the source project.
 
-## Implement the service
+## Service contract
 
-- Implement `GET /health`, child erasure, and the read-only `recommend_activities` query on `POST /v1/queries`. Central sends measured `skill_scores` and `top_k`. Return the ranked result specified by the shared contract and handle empty scores with `insufficient_assessment_data`.
-- Follow the shared contract for unsupported execution, polling, and session-event requests. Publish the Path-specific interface in `path-3.openapi.yaml`.
-- Supply the approved `services/central/contracts/skill-registry.json` and coordinate its canonical IDs with Path 1. See the [registry format and release inputs](../central/docs/ASSUMPTIONS.md#release-inputs).
+- `GET /health` confirms startup and catalogue loading.
+- `POST /v1/queries` supports `recommend_activities`. Send a bearer token, UUID trace headers and the standard query envelope. The only supported `child_profile` field is optional `age_years`, an integer from 1 to 17 or null. Central sends age in completed years.
+- Query params carry `skill_scores` (measured scores 0–100 by canonical ID), `top_k` (1–20, default 5), and optional `excluded_activity_ids` (catalogue ACT IDs).
+- Results include positive-gap skills, unrounded relevance scores and activity details. Empty statuses cover insufficient assessments, all measured scores at target, missing age, and no eligible positive-score activities.
+- `DELETE /v1/children/{child_id}` returns 204 idempotently. Execution submission returns 422, execution polling returns 404, and session events receive a 202 acknowledgement.
 
-## Connect to Central
+See the [Path 3 OpenAPI contract](contracts/path-3.openapi.yaml) and [shared Path contract](../central/contracts/path-service.openapi.yaml).
 
-Start the service on port 8003 for this example. When the service runs directly on Windows, set these values in the root `.env`. Configure your service to accept the same token.
+## Configuration
 
-```dotenv
-PATH_3_BASE_URL=http://host.docker.internal:8003
-PATH_3_SERVICE_TOKEN=<your Path 3 service token>
-```
-
-Follow the [root setup](../../README.md#run-central) to start Central without a GPU. If Central is already running, apply the new configuration from the project root.
+Set `BERRI_SERVICE_TOKEN` to Central's Path 3 token. Set `SKILL_REGISTRY_FILE` to the canonical registry location when running outside this repo layout. Use the same `RECOMMENDER_TARGET_SCORE` on both services (80 by default). For standalone development, run from this directory after installing `requirements.txt`.
 
 ```powershell
-docker compose up -d --wait central worker
+$env:BERRI_SERVICE_TOKEN = 'local-path-3-token'
+python -m uvicorn app:app --port 8003
 ```
 
-If you run Path 3 in Compose, use its service name on the `paths` network. See the [Compose example](../../PATH_INTEGRATION.md#run-a-team-service-in-compose).
+Run the catalogue, ranking and contract tests with `python -m pip install -r requirements-dev.txt` followed by `python -m pytest -q`.
 
-## Verify the handoff
-
-Run the live contract test against your own development service. From `services/central/`, use Python 3.11 or newer and set the service URL as seen from your test process.
-
-```powershell
-python -m pip install -r requirements-dev.txt
-$env:CONTRACT_PATH_3_URL = 'http://127.0.0.1:8003'
-$env:CONTRACT_PATH_3_TOKEN = '<same Path 3 service token>'
-python -m pytest tests/contract -q -k 'test_live_path_service and path_3'
-```
-
-Through Central's [API docs](http://127.0.0.1:8100/docs), call `GET /api/v1/children/{child_id}/recommendations?top_k=5` for a synthetic child. A child without measured scores should receive `insufficient_assessment_data`. To exercise ranking through Central, use the approved registry and a synthetic child with mapped assessment scores, then compare the returned activity IDs and order with the expected ranking.
+See the [deployment guide](../../DEPLOYMENT.md#add-path-3-recommendations) for Compose and backups.

@@ -238,9 +238,9 @@ async def test_live_path_service(path):
 
 
 def test_recommendation_schema():
-    from app.modules.recommendations.service import Recommendations
+    from app.modules.recommendations.service import DetailedRecommendations
 
-    schema = Recommendations.model_json_schema(ref_template="#/components/schemas/{model}")
+    schema = DetailedRecommendations.model_json_schema(ref_template="#/components/schemas/{model}")
     definitions = schema.pop("$defs")
     assert SCHEMAS["Recommendations"] == schema
     assert all(SCHEMAS[name] == value for name, value in definitions.items())
