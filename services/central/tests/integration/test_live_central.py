@@ -30,7 +30,7 @@ async def test_real_stack():
 
         other = await register()
         c.headers["Authorization"] = await register()
-        child = (await post("children", {"display_name": "Synthetic"}))["id"]
+        child = (await post("children", {"display_name": "Synthetic", "age_years": 10}))["id"]
         root = f"children/{child}"
 
         async def query(path, name, **params):

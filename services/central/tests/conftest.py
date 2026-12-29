@@ -2,7 +2,7 @@
 
 The app runs in-process against a fresh SQLite database per test. Path services are the mock
 services from mock_services/, wired in through in-process HTTP transports, so no network and
-no real Path is needed. Path 3 is left unconfigured on purpose (it does not exist yet).
+no real Path is needed. Tests configure Path 3 explicitly when needed.
 """
 import uuid
 

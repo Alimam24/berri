@@ -12,7 +12,9 @@ from ....modules.children.schemas import ChildCreate, ChildOut, ChildUpdate
 from ....modules.progress import service as progress_service
 from ....modules.queries import service as queries_service
 from ....modules.queries.service import QueryIn, QueryOut
-from ....modules.recommendations.service import Recommendations, recommend
+from ....modules.recommendations import persistence as recommendations_service
+from ....modules.recommendations.persistence import Batch, Complete, Generate, Receipt
+from ....modules.recommendations.service import Recommendations
 from ....modules.results import service as results_service
 from ....modules.sessions import service as sessions_service
 from ....modules.sessions.schemas import SessionOut
@@ -116,7 +118,45 @@ async def recommendations(
         from ....core.exceptions import InvalidRequest
 
         raise InvalidRequest("Only top_k is supported.")
-    return await recommend(db, user, child_id, paths, top_k)
+    batch = await recommendations_service.generate(
+        db, user, child_id, paths, Generate(client_request_id=uuid.uuid4(), top_k=top_k), source="legacy_get",
+    )
+    return batch.result
+
+
+@router.post("/{child_id}/recommendation-requests", response_model=Batch,
+             responses={202: {"model": Batch}, 502: {"model": ErrorResponse}, 503: {"model": ErrorResponse},
+                        504: {"model": ErrorResponse}})
+async def generate_recommendations(
+    child_id: uuid.UUID, body: Generate, db: DB, user: CurrentUser, paths: Registry, response: Response,
+):
+    batch = await recommendations_service.generate(db, user, child_id, paths, body)
+    if batch.state == "processing":
+        response.status_code = 202
+    return batch
+
+
+@router.get("/{child_id}/recommendation-requests", response_model=list[Batch])
+async def recommendation_history(child_id: uuid.UUID, db: DB, user: CurrentUser,
+                                 limit: int = Query(20, ge=1, le=50), offset: int = Query(0, ge=0)):
+    return await recommendations_service.history(db, user, child_id, limit, offset)
+
+
+@router.get("/{child_id}/recommendation-requests/{request_id}", response_model=Batch)
+async def recommendation_details(child_id: uuid.UUID, request_id: uuid.UUID, db: DB, user: CurrentUser):
+    return await recommendations_service.detail(db, user, child_id, request_id)
+
+
+@router.post("/{child_id}/recommendations/{recommendation_id}/completion-feedback", response_model=Receipt,
+             responses={201: {"model": Receipt}})
+async def completion_feedback(child_id: uuid.UUID, recommendation_id: uuid.UUID, body: Complete,
+                              db: DB, user: CurrentUser, paths: Registry, response: Response):
+    receipt, created = await recommendations_service.complete(
+        db, user, child_id, recommendation_id, body, paths.settings,
+    )
+    if created:
+        response.status_code = 201
+    return receipt
 
 
 @router.post(

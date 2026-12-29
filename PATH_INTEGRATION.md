@@ -19,7 +19,7 @@ Use [the Path 1 Compose configuration](DEPLOYMENT.md#add-path-1-social-skills) f
 
 ## Connect your service
 
-See the [Path 1 setup and handoff](services/path-1/README.md) and its [OpenAPI contract](services/path-1/contracts/path-1.openapi.yaml). The Path 3 implementation belongs under [services/path-3](services/path-3/README.md). Run your service independently during development. For a service listening on the Windows host, set its URL as seen from Docker Desktop, for example `PATH_1_BASE_URL=http://host.docker.internal:8001` or `PATH_3_BASE_URL=http://host.docker.internal:8003`. If your service is in a Compose override on the root stack's `paths` network, use its Compose service name and container port. Use the base URL without a `/v1` suffix.
+See the [Path 1 setup and handoff](services/path-1/README.md) and its [OpenAPI contract](services/path-1/contracts/path-1.openapi.yaml). The bundled Path 3 service has its [own setup and contract](services/path-3/README.md). Run your service independently during development. For a service listening on the Windows host, set its URL as seen from Docker Desktop, for example `PATH_1_BASE_URL=http://host.docker.internal:8001` or `PATH_3_BASE_URL=http://host.docker.internal:8003`. If your service is in a Compose override on the root stack's `paths` network, use its Compose service name and container port. Use the base URL without a `/v1` suffix.
 
 Set the matching `PATH_1_SERVICE_TOKEN` or `PATH_3_SERVICE_TOKEN` in Central's `.env`, and configure the same value in your service. Give each service a distinct token. Recreate Central and its worker after changing these values.
 
@@ -43,7 +43,7 @@ services:
       BERRI_SERVICE_TOKEN: ${PATH_1_SERVICE_TOKEN:?Set PATH_1_SERVICE_TOKEN in .env}
 ```
 
-Set `PATH_1_BASE_URL=http://path-1:8001` in the root `.env` and run the base file with the team override. Path 3 can use the same structure with its own service name, port, build directory and token.
+Set `PATH_1_BASE_URL=http://path-1:8001` in the root `.env` and run the base file with the team override. For the bundled recommender, follow the [Path 3 deployment instructions](DEPLOYMENT.md#add-path-3-recommendations).
 
 ```powershell
 docker compose -f docker-compose.yml -f docker-compose.path-1.yml up --build -d --wait

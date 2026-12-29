@@ -10,6 +10,7 @@ import { colors, radius } from '../../../src/theme';
 import { useLayout } from '../../../src/useLayout';
 import { prefs } from '../../../src/storage';
 import Avatar from '../../../src/play/Avatar';
+import RecommendedActivities from '../../../src/recommendations/Activities';
 
 function ActivityCard({ icon, title, line, onPress }) {
   return (
@@ -136,6 +137,8 @@ export default function ChildProfile() {
         <Button title="Skill report" variant="secondary" disabled={!skillsAvailable}
           onPress={() => router.push('/report/' + childId)} style={{ marginTop: 8 }} />
       </View>
+
+      <RecommendedActivities key={child.id} child={child} onAgeChanged={reload} />
 
       <Dialog
         visible={confirmRemove}

@@ -1,0 +1,61 @@
+{
+  "version": "berri-skills-v1",
+  "skills": [
+    {
+      "id": "perspective_taking",
+      "catalogue_id": "SK01",
+      "display_name": "Understanding that people have different perspectives and opinions",
+      "source_objectives": [
+        "skill.sk1_c1"
+      ]
+    },
+    {
+      "id": "accepting_differences",
+      "catalogue_id": "SK02",
+      "display_name": "Accepting differences",
+      "source_objectives": [
+        "skill.sk1_c2"
+      ]
+    },
+    {
+      "id": "respectful_disagreement",
+      "catalogue_id": "SK03",
+      "display_name": "Respectfully responding to differences",
+      "source_objectives": [
+        "skill.sk1_c3"
+      ]
+    },
+    {
+      "id": "shared_goal",
+      "catalogue_id": "SK04",
+      "display_name": "Working toward a shared goal",
+      "source_objectives": [
+        "skill.sk2_c1"
+      ]
+    },
+    {
+      "id": "doing_ones_part",
+      "catalogue_id": "SK05",
+      "display_name": "Doing one's part",
+      "source_objectives": [
+        "skill.sk2_c2"
+      ]
+    },
+    {
+      "id": "supporting_teammates",
+      "catalogue_id": "SK06",
+      "display_name": "Helping and encouraging teammates",
+      "source_objectives": [
+        "skill.sk2_c3"
+      ]
+    },
+    {
+      "id": "problem_solving",
+      "catalogue_id": "SK07",
+      "display_name": "Problem solving",
+      "source_objectives": [
+        "skill.problem_solving"
+      ]
+    }
+  ]
+}

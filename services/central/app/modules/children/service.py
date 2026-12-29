@@ -24,6 +24,7 @@ def to_out(child: Child, relationship: str) -> ChildOut:
         id=child.id,
         display_name=child.display_name,
         profile=child.profile or {},
+        age_years=child.age_years,
         relationship=relationship,
         created_at=child.created_at,
         updated_at=child.updated_at,
@@ -51,7 +52,7 @@ async def get_accessible(
 
 
 async def create(db: AsyncSession, user: User, body: ChildCreate) -> ChildOut:
-    child = Child(display_name=body.display_name, profile=body.profile)
+    child = Child(display_name=body.display_name, profile=body.profile, age_years=body.age_years)
     db.add(child)
     await db.flush()
     db.add(ChildGuardian(child_id=child.id, user_id=user.id, relationship="owner"))
@@ -83,6 +84,8 @@ async def update(db: AsyncSession, user: User, child_id: uuid.UUID, body: ChildU
         child.display_name = body.display_name
     if body.profile is not None:
         child.profile = body.profile
+    if "age_years" in body.model_fields_set:
+        child.age_years = body.age_years
     await db.commit()
     await db.refresh(child)
     return to_out(child, relationship)

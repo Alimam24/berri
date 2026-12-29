@@ -1,0 +1,589 @@
+openapi: 3.1.0
+info:
+  title: Berri Path 3
+  version: 1.0.0
+paths:
+  /health:
+    get:
+      summary: Health
+      operationId: health_health_get
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema: {}
+  /v1/queries:
+    post:
+      summary: Query
+      operationId: query_v1_queries_post
+      security:
+      - serviceToken: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Query'
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/QueryResponse'
+        '401':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Unauthorized
+        '413':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Request Entity Too Large
+        '422':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Unprocessable Entity
+        '500':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Internal Server Error
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Not Found
+      parameters:
+      - name: X-Request-ID
+        in: header
+        schema:
+          type: string
+          format: uuid
+      - name: X-Correlation-ID
+        in: header
+        schema:
+          type: string
+          format: uuid
+  /v1/executions:
+    post:
+      summary: Execute
+      operationId: execute_v1_executions_post
+      security:
+      - serviceToken: []
+      responses:
+        '422':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '401':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Unauthorized
+        '413':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Request Entity Too Large
+        '500':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Internal Server Error
+      parameters:
+      - name: X-Request-ID
+        in: header
+        schema:
+          type: string
+          format: uuid
+      - name: X-Correlation-ID
+        in: header
+        schema:
+          type: string
+          format: uuid
+  /v1/executions/{execution_id}:
+    get:
+      summary: Poll
+      operationId: poll_v1_executions__execution_id__get
+      security:
+      - serviceToken: []
+      parameters:
+      - name: execution_id
+        in: path
+        required: true
+        schema:
+          type: string
+          title: Execution Id
+      - name: X-Request-ID
+        in: header
+        schema:
+          type: string
+          format: uuid
+      - name: X-Correlation-ID
+        in: header
+        schema:
+          type: string
+          format: uuid
+      responses:
+        '404':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '401':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Unauthorized
+        '413':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Request Entity Too Large
+        '422':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Unprocessable Entity
+        '500':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Internal Server Error
+  /v1/session-events:
+    post:
+      summary: Session Event
+      operationId: session_event_v1_session_events_post
+      security:
+      - serviceToken: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SessionEvent'
+      responses:
+        '202':
+          description: Successful Response
+          content:
+            application/json:
+              schema: {}
+        '401':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Unauthorized
+        '413':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Request Entity Too Large
+        '422':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Unprocessable Entity
+        '500':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Internal Server Error
+      parameters:
+      - name: X-Request-ID
+        in: header
+        schema:
+          type: string
+          format: uuid
+      - name: X-Correlation-ID
+        in: header
+        schema:
+          type: string
+          format: uuid
+  /v1/children/{child_id}:
+    delete:
+      summary: Erase
+      operationId: erase_v1_children__child_id__delete
+      security:
+      - serviceToken: []
+      parameters:
+      - name: child_id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+          title: Child Id
+      - name: X-Request-ID
+        in: header
+        schema:
+          type: string
+          format: uuid
+      - name: X-Correlation-ID
+        in: header
+        schema:
+          type: string
+          format: uuid
+      responses:
+        '204':
+          description: Successful Response
+        '401':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Unauthorized
+        '413':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Request Entity Too Large
+        '422':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Unprocessable Entity
+        '500':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Internal Server Error
+components:
+  schemas:
+    Activity:
+      properties:
+        activity_id:
+          type: string
+          pattern: ^ACT[0-9]{3}$
+          title: Activity Id
+        title:
+          type: string
+          minLength: 1
+          title: Title
+        description:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Description
+        score:
+          type: number
+          maximum: 1.0
+          minimum: 0.0
+          exclusiveMinimum: 0.0
+          title: Score
+        targeted_skills:
+          items:
+            type: string
+          type: array
+          minItems: 1
+          title: Targeted Skills
+        reason:
+          type: string
+          minLength: 1
+          title: Reason
+        details:
+          $ref: '#/components/schemas/Details'
+      additionalProperties: false
+      type: object
+      required:
+      - activity_id
+      - title
+      - description
+      - score
+      - targeted_skills
+      - reason
+      - details
+      title: Activity
+    ChildProfile:
+      properties:
+        age_years:
+          anyOf:
+          - type: integer
+            maximum: 17.0
+            minimum: 1.0
+          - type: 'null'
+          title: Age Years
+      additionalProperties: false
+      type: object
+      title: ChildProfile
+    Details:
+      properties:
+        parent_instructions:
+          type: string
+          minLength: 1
+          title: Parent Instructions
+        target_age_min:
+          type: integer
+          maximum: 17.0
+          minimum: 1.0
+          title: Target Age Min
+        target_age_max:
+          type: integer
+          maximum: 17.0
+          minimum: 1.0
+          title: Target Age Max
+        difficulty:
+          type: string
+          enum:
+          - Easy
+          - Medium
+          - Hard
+          title: Difficulty
+        estimated_duration_min:
+          type: integer
+          exclusiveMinimum: 0.0
+          title: Estimated Duration Min
+        required_materials:
+          type: string
+          title: Required Materials
+        category:
+          type: string
+          title: Category
+        setting:
+          type: string
+          title: Setting
+        number_of_participants:
+          type: string
+          title: Number Of Participants
+        safety_notes:
+          type: string
+          title: Safety Notes
+        source_name:
+          type: string
+          title: Source Name
+        source_url_or_reference:
+          type: string
+          title: Source Url Or Reference
+        adaptation_notes:
+          type: string
+          title: Adaptation Notes
+      additionalProperties: false
+      type: object
+      required:
+      - parent_instructions
+      - target_age_min
+      - target_age_max
+      - difficulty
+      - estimated_duration_min
+      - required_materials
+      - category
+      - setting
+      - number_of_participants
+      - safety_notes
+      - source_name
+      - source_url_or_reference
+      - adaptation_notes
+      title: Details
+    Error:
+      properties:
+        code:
+          type: string
+          title: Code
+        message:
+          type: string
+          title: Message
+        details:
+          type: 'null'
+          title: Details
+        request_id:
+          type: string
+          format: uuid
+          title: Request Id
+      additionalProperties: false
+      type: object
+      required:
+      - code
+      - message
+      - details
+      - request_id
+      title: Error
+    ErrorResponse:
+      properties:
+        error:
+          $ref: '#/components/schemas/Error'
+      additionalProperties: false
+      type: object
+      required:
+      - error
+      title: ErrorResponse
+    Params:
+      properties:
+        skill_scores:
+          additionalProperties:
+            type: number
+            maximum: 100.0
+            minimum: 0.0
+          type: object
+          maxProperties: 7
+          title: Skill Scores
+        top_k:
+          type: integer
+          maximum: 20.0
+          minimum: 1.0
+          title: Top K
+          default: 5
+        excluded_activity_ids:
+          items:
+            type: string
+            pattern: ^ACT[0-9]{3}$
+          type: array
+          maxItems: 100
+          title: Excluded Activity Ids
+      additionalProperties: false
+      type: object
+      required:
+      - skill_scores
+      title: Params
+    Query:
+      properties:
+        request_id:
+          type: string
+          format: uuid
+          title: Request Id
+        child_id:
+          type: string
+          format: uuid
+          title: Child Id
+        child_profile:
+          $ref: '#/components/schemas/ChildProfile'
+        query:
+          type: string
+          pattern: ^[a-z][a-z0-9_]{0,63}$
+          title: Query
+        params:
+          $ref: '#/components/schemas/Params'
+      additionalProperties: false
+      type: object
+      required:
+      - request_id
+      - child_id
+      - query
+      - params
+      title: Query
+    QueryResponse:
+      properties:
+        request_id:
+          type: string
+          format: uuid
+          title: Request Id
+        result:
+          $ref: '#/components/schemas/Recommendations'
+      additionalProperties: false
+      type: object
+      required:
+      - request_id
+      - result
+      title: QueryResponse
+    Recommendations:
+      properties:
+        status:
+          type: string
+          enum:
+          - ok
+          - no_positive_gaps
+          - no_matching_activities
+          - insufficient_assessment_data
+          - missing_age
+          title: Status
+        target_score:
+          type: number
+          maximum: 100.0
+          minimum: 0.0
+          exclusiveMinimum: 0.0
+          title: Target Score
+        assessed_skill_ids:
+          items:
+            type: string
+          type: array
+          title: Assessed Skill Ids
+        skill_gaps:
+          additionalProperties:
+            type: number
+            maximum: 1.0
+            minimum: 0.0
+          type: object
+          title: Skill Gaps
+        recommendations:
+          items:
+            $ref: '#/components/schemas/Activity'
+          type: array
+          title: Recommendations
+      additionalProperties: false
+      type: object
+      required:
+      - status
+      - target_score
+      - assessed_skill_ids
+      - skill_gaps
+      - recommendations
+      title: Recommendations
+    SessionEvent:
+      properties:
+        event_id:
+          type: string
+          format: uuid
+          title: Event Id
+        event:
+          type: string
+          minLength: 1
+          title: Event
+        session_id:
+          type: string
+          format: uuid
+          title: Session Id
+        child_id:
+          type: string
+          format: uuid
+          title: Child Id
+        challenge_id:
+          anyOf:
+          - type: string
+            maxLength: 64
+          - type: 'null'
+          title: Challenge Id
+        occurred_at:
+          type: string
+          format: date-time
+          title: Occurred At
+        metadata:
+          additionalProperties: true
+          type: object
+          title: Metadata
+      additionalProperties: false
+      type: object
+      required:
+      - event_id
+      - event
+      - session_id
+      - child_id
+      - occurred_at
+      title: SessionEvent
+  securitySchemes:
+    serviceToken:
+      type: http
+      scheme: bearer

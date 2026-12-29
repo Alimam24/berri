@@ -1,0 +1,45 @@
+# Add the CPU-only recommender to the base stack.
+x-skill-registry: &skill-registry-mount
+  type: bind
+  source: ${CENTRAL_BACKEND_DIR:-./services/central}/contracts/skill-registry.json
+  target: /app/contracts/skill-registry.json
+  read_only: true
+  bind:
+    create_host_path: false
+
+services:
+  central:
+    environment: &path-3-client
+      PATH_3_BASE_URL: http://path-3:8003
+      PATH_3_SERVICE_TOKEN: ${PATH_3_SERVICE_TOKEN:?Set PATH_3_SERVICE_TOKEN in .env}
+      SKILL_REGISTRY_FILE: /app/contracts/skill-registry.json
+      RECOMMENDER_TARGET_SCORE: ${RECOMMENDER_TARGET_SCORE:-80}
+      RECOMMENDATION_COMPLETION_EXCLUSION_DAYS: ${RECOMMENDATION_COMPLETION_EXCLUSION_DAYS:-7}
+    volumes:
+      - *skill-registry-mount
+    depends_on:
+      path-3:
+        condition: service_healthy
+
+  worker:
+    environment: *path-3-client
+    volumes:
+      - *skill-registry-mount
+
+  path-3:
+    image: berri-path3:local
+    build: ./services/path-3
+    environment:
+      BERRI_ENVIRONMENT: ${BERRI_ENVIRONMENT:-development}
+      BERRI_SERVICE_TOKEN: ${PATH_3_SERVICE_TOKEN:?Set PATH_3_SERVICE_TOKEN in .env}
+      SKILL_REGISTRY_FILE: /app/contracts/skill-registry.json
+      RECOMMENDER_TARGET_SCORE: ${RECOMMENDER_TARGET_SCORE:-80}
+    volumes:
+      - *skill-registry-mount
+    networks: [paths]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8003/health', timeout=3).close()"]
+      interval: 10s
+      timeout: 4s
+      retries: 5
+    restart: unless-stopped

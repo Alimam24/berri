@@ -11,7 +11,6 @@ from sqlalchemy import select
 from ...core.exceptions import PathInvalidResponse
 from ...database.models import ProgressRecord
 from ...schemas.execution import PathQueryRequest
-from ..children.service import get_accessible
 
 Score = Annotated[float, Field(strict=True, ge=0, le=100, allow_inf_nan=False)]
 Weight = Annotated[float, Field(strict=True, ge=0, le=1, allow_inf_nan=False)]
@@ -65,12 +64,14 @@ class Measurement(Strict):
     objective: str | None = None
     updated_at: datetime | None = None
     scoring_version: Text | None = None
+    execution_id: uuid.UUID | None = None
 
     @model_validator(mode="after")
     def consistent(self):
         if any(
             (v is not None) != (self.status == "assessed")
-            for v in (self.score, self.source_path, self.objective, self.updated_at, self.scoring_version)
+            for v in (self.score, self.source_path, self.objective, self.updated_at, self.scoring_version,
+                      self.execution_id)
         ):
             raise ValueError("Inconsistent measurement")
         return self
@@ -108,6 +109,7 @@ async def profile(db, child_id, registry):
                 objective=r.objective,
                 updated_at=r.recorded_at,
                 scoring_version=version,
+                execution_id=r.execution_id,
             )
     return Profile(
         registry_version=registry.version,
@@ -124,52 +126,85 @@ class Activity(Strict):
     reason: Text
 
 
+class ActivityDetails(Strict):
+    parent_instructions: Text
+    target_age_min: int = Field(strict=True, ge=1, le=17)
+    target_age_max: int = Field(strict=True, ge=1, le=17)
+    difficulty: Literal["Easy", "Medium", "Hard"]
+    estimated_duration_min: int = Field(strict=True, gt=0)
+    required_materials: str
+    category: str
+    setting: str
+    number_of_participants: str
+    safety_notes: str
+    source_name: str
+    source_url_or_reference: str
+    adaptation_notes: str
+
+
+class DetailedActivity(Activity):
+    activity_id: str = Field(pattern=r"^ACT[0-9]{3}$")
+    score: Weight = Field(gt=0)
+    details: ActivityDetails
+
+
 class Recommendations(Strict):
-    status: Literal["ok", "no_positive_gaps", "no_matching_activities", "insufficient_assessment_data"]
+    status: Literal["ok", "no_positive_gaps", "no_matching_activities", "insufficient_assessment_data", "missing_age"]
     target_score: Score = Field(gt=0)
     assessed_skill_ids: list[str]
     skill_gaps: dict[str, Weight]
     recommendations: list[Activity]
 
 
-async def recommend(db, user, child_id, paths, top_k):
-    await get_accessible(db, user, child_id)
-    measured = await profile(db, child_id, paths.skills)
-    scores = {s.skill_id: s.score for s in measured.skills if s.score is not None}
-    target = paths.settings.recommender_target_score
+class DetailedRecommendations(Recommendations):
+    recommendations: list[DetailedActivity]
+
+
+async def recommend(paths, request_id, child_id, *, scores, target, age, excluded, top_k):
+    gaps = {k: max(0, (target - v) / target) for k, v in scores.items()}
     if not scores:
-        return Recommendations(
-            status="insufficient_assessment_data",
-            target_score=target,
-            assessed_skill_ids=[],
-            skill_gaps={},
-            recommendations=[],
+        empty = "insufficient_assessment_data"
+    elif not any(gaps.values()):
+        empty = "no_positive_gaps"
+    elif age is None:
+        empty = "missing_age"
+    else:
+        empty = None
+    if empty:
+        return DetailedRecommendations(
+            status=empty, target_score=target, assessed_skill_ids=sorted(scores), skill_gaps=gaps, recommendations=[],
         )
     request = PathQueryRequest(
-        request_id=uuid.uuid4(),
+        request_id=request_id,
         child_id=child_id,
+        child_profile={"age_years": age},
         query="recommend_activities",
-        params={"skill_scores": scores, "top_k": top_k},
+        params={"skill_scores": scores, "top_k": top_k, "excluded_activity_ids": excluded},
     )
-    await db.commit()
     response = await paths.get("path_3").query(request)
     try:
-        result = Recommendations.model_validate(response.result)
+        result = DetailedRecommendations.model_validate(response.result)
     except ValidationError:
         raise PathInvalidResponse("Invalid recommendation payload.") from None
     items = result.recommendations
-    positive = {k for k, v in scores.items() if v < target}
-    expected = "no_positive_gaps" if not positive else ("ok" if items else "no_matching_activities")
+    positive = {k for k, v in gaps.items() if v > 0}
+    expected = "ok" if items else "no_matching_activities"
     if (
         result.target_score != target
         or sorted(result.assessed_skill_ids) != sorted(scores)
         or result.skill_gaps.keys() != scores.keys()
         or result.status != expected
-        or any(abs(result.skill_gaps[k] - max(0, (target - v) / target)) > 1e-6 for k, v in scores.items())
+        or any(abs(result.skill_gaps[k] - value) > 1e-6 for k, value in gaps.items())
         or len(items) > top_k
         or len({a.activity_id for a in items}) != len(items)
-        or any(not set(a.targeted_skills) <= positive or a.score <= 0 for a in items)
-        or any(a.score < b.score for a, b in zip(items, items[1:]))
+        or any(
+            not set(a.targeted_skills) <= positive
+            or len(a.targeted_skills) != len(set(a.targeted_skills))
+            or a.activity_id in excluded
+            or not a.details.target_age_min <= age <= a.details.target_age_max
+            for a in items
+        )
+        or any((-a.score, a.activity_id) > (-b.score, b.activity_id) for a, b in zip(items, items[1:]))
     ):
         raise PathInvalidResponse("Inconsistent recommendations.")
     return result
