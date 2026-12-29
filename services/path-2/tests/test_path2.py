@@ -185,6 +185,58 @@ class ContractTest(unittest.TestCase):
             self.assertEqual(restarted.post("/v1/executions", json=drawing).json(), terminal)
         self.assertEqual(len(self.model.calls), 1)
 
+    def test_completed_level_replays_keep_unlocks_and_best_drawing(self):
+        original = self.drawing()
+        result = self.post(original)
+        self.assertEqual(result.status_code, 202)
+        self.poll(result.json()["execution_id"])
+        self.assertEqual(self.post(self.complete()).status_code, 200)
+
+        def replay(challenge="PS-101", x=50):
+            body = self.drawing(challenge)
+            body["input"].update(replay=True, strokes=[[[x, 80], [x + 20, 240]]])
+            return body
+
+        def check_progress(outcome, strokes):
+            progress = self.query("progress").json()["result"]
+            self.assertEqual(progress["done"], 1)
+            self.assertEqual([item["status"] for item in progress["items"]],
+                             ["done", "up_next", "coming_up", "coming_up", "coming_up"])
+            self.assertEqual(progress["items"][0]["best_outcome"], outcome)
+            self.assertEqual(progress["items"][0]["strokes"], strokes)
+            self.assertEqual(self.query().json()["result"]["challenge"]["id"], "PS-104")
+
+        self.assertEqual(self.post(replay("PS-104")).status_code, 409)
+        self.assertEqual(self.post(replay("PS-108")).status_code, 409)
+        self.assertEqual(self.post({**replay(), "child_id": uid()}).status_code, 409)
+        baseline = original["input"]["strokes"]
+        check_progress("partially_correct", baseline)
+        self.model.label = "Incorrect"
+        self.model.release.clear()
+        self.addCleanup(self.model.release.set)
+        lower = replay()
+        execution = self.post(lower).json()
+        check_progress("partially_correct", baseline)
+        self.model.release.set()
+        scored = self.poll(execution["execution_id"])
+        self.assertEqual(scored["result"]["output"]["outcome"], "incorrect")
+        self.assertEqual(scored["result"]["output"]["tries"], 1)
+        self.assertEqual(self.post(lower).json(), scored)
+        check_progress("partially_correct", baseline)
+
+        self.model.label = "Correct"
+        higher = replay(x=90)
+        scored = self.poll(self.post(higher).json()["execution_id"])
+        self.assertEqual(scored["result"]["output"]["outcome"], "correct")
+        self.assertIsNone(scored["result"]["summary"])
+        self.assertEqual(scored["result"]["progress"], [])
+        check_progress("correct", higher["input"]["strokes"])
+        self.assertEqual(self.post(self.complete()).status_code, 409)
+        self.stack.close()
+        with TestClient(create_app(lambda: self.model), headers=self.headers) as restarted:
+            with patch.object(self, "client", restarted):
+                check_progress("correct", higher["input"]["strokes"])
+
     def test_failure_and_erasure_during_inference(self):
         self.model.label = "unknown model label"
         execution = self.post(self.drawing()).json()

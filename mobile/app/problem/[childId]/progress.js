@@ -4,23 +4,40 @@ import { router, useLocalSearchParams } from 'expo-router';
 import { api } from '../../../src/api';
 import { useLoad } from '../../../src/useLoad';
 import { useLayout } from '../../../src/useLayout';
-import { AppText, Button, ErrorView, IconButton, LoadingView, Screen, TopBar } from '../../../src/components';
+import { AppText, Button, Dialog, ErrorView, IconButton, LoadingView, Screen, TopBar } from '../../../src/components';
+import { drafts } from '../../../src/storage';
 import { colors, space } from '../../../src/theme';
 import { DrawingPreview } from '../../../src/problem/DrawingCanvas';
 import ChallengeLevelMap from '../../../src/problem/ChallengeLevelMap';
 import { nextSignal } from '../../../src/problem/signals';
+import { drawingRoutes } from '../../../src/problem/routes';
 import { worksheetId } from '../../../src/problem/execution';
 import { PICTURE_H, PICTURE_W } from '../../../src/problem/strokes';
 import SoundButton from '../../../src/play/SoundButton';
 
-const noOutcomes = Object.freeze({});
-
 export default function Progress() {
-  const { childId, fromDrawing, home } = useLocalSearchParams();
+  const { childId, fromDrawing, entry, home, focus } = useLocalSearchParams();
+  const routes = drawingRoutes(childId, entry ?? home);
   const { width, height, pagePadding } = useLayout();
-  const { data, error, loading, reload } = useLoad(() => api.challengeProgress(childId), [childId], { reloadOnFocus: true });
-  const { data: outcomes } = useLoad(() => api.challengeOutcomes(childId), [childId], { reloadOnFocus: true });
+  const { data, error, loading, reload } = useLoad(async () => {
+    const progress = await api.challengeProgress(childId);
+    const [firstDraft, firstPending] = await Promise.all([
+      drafts.load(childId), api.pendingDrawing(childId).catch(() => null),
+    ]);
+    const replayStates = await Promise.all(progress.items.filter((item) => item.status === 'done').map(async (item) => {
+      const [draft, pending] = await Promise.all([
+        drafts.load(childId, item.id), api.pendingDrawing(childId, item.id).catch(() => null),
+      ]);
+      return [item.id, { draft: !!draft?.strokes?.length, pending: !!pending }];
+    }));
+    const outcomes = progress.items.some((item) => item.status === 'done' && !item.best_outcome)
+      ? await api.challengeOutcomes(childId).catch(() => ({})) : {};
+    const resumeId = firstPending?.current?.challenge?.id || (firstDraft?.strokes?.length ? firstDraft.challengeId : null);
+    return { ...progress, replayStates: Object.fromEntries(replayStates), resumeId, outcomes };
+  }, [childId], { reloadOnFocus: true });
   const [enlarged, setEnlarged] = useState(null);
+  const [restart, setRestart] = useState(null);
+  const [selectedLevel, setSelectedLevel] = useState(null);
 
   if (loading && !data) return <Screen zone="play"><LoadingView /></Screen>;
   if (error && !data) return <Screen zone="play"><ErrorView error={error} onRetry={reload} onBack={() => router.back()} /></Screen>;
@@ -30,13 +47,24 @@ export default function Progress() {
   const previewWidth = Math.min(width - pagePadding * 2, (height - 150) * (PICTURE_W / PICTURE_H), 720);
   const goNext = () => {
     if (allDone) {
-      router.dismissTo(home === 'play' ? `/play/${childId}` : `/child/${childId}`);
-    } else if (fromDrawing === '1') {
+      router.dismissTo(routes.home);
+    } else if (fromDrawing === '1' && router.canGoBack()) {
       nextSignal.request(childId, next.id);
       router.back();
     } else {
-      router.push({ pathname: '/problem/[childId]', params: home === 'play' ? { childId, home } : { childId } });
+      router.push(routes.workspace);
     }
+  };
+  const playAgain = (item) => {
+    setSelectedLevel(item.id);
+    router.push(routes.replay(item.id) + (fromDrawing === '1' ? '&mapFromDrawing=1' : ''));
+  };
+  const startFresh = async () => {
+    const level = restart;
+    if (!level) return;
+    setRestart(null);
+    await drafts.clear(childId, level.id);
+    playAgain(level);
   };
 
   return (
@@ -49,11 +77,17 @@ export default function Progress() {
           </AppText>
         </View>
       </TopBar>
-      <ChallengeLevelMap items={data.items} outcomes={outcomes || noOutcomes} onCurrent={goNext} onCompleted={setEnlarged} />
+      <ChallengeLevelMap items={data.items} outcomes={data.outcomes} replayStates={data.replayStates}
+        resumeId={data.resumeId} focusLevel={selectedLevel ?? focus} onCurrent={goNext} onReplay={playAgain}
+        onPreview={setEnlarged} onRestart={setRestart} />
 
       <View style={styles.footer}>
-        <Button title={allDone ? 'Back to home' : 'Next Challenge'} icon={allDone ? 'home' : 'arrow-right'} onPress={goNext} />
+        <Button title={allDone ? routes.homeLabel : next.id === data.resumeId ? 'Resume' : 'Start'}
+          icon={allDone ? 'home' : 'arrow-right'} onPress={goNext} />
       </View>
+      <Dialog visible={!!restart} title="Start this replay over?"
+        message="This clears the replay draft. Your best score stays on the map."
+        safeLabel="Keep draft" onSafe={() => setRestart(null)} otherLabel="Discard and start over" onOther={startFresh} />
 
       <Modal visible={!!enlarged} transparent animationType="fade" onRequestClose={() => setEnlarged(null)} supportedOrientations={['portrait', 'portrait-upside-down', 'landscape']}>
         <View style={styles.scrim}>

@@ -167,6 +167,10 @@ def execute_request(store, body, scenes, min_ink, available):
     child, session = str(body.child_id), str(body.session_id)
     challenge_id = body.input.challenge_id
     input_data = body.input.model_dump(mode="json")
+    # Existing attempts must retain their fingerprints across this upgrade.
+    replay = input_data.pop("replay", False)
+    if replay:
+        input_data["replay"] = True
     payload = {"child": child, "session": session, "challenge": body.challenge_id,
                "input": input_data, "metadata": body.metadata}
     fingerprint = hashlib.sha256(json.dumps(payload, sort_keys=True, allow_nan=False).encode()).hexdigest()
@@ -187,7 +191,7 @@ def execute_request(store, body, scenes, min_ink, available):
         if not available:
             raise PathError(503, "SERVICE_UNAVAILABLE", "The drawing model is unavailable.")
         submission = prepare_submission(body, challenge, scenes, min_ink)
-    return store.execute(request_id, child, session, challenge_id, fingerprints, submission)
+    return store.execute(request_id, child, session, challenge_id, fingerprints, submission, replay=replay)
 
 
 def trace_id(value):

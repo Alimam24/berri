@@ -52,6 +52,8 @@ npm run android -- --localhost
 
 The app adds `/api/v1` to `EXPO_PUBLIC_API_URL`. Enable Path 1 for the learner and parent flow or Path 2 for the drawing flow. For a physical device or a custom Central port, see the [mobile deployment instructions](DEPLOYMENT.md#run-the-mobile-app). Run `npm test` from `mobile/` to check the client.
 
+**Account recovery follow-up.** Password reset requires a Central reset flow and email delivery before the app can offer a working “Forgot password?” action.
+
 ## Work on a Path
 
 | Location | Role |

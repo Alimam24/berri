@@ -2,14 +2,14 @@
 // services, so one can be missing while the other still works.
 import { api } from '../api';
 import { useLoad } from '../useLoad';
-import { prefs } from '../storage';
+import { drafts, prefs } from '../storage';
 import { stickersFor } from './stickers';
 
 export function useChildHome(childId) {
   return useLoad(async () => {
-    const [overview, stories, progress, avatar, childProgress] = await Promise.allSettled([
+    const [overview, stories, progress, avatar, childProgress, drawingDraft] = await Promise.allSettled([
       api.childOverview(childId), api.listStories(childId), api.challengeProgress(childId),
-      prefs.avatar(childId), api.childProgress(childId),
+      prefs.avatar(childId), api.childProgress(childId), drafts.load(childId),
     ]);
     if (overview.status !== 'fulfilled') throw overview.reason;
     const storyList = stories.status === 'fulfilled' ? stories.value : null;
@@ -18,6 +18,7 @@ export function useChildHome(childId) {
       ...overview.value,
       stories: storyList,
       drawings,
+      drawingDraft: drawingDraft.value ?? null,
       avatar: avatar.value || null,
       stickers: stickersFor(storyList, drawings, childProgress.value),
       someMissing: !storyList || !drawings || childProgress.status === 'rejected',

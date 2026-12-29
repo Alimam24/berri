@@ -3,7 +3,11 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { router, useFocusEffect, useLocalSearchParams } from 'expo-router';
-import { api } from '../../src/api';
+import { api, API_URL } from '../../src/api';
+import { useAccount } from '../../src/auth';
+import { activityDrafts } from '../../src/storage';
+import { useLocalDraft } from '../../src/useLocalDraft';
+import { DraftExit, DraftStatus } from '../../src/path1/DraftExit';
 import {
   AnswerBox, AppText, Button, Card, Chip, Dialog, ErrorView, LoadingView, Screen, TopBar,
 } from '../../src/components';
@@ -21,12 +25,15 @@ import { buzz, play } from '../../src/play/sound';
 export default function Quiz() {
   const { assessmentId, child } = useLocalSearchParams();
   const id = Number(assessmentId);
+  const account = useAccount();
+  const draftKey = (questionId) => account && child && questionId != null
+    ? activityDrafts.key(API_URL, account, child, 'quiz', id, questionId) : null;
   const saveKey = 'quiz-save:' + id;
   const submitKey = 'quiz-submit:' + id;
   const [quiz, setQuiz] = useState(null);
   const [mustRefresh, setMustRefresh] = useState(false);
   const { busy, error, run } = useOperation();
-  const [text, setText] = useState('');
+  const [leaving, setLeaving] = useState(false);
   const [pending, setPending] = useState(null); // null | 'save' | 'submit': sent, but no result yet
   const [started, setStarted] = useState(false);
   const [confirmSkip, setConfirmSkip] = useState(false);
@@ -35,6 +42,10 @@ export default function Quiz() {
 
   async function refresh(visible) {
     const latest = await api.getAssessment(child, id);
+    for (const questionId of [...Object.keys(latest.answers), ...latest.skipped_questions]) {
+      const key = draftKey(questionId);
+      if (key) activityDrafts.clear(key).catch(() => {});
+    }
     if (visible()) {
       if (latest.status !== 'submitted') wasOpen.current = true;
       setQuiz(latest);
@@ -53,7 +64,6 @@ export default function Quiz() {
       const result = await api.path1Run(child, key, input);
       if (!result || !visible()) return;
       setMustRefresh(true);
-      setText('');
       lastWords.current = null;
       const latest = await refresh(visible);
       if (!visible()) return;
@@ -89,13 +99,15 @@ export default function Quiz() {
 
   const index = quiz ? quiz.current_question_index : null;
   const question = quiz && index !== null ? quiz.questions[index] : null;
+  const draft = useLocalDraft(draftKey(question?.id), '');
+  const { value: text, update: setText } = draft;
   const done = quiz?.status === 'submitted';
   const checking = !!pending || mustRefresh || !!error?.pending;
   const locked = busy || checking;
   const audio = useActivityAudio({
     child,
     activity: { assessment_id: id, question_id: question?.id },
-    enabled: !!question && !locked,
+    enabled: !!question && draft.ready && !locked,
     onTranscript: (words) => {
       const previous = lastWords.current;
       setText((now) => addTranscript(now, previous, words));
@@ -110,7 +122,8 @@ export default function Quiz() {
     buzz('success');
   }, [done]);
 
-  const exit = () => router.back();
+  const exit = () => router.canGoBack() ? router.back() : router.replace(`/child/${child}`);
+  const leaveQuestion = () => text && !locked ? setLeaving(true) : exit();
   const save = (skipped) => {
     setConfirmSkip(false);
     audio.cancel();
@@ -193,7 +206,7 @@ export default function Quiz() {
   const voice = audioMessage(audio.error);
   return (
     <Screen zone="quiz" scroll keyboard key={question.id}>
-      <TopBar onExit={exit}>
+      <TopBar onExit={leaveQuestion} exitLabel="Leave quiz">
         <AppText variant="caption" color={colors.inkMuted}>Question {index + 1} of {total}</AppText>
       </TopBar>
       <View style={styles.steps} accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
@@ -212,12 +225,13 @@ export default function Quiz() {
       <AppText variant="label" style={{ marginTop: 16, marginBottom: 8 }}>Your answer</AppText>
       {audio.micBusy ? <RecordingPanel audio={audio} /> : (
         <>
-          <AnswerBox value={text} onChangeText={setText} editable={!locked} placeholder="Type or record your answer" />
-          {!locked ? (
+          <AnswerBox value={text} onChangeText={setText} editable={draft.ready && !locked} placeholder="Type or record your answer" />
+          {draft.ready && !locked ? (
             <View style={{ marginTop: 10 }}>
               <RecordButton audio={audio} title={lastWords.current ? 'Record again' : 'Record my answer'} />
             </View>
           ) : null}
+          <DraftStatus draft={draft} />
         </>
       )}
       {voice && !locked ? <View style={{ marginTop: 10 }}><Notice icon="mic-off" title={voice[0]}>{voice[1]}</Notice></View> : null}
@@ -235,7 +249,7 @@ export default function Quiz() {
 
       <View style={{ flex: 1, minHeight: 20 }} />
       <View style={styles.actions}>
-        <Button title="Skip" variant="secondary" disabled={locked || audio.micBusy}
+        <Button title="Skip" variant="secondary" disabled={!draft.ready || locked || audio.micBusy}
           onPress={() => (text.trim() ? setConfirmSkip(true) : save(true))} style={{ width: 104, alignSelf: 'auto' }} />
         {checking ? (
           <Button title="Try again" icon="refresh-cw" loading={busy} onPress={resume} style={{ flex: 1, paddingHorizontal: 12 }} />
@@ -253,6 +267,8 @@ export default function Quiz() {
         otherLabel="Yes, skip it"
         onOther={() => save(true)}
       />
+      <DraftExit draft={draft} visible={leaving} onCancel={() => setLeaving(false)}
+        onLeave={() => { setLeaving(false); exit(); }} />
     </Screen>
   );
 }

@@ -41,18 +41,24 @@ export function createDrawingExecutions({ post, get, sessionFor, storage, newId,
   const unfinished = ['accepted', 'processing'];
   const waiting = () => new DrawingExecutionError('Your drawing is still being checked. Check the result again soon.', 'pending', true);
 
-  async function execute(childId, options) {
-    let job = await storage.load(childId);
+  const jobKey = (childId, replayId) => replayId ? JSON.stringify([childId, replayId]) : childId;
+
+  async function execute(childId, options, replayId, key) {
+    let job = await storage.load(key);
     if (!job) {
       if (!options) throw new DrawingExecutionError('There is no drawing to check.', 'missing_execution');
       const { current, strokes, action } = options;
       const challenge = current?.challenge;
       if (!worksheetId(challenge)) throw new DrawingExecutionError('This worksheet is unavailable.', 'worksheet_unavailable');
+      if (replayId && (challenge.id !== replayId || action !== 'submit_drawing')) {
+        throw new DrawingExecutionError('Open this replay from the challenge map.', 'invalid_replay');
+      }
       const input = action === 'complete_challenge'
         ? { action, challenge_id: challenge.id }
         : drawingInput(challenge, strokes);
+      if (replayId) input.replay = true;
       job = { current, input, requestId: newId(), sessionId: await sessionFor(childId, false) };
-      await storage.save(childId, job);
+      await storage.save(key, job);
     }
     let dispatching = !job.executionId;
     try {
@@ -68,12 +74,12 @@ export function createDrawingExecutions({ post, get, sessionFor, storage, newId,
           // is returned even after session expiry, so this specific conflict can renew the session.
           if (error.code !== 'CONFLICT' || error.message !== 'Start a new session first.' || error.details?.execution_id) throw error;
           job = { ...job, sessionId: await sessionFor(childId, true) };
-          await storage.save(childId, job);
+          await storage.save(key, job);
           execution = await dispatch();
         }
         if (!execution?.id || execution.request_id !== job.requestId) throw waiting();
         job = { ...job, executionId: execution.id };
-        await storage.save(childId, job);
+        await storage.save(key, job);
         dispatching = false;
       } else {
         execution = await get(`/executions/${job.executionId}`);
@@ -96,7 +102,7 @@ export function createDrawingExecutions({ post, get, sessionFor, storage, newId,
         : ['effort', 'solved'].includes(output.kind) && Array.isArray(output.strokes)
           && typeof output.next?.finished === 'boolean';
       if (!valid) throw new DrawingExecutionError('Berri returned an unsupported drawing result.', 'unsupported_result');
-      await storage.clear(childId);
+      await storage.clear(key);
       return { job, output };
     } catch (error) {
       const mayBePending = error.pending || error.offline || error.status === 401
@@ -104,19 +110,20 @@ export function createDrawingExecutions({ post, get, sessionFor, storage, newId,
       if (mayBePending) {
         error.pending = true;
       } else {
-        await storage.clear(childId);
+        await storage.clear(key);
       }
       throw error;
     }
   }
 
   return {
-    pending: (childId) => storage.load(childId),
-    run(childId, options) {
-      if (!active.has(childId)) {
-        active.set(childId, execute(childId, options).finally(() => active.delete(childId)));
+    pending: (childId, replayId) => storage.load(jobKey(childId, replayId)),
+    run(childId, options, replayId) {
+      const key = jobKey(childId, replayId);
+      if (!active.has(key)) {
+        active.set(key, execute(childId, options, replayId, key).finally(() => active.delete(key)));
       }
-      return active.get(childId);
+      return active.get(key);
     },
   };
 }

@@ -1,14 +1,22 @@
 // Parent · Welcome
+import { useCallback } from 'react';
 import { View } from 'react-native';
-import { router } from 'expo-router';
-import { useSession } from '../src/auth';
-import { AppText, Button, Logo, Screen } from '../src/components';
+import { router, useFocusEffect } from 'expo-router';
+import { resumeParent, useAccount } from '../src/auth';
+import { AppText, Button, LoadingView, Logo, Screen } from '../src/components';
 import { colors } from '../src/theme';
 import { useLayout } from '../src/useLayout';
 
 export default function Welcome() {
   const { isTablet } = useLayout();
-  const session = useSession();
+  const account = useAccount();
+  useFocusEffect(useCallback(() => {
+    if (!account) return;
+    let focused = true;
+    resumeParent(() => focused);
+    return () => { focused = false; };
+  }, [account]));
+  if (account) return <Screen><LoadingView /></Screen>;
   return (
     <Screen>
       <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center' }}>
@@ -18,22 +26,11 @@ export default function Welcome() {
         </AppText>
       </View>
       <View style={{ paddingBottom: 24, gap: 8 }}>
-        {session ? (
-          <>
-            <AppText variant="small" color={colors.inkMuted} center>
-              Logged in as {session.email}
-            </AppText>
-            <Button title="Continue" icon="arrow-right" onPress={() => router.push('/children')} />
-          </>
-        ) : (
-          <>
-            <AppText variant="small" color={colors.inkMuted} center>
-              For grown-ups: create an account, then set up your child.
-            </AppText>
-            <Button title="Get started" icon="arrow-right" onPress={() => router.push('/signup')} />
-            <Button title="I already have an account" variant="text" onPress={() => router.push('/login')} />
-          </>
-        )}
+        <AppText variant="small" color={colors.inkMuted} center>
+          For grown-ups: create an account, then set up your child.
+        </AppText>
+        <Button title="Get started" icon="arrow-right" onPress={() => router.push('/signup')} />
+        <Button title="I already have an account" variant="text" onPress={() => router.push('/login')} />
       </View>
     </Screen>
   );

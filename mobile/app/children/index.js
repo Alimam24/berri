@@ -18,7 +18,7 @@ export default function MyChildren() {
   return (
     <Screen scroll>
       <TopBar
-        onExit={() => (router.canGoBack() ? router.back() : router.replace('/'))}
+        onExit={router.canGoBack() ? () => router.back() : undefined}
         exitIcon="arrow-left"
         exitLabel="Back"
         right={<Button title="Log out" icon="log-out" variant="text" onPress={logOut} />}

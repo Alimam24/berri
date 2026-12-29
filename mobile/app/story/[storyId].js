@@ -2,7 +2,11 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 import { router, useFocusEffect, useLocalSearchParams } from 'expo-router';
-import { api } from '../../src/api';
+import { api, API_URL } from '../../src/api';
+import { useAccount } from '../../src/auth';
+import { activityDrafts } from '../../src/storage';
+import { useLocalDraft } from '../../src/useLocalDraft';
+import { DraftExit, DraftStatus } from '../../src/path1/DraftExit';
 import {
   AnswerBox, AppText, Button, Card, Chip, ErrorView, LoadingView, Screen, TopBar,
 } from '../../src/components';
@@ -32,9 +36,13 @@ export default function StoryReader() {
   const layout = useLayout();
   const id = Number(storyId);
   const key = 'story:' + id;
+  const account = useAccount();
+  const draftKey = account && child ? activityDrafts.key(API_URL, account, child, 'story', id) : null;
+  const draft = useLocalDraft(draftKey, '');
+  const { value: text, update: setText } = draft;
   const [story, setStory] = useState(null);
   const { run, busy, error } = useOperation();
-  const [text, setText] = useState('');
+  const [leaving, setLeaving] = useState(false);
   const [pending, setPending] = useState(false);
   const [nudge, setNudge] = useState(null); // null | 'empty' | 'short'
   const nudged = useRef(false);
@@ -48,6 +56,7 @@ export default function StoryReader() {
   const work = (input) => run(async (visible) => {
     let sent = input?.action === 'story_answer'; // did this visit finish the story, or was it finished before?
     const show = (latest) => {
+      if (draftKey && latest.status === 'answered') activityDrafts.clear(draftKey).catch(() => {});
       if (!visible()) return;
       setStory(latest);
       if (sent && latest.status === 'answered') setCelebrating(true);
@@ -94,7 +103,7 @@ export default function StoryReader() {
     child,
     activity: { story_id: id },
     // Listening is fine while the story is only being opened, or read again.
-    enabled: !!story && !celebrating && !saved && !(canAnswer && locked),
+    enabled: !!story && !celebrating && !saved && !(canAnswer && (locked || !draft.ready)),
     onTranscript: (words) => {
       const previous = lastWords.current;
       setText((now) => addTranscript(now, previous, words));
@@ -119,7 +128,8 @@ export default function StoryReader() {
     return () => { alive = false; };
   }, [celebrating]);
 
-  const exit = () => router.back();
+  const exit = () => router.dismissTo(`/child/${child}/stories`);
+  const leaveStory = () => canAnswer && text && !locked ? setLeaving(true) : exit();
   const send = (value) => {
     if (!sending) stickerBaseline.current = stickerProgress;
     setSending(true);
@@ -188,7 +198,7 @@ export default function StoryReader() {
   const voice = audioMessage(audio.error);
   return (
     <Screen zone="play" scroll keyboard>
-      <TopBar onExit={exit} right={<SoundButton />}><Chip label={story.skill.name} style={{ alignSelf: 'center' }} /></TopBar>
+      <TopBar onExit={leaveStory} exitLabel="Leave story" right={<SoundButton />}><Chip label={story.skill.name} style={{ alignSelf: 'center' }} /></TopBar>
       <View style={styles.band}>
         <Backdrop height={110} />
         <Berri mood="read" size={104} />
@@ -228,7 +238,8 @@ export default function StoryReader() {
                 </View>
               ) : null}
               <AnswerBox value={text} onChangeText={(t) => { setText(t); setNudge(null); }}
-                editable={!locked} placeholder="Type or record your idea" />
+                editable={draft.ready && !locked} placeholder="Type or record your idea" />
+                <DraftStatus draft={draft} />
               {!locked ? (
                 <View style={{ marginTop: 10 }}>
                   <RecordButton audio={audio} title={lastWords.current ? 'Record again' : 'Record my idea'} />
@@ -259,11 +270,13 @@ export default function StoryReader() {
           {!busy && (checking || (opening && error)) ? (
             <Button title="Try again" icon="refresh-cw" onPress={() => work()} style={{ marginBottom: 16 }} />
           ) : (
-            <Button title="Share my idea" icon="send" onPress={share} disabled={opening || audio.micBusy || locked}
+            <Button title="Share my idea" icon="send" onPress={share} disabled={!draft.ready || opening || audio.micBusy || locked}
               style={{ marginBottom: 16 }} />
           )}
         </>
       )}
+      <DraftExit draft={draft} visible={leaving} onCancel={() => setLeaving(false)}
+        onLeave={() => { setLeaving(false); exit(); }} />
     </Screen>
   );
 }

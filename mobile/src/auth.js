@@ -4,7 +4,7 @@
 import { useEffect, useState } from 'react';
 import { router } from 'expo-router';
 import { api, API_URL, setDrawingStorage, setPath1Storage, setLoggedOutHandler, setTokens, setTokensChangedHandler } from './api';
-import { drawingJobs, path1Jobs, session as stored } from './storage';
+import { drawingJobs, path1Jobs, prefs, session as stored } from './storage';
 
 setDrawingStorage(drawingJobs(API_URL));
 setPath1Storage(path1Jobs(API_URL));
@@ -47,11 +47,26 @@ export async function restoreSession() {
 }
 
 // result = the token pair returned by /auth/login or /auth/register
-export async function finishLogin(result) {
+export async function finishLogin(result, { setup = false } = {}) {
   const value = { accessToken: result.access_token, refreshToken: result.refresh_token, email: result.user.email, userId: result.user.id };
   set(value);
   await stored.save(value);
-  goToStart('/children');
+  if (setup) goToStart('/children/new?setup=1');
+  else await resumeParent();
+}
+
+export async function resumeParent(visible = () => true) {
+  const active = current;
+  if (!active) return;
+  const account = active.userId || active.email;
+  let path = '/children';
+  try {
+    const [last, children] = await Promise.all([prefs.lastChild(API_URL, account), api.listChildren()]);
+    if (last && children.some((child) => child.id === last)) path = `/child/${last}`;
+  } catch {
+    // The child list can retry, and an expired session is handled by the API.
+  }
+  if (visible() && current && (current.userId || current.email) === account) goToStart(path);
 }
 
 export async function logOut() {
@@ -72,4 +87,9 @@ export function useSession() {
     return () => listeners.delete(setValue);
   }, []);
   return value;
+}
+
+export function useAccount() {
+  const value = useSession();
+  return value?.userId || value?.email;
 }

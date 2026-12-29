@@ -19,12 +19,14 @@ JSONObject = Annotated[dict, AfterValidator(finite_object)]
 ChallengeID = Annotated[str, Field(min_length=1, max_length=64)]
 Point = tuple[StrictInt | StrictFloat, StrictInt | StrictFloat]
 Strokes = Annotated[list[list[Point]], Field(max_length=600)]
+Outcome = Literal["correct", "partially_correct", "incorrect"]
 
 
 class SubmissionInput(StrictModel):
     action: Literal["submit_drawing"]
     challenge_id: ChallengeID
     strokes: Strokes
+    replay: bool = Field(default=False, strict=True)
 
 
 class CompletionInput(StrictModel):
@@ -88,6 +90,7 @@ class CurrentChallenge(StrictModel):
 class CompletedChallenge(Challenge):
     status: Literal["done"]
     strokes: Strokes
+    best_outcome: Outcome | None = None
 
 
 class NextChallenge(Challenge):
@@ -111,7 +114,6 @@ class QueryResponse(StrictModel):
     result: CurrentChallenge | Progress
 
 
-Outcome = Literal["correct", "partially_correct", "incorrect"]
 CompletionKind = Literal["solved", "effort"]
 
 

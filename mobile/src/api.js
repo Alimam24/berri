@@ -142,7 +142,9 @@ function newId() {
   });
 }
 const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
-const asChild = (c) => ({ id: c.id, name: c.display_name, ageYears: c.age_years ?? null, relationship: c.relationship });
+const asChild = (c) => ({
+  id: c.id, name: c.display_name, ageYears: c.age_years ?? null, relationship: c.relationship, updatedAt: c.updated_at,
+});
 
 // Read-only data held by a Path (quiz questions, stories, the current drawing challenge...)
 async function query(childId, path, name, params = {}) {
@@ -207,6 +209,7 @@ export const api = {
   },
 
   listChildren: async () => (await get('/children')).map(asChild),
+  getChild: async (childId) => asChild(await get(`/children/${childId}`)),
   createChild: async (name) => asChild(await post('/children', { display_name: name })),
   updateChildAge: async (childId, ageYears) => asChild(await request('PATCH', `/children/${childId}`, {
     age_years: ageYears,
@@ -222,13 +225,13 @@ export const api = {
   deleteChild: (childId) => del(`/children/${childId}`),
   childOverview: async (childId) => {
     const [child, p1, p2] = await Promise.allSettled([
-      get(`/children/${childId}`),
+      api.getChild(childId),
       query(childId, 'path_1', 'overview'),
       query(childId, 'path_2', 'progress'),
     ]);
     if (child.status !== 'fulfilled') throw child.reason;
     return {
-      child: asChild(child.value),
+      child: child.value,
       skills: p1.status === 'fulfilled' ? p1.value.skills : [],
       skillsAvailable: p1.status === 'fulfilled',
       problem_solving: p2.status === 'fulfilled' ? { done: p2.value.done, total: p2.value.total } : null,
@@ -251,8 +254,8 @@ export const api = {
 
   // Path 2 · drawing challenges
   currentChallenge: (childId) => query(childId, 'path_2', 'current'),
-  pendingDrawing: (childId) => drawingExecutions.pending(childId),
-  runDrawing: (childId, options) => drawingExecutions.run(childId, options),
+  pendingDrawing: (childId, replayId) => drawingExecutions.pending(childId, replayId),
+  runDrawing: (childId, options, replayId) => drawingExecutions.run(childId, options, replayId),
   challengeProgress: (childId) => query(childId, 'path_2', 'progress'),
   challengeOutcomes: async (childId) => {
     const outcomes = Object.create(null);
